@@ -231,7 +231,7 @@
     document.body.prepend(head);
     const foot = document.createElement("footer");
     foot.className = "noprint";
-    foot.innerHTML = `<div class="in"><span data-i18n="foot.made"></span><span><a href="verify.html" data-i18n="nav.verify"></a> · <a href="https://github.com/" id="repoLink" data-i18n="foot.code"></a></span></div>`;
+    foot.innerHTML = `<div class="in"><span data-i18n="foot.made"></span><span><a href="verify.html" data-i18n="nav.verify"></a> · <a href="pitch.html">Pitch</a> · <a href="https://github.com/" id="repoLink" data-i18n="foot.code"></a></span></div>`;
     document.body.append(foot);
     const toast = document.createElement("div");
     toast.className = "toast"; toast.id = "toast"; toast.setAttribute("role", "status");

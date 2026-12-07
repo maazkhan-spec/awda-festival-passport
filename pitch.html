@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWDA · Pitch</title>
+<meta name="theme-color" content="#1d1512">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+html,body{height:100%}
+body{background:#0b0806}
+.deck{height:100%;overflow-y:auto;scroll-snap-type:y mandatory}
+.slide{scroll-snap-align:start;min-height:100%;display:grid;place-items:center;padding:16px}
+.s{width:min(100%,calc((100vh - 32px) * 16 / 9));aspect-ratio:16/9;background:#faf5ec;color:#22160f;border-radius:14px;overflow:hidden;position:relative;display:grid;grid-template-rows:auto 1fr auto;container-type:inline-size}
+.s.dark{background:#1d1512;color:#f4ebdd}
+.s.red{background:#5d1512;color:#f4ebdd}
+.s .sd{height:3.2cqw;background:var(--sadu);background-size:6.4cqw 3.2cqw}
+.s .in{padding:4cqw 5cqw 2cqw;display:grid;align-content:center;gap:1.6cqw}
+.s .ft{display:flex;justify-content:space-between;padding:1.2cqw 5cqw;font-size:1.3cqw;opacity:.7}
+.s h1{font-size:5.4cqw;line-height:1.05;margin:0;letter-spacing:-.02em}
+.s h2{font-size:3.9cqw;line-height:1.1;margin:0;letter-spacing:-.02em}
+.s p,.s li{font-size:2cqw;line-height:1.45;margin:0;max-width:none}
+.s .k{font-size:7cqw;font-weight:700;line-height:1;letter-spacing:-.03em}
+.s .sm{font-size:1.5cqw;opacity:.75}
+.g2{display:grid;grid-template-columns:1.1fr 1fr;gap:4cqw;align-items:center}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw}
+.box{background:#fffdf8;border:1px solid #e6d8c2;border-radius:1.2cqw;padding:2cqw}
+.dark .box,.red .box{background:#ffffff12;border-color:#ffffff22}
+.box b{display:block;font-size:2.4cqw;color:#a3201c;margin-bottom:.6cqw}
+.dark .box b,.red .box b{color:#f2a83b}
+.cal{display:grid;grid-template-columns:repeat(12,1fr);gap:.5cqw}
+.cal div{height:9cqw;border-radius:.8cqw;display:flex;align-items:flex-end;justify-content:center;padding-bottom:.6cqw;font-size:1.5cqw;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:1.6cqw}
+.tbl th,.tbl td{padding:.8cqw 1cqw;border-bottom:1px solid #e6d8c2;text-align:start}
+.tbl td:last-child{font-weight:600;color:#1d6b47}
+.qr svg{width:100%;height:auto;background:#fff;border-radius:1cqw}
+.nav{position:fixed;inset-inline-end:16px;bottom:16px;display:flex;gap:8px;z-index:5}
+.nav button{width:44px;height:44px;border-radius:50%;border:0;background:#ffffffd0;font-size:18px;cursor:pointer}
+@media print{@page{size:1600px 900px;margin:0}body{background:#fff}.deck{height:auto;overflow:visible}.slide{padding:0;min-height:0;break-after:page;page-break-after:always}.s{width:1600px;border-radius:0}.nav{display:none}.s .sd,.s.dark,.s.red,.cal div{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(max-width:700px){.s{aspect-ratio:auto;min-height:56vw}.g2,.g4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<section class="slide"><div class="s red"><div class="sd"></div><div class="in g2">
+  <div><p class="sm">Tatweer Hackathon Edition 2 · Track 2: Community</p><h1>AWDA عودة<br>The festival passport that brings visitors back.</h1>
+  <p style="margin-top:2cqw">Scan a stall. Keep the producer. Come back when the festival is over.</p></div>
+  <div style="display:grid;grid-template-columns:1fr;justify-items:center;gap:1cqw"><div class="qr" id="qr" style="width:22cqw"></div><p class="sm">Scan to try a demo stall</p></div>
+</div><div class="ft"><span>maazkhan-spec.github.io/awda-festival-passport</span><span>1 / 8</span></div></div></section>
+
+<section class="slide"><div class="s"><div class="sd"></div><div class="in">
+  <h2>700,000+ visitors in 23 days. Then the value drives home with them.</h2>
+  <div class="cal" id="crowd"></div>
+  <div class="g2" style="align-items:start"><p>Productive families, date farms and makers sell at the stall, then lose the customer: no name, no number, no reorder. Every reward and offer is spent during the festival, on the festival grounds.</p>
+  <p>The rest of Al Dhafra (Mirfa, Dalma, Ruwais, Ghayathi, Sila, the Liwa villages) and the other ten months see little of it. Young people have few paid roles once the season ends.</p></div>
+</div><div class="ft"><span>Source: Abu Dhabi Media Office, Liwa International Festival 2026 edition</span><span>2 / 8</span></div></div></section>
+
+<section class="slide"><div class="s"><div class="sd"></div><div class="in">
+  <h2>How AWDA works. No app, no sign-up, no server.</h2>
+  <div class="g4">
+    <div class="box"><b>1 · Scan</b><p>Every stall has an AWDA QR poster, made by the producer in 3 minutes.</p></div>
+    <div class="box"><b>2 · Stamp</b><p>The stamp lands in a web passport that lives only on the visitor's phone.</p></div>
+    <div class="box"><b>3 · Keep</b><p>One tap says hello on WhatsApp. The producer now owns the customer, all year.</p></div>
+    <div class="box"><b>4 · Come back</b><p>3, 5 and 8 stamps unlock Awda tickets across Al Dhafra.</p></div>
+  </div>
+  <p class="sm">The stall's data lives inside its own QR link. Visitor data never leaves the visitor's phone. Arabic and English, works offline.</p>
+</div><div class="ft"><span>AWDA</span><span>3 / 8</span></div></div></section>
+
+<section class="slide"><div class="s dark"><div class="sd"></div><div class="in">
+  <h2>The new idea: rewards that only open when the festival is over.</h2>
+  <div class="cal" id="cal"></div>
+  <div class="g2" style="align-items:start"><p>Awda tickets are valid <b>1 February to 31 October</b>, and only at places <b>beyond the festival grounds</b>: gahwa in Mirfa, a morning on a Liwa date farm, a boat day toward Dalma, a dune walk with a young local guide.</p>
+  <p>The December crowd becomes visits in March, May and October, spread across the region. Businesses that want off-season visitors fund the tickets: for them it is the cheapest marketing there is.</p></div>
+</div><div class="ft"><span>AWDA</span><span>4 / 8</span></div></div></section>
+
+<section class="slide"><div class="s"><div class="sd"></div><div class="in g2">
+  <div><h2>Rafeeq: young people of Al Dhafra build the network, and get paid.</h2>
+  <p style="margin-top:2cqw">A Rafeeq signs up stalls with their own code, records each producer's story, and hosts experiences. Every reorder and booking they bring is attributed to them automatically.</p></div>
+  <div style="display:grid;gap:1.4cqw">
+    <div class="box"><b>AED 25</b><p>for every producer they sign up who gets a reorder</p></div>
+    <div class="box"><b>5%</b><p>of that producer's AWDA reorders for 12 months</p></div>
+    <div class="box"><b>100%</b><p>of the price of experiences they host</p></div>
+  </div>
+</div><div class="ft"><span>AWDA</span><span>5 / 8</span></div></div></section>
+
+<section class="slide"><div class="s dark"><div class="sd"></div><div class="in">
+  <h2>Proof: live at Liwa International Festival from 11 December.</h2>
+  <div class="g4" id="proof"></div>
+  <p id="proofNote">Every number comes from the public ledger in the repository. Each entry has an anonymised screenshot as evidence.</p>
+</div><div class="ft"><span>Live from site/data/ledger.csv</span><span>6 / 8</span></div></div></section>
+
+<section class="slide"><div class="s"><div class="sd"></div><div class="in">
+  <h2>What exists, and what only AWDA does.</h2>
+  <table class="tbl"><thead><tr><th>Existing</th><th>Does</th><th>AWDA adds</th></tr></thead><tbody>
+    <tr><td>Official Liwa festival app</td><td>Programme and info during the festival</td><td>The relationship after the festival</td></tr>
+    <tr><td>Instagram, WhatsApp Business</td><td>Producers sell online</td><td>Captures the visitor at the stall, gives a reason to return</td></tr>
+    <tr><td>Tourist passes, Visit Abu Dhabi</td><td>Discounts at big attractions</td><td>Small producers, rewards timed for the off-season</td></tr>
+    <tr><td>Delivery marketplaces</td><td>Nationwide delivery, 20–30% fees</td><td>Producer keeps the customer, 8% only on AWDA reorders</td></tr>
+    <tr><td>Expo-style stamp passports</td><td>Souvenir stamps</td><td>Stamps that turn into commerce and return visits</td></tr>
+  </tbody></table>
+</div><div class="ft"><span>AWDA</span><span>7 / 8</span></div></div></section>
+
+<section class="slide"><div class="s red"><div class="sd"></div><div class="in g2">
+  <div><h2>It keeps running after the hackathon.</h2>
+  <ul style="margin-top:2cqw;padding-inline-start:2.4cqw;display:grid;gap:1cqw">
+    <li>Running cost close to zero: a static site, no servers, no database.</li>
+    <li>Revenue: 8% on reorders that come through AWDA, 5 points of it paid to the Rafeeq.</li>
+    <li>Tickets funded by the businesses that want off-season visitors.</li>
+    <li>Open source: the festival, the municipality or a youth centre can adopt it as is.</li>
+  </ul></div>
+  <div><p class="sm">Who in Al Dhafra gains</p><p class="k" style="font-size:3.6cqw">Producers. Young people. Towns beyond the grounds.</p>
+  <p style="margin-top:2cqw">Ask: introductions to festival stall coordinators and two ticket partners in Mirfa and Liwa.</p></div>
+</div><div class="ft"><span>github.com/maazkhan-spec/awda-festival-passport</span><span>8 / 8</span></div></div></section>
+
+</div>
+<div class="nav"><button type="button" id="up" aria-label="Previous slide">↑</button><button type="button" id="dn" aria-label="Next slide">↓</button></div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+<script>
+{
+  const A = window.AWDA, $ = s => document.querySelector(s);
+  const M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  $("#crowd").innerHTML = M.map((m, i) => { const h = i === 11 ? 100 : i === 0 ? 30 : 4; return `<div style="background:${i === 11 || i === 0 ? "#a3201c" : "#e6d8c2"};color:${i === 11 || i === 0 ? "#fff" : "#6e5b4b"};height:${Math.max(14, h) * 0.09}cqw;align-self:end">${m}</div>`; }).join("");
+  $("#crowd").style.alignItems = "end"; $("#crowd").style.height = "10cqw";
+  $("#cal").innerHTML = M.map((m, i) => { const f = i === 11 || i === 0, t = i >= 1 && i <= 9; return `<div style="background:${f ? "#a3201c" : t ? "#1d6b47" : "#3a2f26"};color:#fff">${m}${f ? "<br>festival" : t ? "<br>tickets" : ""}</div>`; }).join("");
+  if (window.qrcode) {
+    const q = qrcode(0, "M"); q.addData(A.base() + "s.html?p=demo-honey"); q.make();
+    const n = q.getModuleCount(); let d = "";
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+    $("#qr").innerHTML = `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" shape-rendering="crispEdges"><path d="${d}" fill="#1d1512"/></svg>`;
+  }
+  A.ledger().then(rows => {
+    const c = t => rows.filter(r => r.type === t).length;
+    const v = rows.filter(r => ["reorder", "ticket_redeemed", "experience_booked"].includes(r.type)).reduce((s, r) => s + (Number(r.aed) || 0), 0);
+    const K = [[c("producer_joined"), "producers live"], [c("keep"), "visitors kept a producer"], [c("reorder"), "reorders after leaving"], ["AED " + v.toLocaleString("en"), "value that stayed"]];
+    $("#proof").innerHTML = K.map(([k, t]) => `<div class="box"><b class="k" style="font-size:5cqw;color:#f2a83b">${k}</b><p>${t}</p></div>`).join("");
+    if (!rows.length) $("#proofNote").textContent = "The pilot starts at Liwa International Festival on 11 December. These counters fill from the public ledger as real events happen; nothing is estimated.";
+  });
+  const slides = [...document.querySelectorAll(".slide")];
+  const go = d => { const y = $("#deck").scrollTop, h = $("#deck").clientHeight; const i = Math.round(y / h) + d; slides[Math.max(0, Math.min(slides.length - 1, i))].scrollIntoView(); };
+  $("#up").onclick = () => go(-1); $("#dn").onclick = () => go(1);
+  document.addEventListener("keydown", e => { if (["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(1); } if (["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(-1); } });
+}
+</script>
+</body>
+</html>
