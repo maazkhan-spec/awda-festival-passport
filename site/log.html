@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWDA · Field log</title>
+<meta name="theme-color" content="#1d1512">
+<meta name="robots" content="noindex">
+<meta name="awda-repo" content="https://github.com/maazkhan-spec/awda-festival-passport">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+.wrap{max-width:760px;margin:0 auto}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 14px}
+pre{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;min-height:3em}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Field log for the team</h1>
+  <p class="lead">Log each real event the moment it happens. Every row needs evidence: a screenshot of the WhatsApp message or a photo, with names and numbers blurred, saved as the file name below in <code>proof/evidence/</code>.</p>
+  <form id="f" class="f">
+    <div><label for="date">Date</label><input id="date" type="date" required></div>
+    <div><label for="type">What happened</label><select id="type">
+      <option value="producer_joined">Producer joined</option><option value="keep">Visitor kept a producer</option><option value="reorder">Reorder after the festival</option>
+      <option value="ticket_redeemed">Awda ticket used</option><option value="experience_booked">Experience booked</option><option value="rafeeq_joined">Rafeeq joined</option></select></div>
+    <div><label for="producer">Producer code (no personal names)</label><input id="producer" placeholder="P01-honey" required></div>
+    <div><label for="town">Town</label><select id="town"></select></div>
+    <div><label for="rafeeq">Rafeeq code</label><input id="rafeeq" placeholder="R-XXXX"></div>
+    <div><label for="aed">AED (reorders, tickets, experiences)</label><input id="aed" inputmode="decimal" placeholder="0"></div>
+    <div style="grid-column:1/-1"><label for="note">Short note</label><input id="note" maxlength="120" placeholder="e.g. 2 jars Sidr honey delivered to Abu Dhabi"></div>
+    <div class="row" style="grid-column:1/-1;margin-top:14px"><button class="btn red" type="submit">Make ledger row</button></div>
+  </form>
+  <h2 style="margin-top:24px">Rows made on this device</h2>
+  <pre id="out"></pre>
+  <div class="row"><button class="btn" id="copy" type="button">Copy rows</button><a class="btn" id="edit" target="_blank" rel="noopener">Open the ledger on GitHub to paste</a><button class="btn" id="clear" type="button">Clear rows</button></div>
+  <p class="hint">Rows stay on this device until you clear them. On GitHub, paste them at the end of <code>site/data/ledger.csv</code> and commit from your own account. The impact page and the pitch deck update automatically.</p>
+</main>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+<script>
+{
+  const A = window.AWDA, $ = s => document.querySelector(s);
+  A.shell();
+  const K = "awda.log";
+  const repo = document.querySelector('meta[name="awda-repo"]').content;
+  $("#edit").href = repo + "/edit/main/site/data/ledger.csv";
+  $("#town").innerHTML = Object.keys(A.TOWNS).map(k => `<option value="${k}">${A.TOWNS[k].en}</option>`).join("");
+  const d = new Date(); $("#date").value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const rows = () => { try { return JSON.parse(localStorage.getItem(K)) || []; } catch (e) { return []; } };
+  const show = () => { $("#out").textContent = rows().join("\n") || "No rows yet."; };
+  const q = v => /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  $("#f").addEventListener("submit", e => {
+    e.preventDefault();
+    const r = rows();
+    const ev = `${$("#date").value}_${$("#type").value}_${String(r.length + 1).padStart(2, "0")}.jpg`;
+    const line = [$("#date").value, $("#type").value, $("#producer").value.trim(), $("#town").value, $("#rafeeq").value.trim().toUpperCase(), String(Number($("#aed").value) || ""), ev, $("#note").value.trim()].map(q).join(",");
+    r.push(line); try { localStorage.setItem(K, JSON.stringify(r)); } catch (e2) {}
+    show(); A.toast("Row added. Save the evidence as " + ev);
+    $("#aed").value = ""; $("#note").value = "";
+  });
+  $("#copy").onclick = async () => { try { await navigator.clipboard.writeText(rows().join("\n")); A.toast("Copied"); } catch (e) { A.toast("Copy failed: select the text instead"); } };
+  $("#clear").onclick = () => { try { localStorage.removeItem(K); } catch (e) {} show(); };
+  show();
+}
+</script>
+</body>
+</html>

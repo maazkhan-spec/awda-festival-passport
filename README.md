@@ -83,7 +83,7 @@ Then open http://localhost:8411.
 
 **Deploy:** the `site/` folder is published to GitHub Pages from the `gh-pages` branch (`scripts/deploy.ps1`).
 
-**Add a real result to the ledger:** add one row to `site/data/ledger.csv` (`date,type,producer,town,rafeeq,aed,evidence,note`) and save the anonymised screenshot under `proof/evidence/`.
+**Add a real result to the ledger:** use the team's field log page (`site/log.html`) to make the row, paste it at the end of `site/data/ledger.csv` (`date,type,producer,town,rafeeq,aed,evidence,note`), and save the anonymised screenshot under `proof/evidence/` with the file name the log page gives.
 
 ## 8. Repository map
 
