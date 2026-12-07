@@ -7,7 +7,9 @@
 
 *Awda (عودة) means "return".*
 
-**Live app:** https://maazkhan-spec.github.io/awda-festival-passport/ · **Try it:** open the [demo stall](https://maazkhan-spec.github.io/awda-festival-passport/s.html?p=demo-honey), then the other two demo stalls, and watch your first Awda ticket unlock in [your passport](https://maazkhan-spec.github.io/awda-festival-passport/passport.html). · **Pitch deck (8 slides):** https://maazkhan-spec.github.io/awda-festival-passport/pitch.html · **Demo video (2 min):** [video/demo.mp4](video/demo.mp4) (captions: [video/demo.srt](video/demo.srt))
+**Live app:** https://maazkhan-spec.github.io/awda-festival-passport/ · **Try it:** open the [demo stall](https://maazkhan-spec.github.io/awda-festival-passport/s.html?p=demo-honey), then the other two demo stalls, and watch your first Awda ticket unlock in [your passport](https://maazkhan-spec.github.io/awda-festival-passport/passport.html). · **Pitch deck (8 slides):** https://maazkhan-spec.github.io/awda-festival-passport/pitch.html ([PDF](docs/deck.pdf)) · **Demo video (2 min):** [video/demo.mp4](video/demo.mp4) (captions: [video/demo.srt](video/demo.srt))
+
+[![AWDA home: a festival passport with stamps from Liwa producers](docs/img/hero.jpg)](https://maazkhan-spec.github.io/awda-festival-passport/)
 
 ---
 
