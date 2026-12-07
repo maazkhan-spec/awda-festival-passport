@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWDA · Check a ticket</title>
+<meta name="theme-color" content="#1d1512">
+<meta name="awda-repo" content="https://github.com/maazkhan-spec/awda-festival-passport">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+.wrap{max-width:560px;margin:0 auto}
+#code{font-size:24px;letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.res{margin-top:16px;border-radius:12px;padding:16px;font-size:18px}
+.res.ok{background:color-mix(in srgb,var(--green) 16%,transparent);border:2px solid var(--green)}
+.res.bad{background:color-mix(in srgb,var(--red) 12%,transparent);border:2px solid var(--red)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 data-i18n="vf.title"></h1>
+  <p class="lead" data-i18n="vf.lead"></p>
+  <form id="f">
+    <label for="code" data-i18n="vf.code"></label>
+    <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AW-XXXXXXXX">
+    <button class="btn red block" type="submit" style="margin-top:12px" data-i18n="vf.check"></button>
+  </form>
+  <div id="res"></div>
+</main>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+<script>
+{
+  const A = window.AWDA, $ = s => document.querySelector(s);
+  A.shell();
+  function check() {
+    const v = $("#code").value.trim();
+    if (!v) { $("#res").innerHTML = ""; return; }
+    const r = A.checkTicket(v);
+    if (!r) { $("#res").innerHTML = `<div class="res bad">${A.t("vf.bad")}</div>`; return; }
+    const tier = A.t("t" + (r.tier + 1)), w = A.window();
+    const now = Date.now(), open = now >= +w.opens && now <= +w.closes;
+    $("#res").innerHTML = `<div class="res ok"><b>${A.esc(A.t("vf.ok", { tier }))}</b><p class="small" style="margin:6px 0 0">${A.t("vf.when")} ${open ? "" : "· " + A.esc(A.t("pp.opens", { d: A.fmtDate(w.opens) }))}</p></div>`;
+  }
+  $("#f").addEventListener("submit", e => { e.preventDefault(); check(); });
+  const q = new URLSearchParams(location.search).get("c"); if (q) { $("#code").value = q; check(); }
+  document.addEventListener("awda:lang", check);
+}
+</script>
+</body>
+</html>

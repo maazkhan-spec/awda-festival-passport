@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWDA · Al Dhafra</title>
+<meta name="theme-color" content="#1d1512">
+<meta name="awda-repo" content="https://github.com/maazkhan-spec/awda-festival-passport">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+.mapbox{position:relative;border-radius:18px;overflow:hidden;background:light-dark(#bfe0e6,#123540);aspect-ratio:16/8;min-height:300px}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.land{fill:light-dark(#f2e2c4,#2b2116)}
+.mapbox text{paint-order:stroke;stroke:light-dark(#f2e2c4,#2b2116);stroke-width:4px;font-family:"Readex Pro",sans-serif}
+.months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.mo b{display:block;color:var(--green);font-size:15px}
+section{margin-top:30px}
+.offer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:start}
+</style>
+</head>
+<body>
+<main>
+  <h1 data-i18n="ex.title"></h1>
+  <p class="lead" data-i18n="ex.lead"></p>
+  <div class="mapbox" id="map" role="img" aria-label="Map of Al Dhafra region"></div>
+
+  <section>
+    <h2 data-i18n="ex.offers"></h2>
+    <div class="grid" id="offers"></div>
+    <div class="card" style="margin-top:16px"><p data-i18n="ex.partner"></p><a class="btn red" href="join.html" data-i18n="ex.partnerBtn"></a></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="ex.cal"></h2>
+    <div class="months" id="months"></div>
+  </section>
+</main>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+<script>
+{
+  const A = window.AWDA, $ = s => document.querySelector(s);
+  A.shell();
+  // approximate positions (lon, lat)
+  const P = { sila: [51.76, 24.05], ruwais: [52.73, 24.11], jd: [52.61, 24.19], ghayathi: [52.81, 23.84], mirfa: [53.53, 24.10], mz: [53.70, 23.68], liwa: [53.79, 23.14], dalma: [52.31, 24.49] };
+  const coast = [[51.45, 24.30], [51.62, 24.10], [51.9, 24.02], [52.25, 23.98], [52.55, 24.10], [52.72, 24.16], [53.0, 24.06], [53.3, 24.08], [53.55, 24.13], [53.9, 24.20], [54.2, 24.30], [54.55, 24.45], [54.75, 24.6]];
+  const B = { x0: 51.4, x1: 54.7, y0: 22.75, y1: 24.75 };
+  let offers = [];
+  function draw() {
+    const el = $("#map"), W = el.clientWidth, H = el.clientHeight;
+    const X = lon => (lon - B.x0) / (B.x1 - B.x0) * W, Y = lat => (B.y1 - lat) / (B.y1 - B.y0) * H;
+    const land = "M" + coast.map(([a, b]) => X(a).toFixed(1) + " " + Y(b).toFixed(1)).join("L") + `L${W} ${Y(24.6)}L${W} ${H}L0 ${H}L0 ${Y(24.3)}Z`;
+    const crescent = [[53.3, 22.95], [53.5, 23.07], [53.75, 23.15], [54.0, 23.1], [54.3, 22.96]];
+    const cres = "M" + crescent.map(([a, b]) => X(a).toFixed(1) + " " + Y(b).toFixed(1)).join("L");
+    const fs = W < 520 ? 12 : 14;
+    const has = new Set(offers.map(o => o.town));
+    const pins = Object.entries(P).map(([k, [lo, la]]) => {
+      const x = X(lo), y = Y(la), on = has.has(k);
+      const anchor = x > W * .8 ? "end" : "start", dx = anchor === "end" ? -12 : 12;
+      return `<g><circle cx="${x}" cy="${y}" r="${on ? 9 : 6}" fill="${on ? "var(--red)" : "var(--ink)"}" stroke="var(--paper)" stroke-width="3"/>
+        <text x="${x + dx}" y="${y + 5}" text-anchor="${anchor}" font-size="${fs}" font-weight="${on ? 700 : 400}" fill="var(--ink)">${A.esc(A.town(k))}</text></g>`;
+    }).join("");
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+      <path d="${land}" class="land"/>
+      <path d="${cres}" fill="none" stroke="var(--green)" stroke-width="${W < 520 ? 8 : 14}" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+      <text x="${X(53.6)}" y="${Y(22.86)}" font-size="${fs - 1}" fill="var(--mute)" text-anchor="middle">${A.lang === "ar" ? "واحة ليوا" : "Liwa oasis crescent"}</text>
+      <text x="${X(52.3)}" y="${Y(24.62)}" font-size="${fs}" fill="var(--mute)" text-anchor="middle" font-style="italic">${A.lang === "ar" ? "الخليج العربي" : "Arabian Gulf"}</text>
+      ${pins}</svg>`;
+  }
+  const ro = new ResizeObserver(draw); ro.observe($("#map"));
+
+  function renderOffers() {
+    $("#offers").innerHTML = offers.map(o => `<div class="card offer"><div><h3>${A.esc(A.lang === "ar" ? o.titleA : o.title)}</h3>
+      <p class="small muted">${A.esc(A.town(o.town))} · ${A.esc(A.t("t" + o.tier))}</p>
+      <p class="small">${A.esc(A.lang === "ar" ? o.descA : o.desc)}</p></div>
+      <span class="pill ${o.status === "confirmed" ? "ok" : ""}">${o.status === "confirmed" ? (A.lang === "ar" ? "مؤكد" : "Confirmed") : A.esc(A.t("ex.pending"))}</span></div>`).join("");
+  }
+  const MONTHS = [
+    ["Feb – Mar", "فبراير – مارس", "Cool evenings: desert camping and stargazing in Liwa, gahwa tickets open.", "أمسيات باردة: تخييم في الصحراء ورصد النجوم في ليوا، وتذاكر القهوة مفتوحة."],
+    ["Apr – May", "أبريل – مايو", "Sea season begins: Mirfa beaches, boat days toward Dalma and the islands.", "يبدأ موسم البحر: شواطئ المرفأ ورحلات بحرية نحو دلما والجزر."],
+    ["Jun – Aug", "يونيو – أغسطس", "Date harvest. Liwa Date Festival in July: farm visits at their best.", "موسم الرطب. مهرجان ليوا للرطب في يوليو: أفضل وقت لزيارة المزارع."],
+    ["Sep – Oct", "سبتمبر – أكتوبر", "Last weeks to use your tickets before the new season. Reorder for winter.", "آخر أسابيع استخدام التذاكر قبل الموسم الجديد. اطلب لمؤونة الشتاء."]
+  ];
+  function renderMonths() {
+    $("#months").innerHTML = MONTHS.map(m => `<div class="card mo"><b>${A.lang === "ar" ? m[1] : m[0]}</b>${A.esc(A.lang === "ar" ? m[3] : m[2])}</div>`).join("");
+  }
+  A.json("data/partners.json").then(x => { offers = x; renderOffers(); draw(); }).catch(() => {});
+  renderMonths();
+  document.addEventListener("awda:lang", () => { renderOffers(); renderMonths(); draw(); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+[
+  {"id":"demo-honey","demo":true,"n":"Demo stall: Sidr Honey","nA":"كشك تجريبي: عسل السدر","w":"","c":"honey","tw":"liwa","s":"A sample stall so anyone can try AWDA. Real stalls show the producer's own story here.","i":[["Sidr honey 500 g",180],["Samar honey 500 g",120],["Honeycomb box",90]]},
+  {"id":"demo-dates","demo":true,"n":"Demo stall: Liwa Dates","nA":"كشك تجريبي: تمور ليوا","w":"","c":"dates","tw":"liwa","s":"A sample stall. Scan three demo stalls to unlock your first Awda ticket.","i":[["Khalas dates 1 kg",45],["Lulu dates 1 kg",35],["Date paste 500 g",25]]},
+  {"id":"demo-sadu","demo":true,"n":"Demo stall: Sadu Weaving","nA":"كشك تجريبي: نسيج السدو","w":"","c":"sadu","tw":"mz","s":"A sample stall for testing. Sadu is the Bedouin weaving listed by UNESCO.","i":[["Sadu coaster set",60],["Sadu cushion cover",150]]}
+]
