@@ -1,0 +1,111 @@
+1
+00:00:03,200 --> 00:00:04,132
+Every winter,
+
+2
+00:00:04,132 --> 00:00:09,654
+more than seven hundred thousand people visit the Liwa festival in Al Dhafra.
+
+3
+00:00:09,654 --> 00:00:14,888
+They buy honey, dates and sadu from local families. Then they drive home,
+
+4
+00:00:14,888 --> 00:00:17,470
+and the relationship goes with them.
+
+5
+00:00:17,470 --> 00:00:23,329
+AWDA is a festival passport. A producer fills in one short form,
+
+6
+00:00:23,329 --> 00:00:28,823
+and gets a QR poster for the stall in three minutes. No app,
+
+7
+00:00:28,823 --> 00:00:31,020
+no fee unless they sell.
+
+8
+00:00:31,020 --> 00:00:34,739
+A visitor points their camera at the poster.
+
+9
+00:00:34,739 --> 00:00:39,894
+The stamp lands in a passport that lives only on their phone.
+
+10
+00:00:39,894 --> 00:00:41,500
+No app, no sign-up.
+
+11
+00:00:41,500 --> 00:00:47,002
+One tap keeps the producer on WhatsApp. The producer now owns the customer,
+
+12
+00:00:47,002 --> 00:00:50,889
+and the visitor can reorder from anywhere in the UAE,
+
+13
+00:00:50,889 --> 00:00:52,650
+long after the festival.
+
+14
+00:00:52,650 --> 00:00:57,400
+Every stamp is collected in the visitor's Al Dhafra passport.
+
+15
+00:00:57,400 --> 00:01:01,581
+And here is the new idea. Stamps unlock Awda tickets,
+
+16
+00:01:01,581 --> 00:01:05,052
+and they only open from February to October,
+
+17
+00:01:05,052 --> 00:01:08,050
+at places beyond the festival grounds.
+
+18
+00:01:08,050 --> 00:01:12,526
+A coffee in Mirfa. A morning on a Liwa date farm.
+
+19
+00:01:12,526 --> 00:01:18,738
+A boat day toward Dalma. The December crowd becomes visits all year,
+
+20
+00:01:18,738 --> 00:01:20,930
+across the whole region.
+
+21
+00:01:20,930 --> 00:01:23,763
+Young people of Al Dhafra become Rafeeq.
+
+22
+00:01:23,763 --> 00:01:28,578
+They sign up stalls with their own code, record each family's story,
+
+23
+00:01:28,578 --> 00:01:31,340
+and earn from every reorder they bring.
+
+24
+00:01:31,340 --> 00:01:36,892
+Every real result goes into a public ledger: reorders after visitors left,
+
+25
+00:01:36,892 --> 00:01:42,520
+tickets used, and the money that stayed in Al Dhafra. Nothing is estimated.
+
+26
+00:01:42,520 --> 00:01:48,847
+AWDA costs almost nothing to run. It works offline, in Arabic and English,
+
+27
+00:01:48,847 --> 00:01:50,729
+and it is open source.
+
+28
+00:01:50,729 --> 00:01:56,030
+We go live at the Liwa festival from the eleventh of December.

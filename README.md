@@ -7,7 +7,7 @@
 
 *Awda (عودة) means "return".*
 
-**Live app:** https://maazkhan-spec.github.io/awda-festival-passport/ · **Try it:** open the [demo stall](https://maazkhan-spec.github.io/awda-festival-passport/s.html?p=demo-honey), then the other two demo stalls, and watch your first Awda ticket unlock in [your passport](https://maazkhan-spec.github.io/awda-festival-passport/passport.html). · **Pitch deck (8 slides):** https://maazkhan-spec.github.io/awda-festival-passport/pitch.html
+**Live app:** https://maazkhan-spec.github.io/awda-festival-passport/ · **Try it:** open the [demo stall](https://maazkhan-spec.github.io/awda-festival-passport/s.html?p=demo-honey), then the other two demo stalls, and watch your first Awda ticket unlock in [your passport](https://maazkhan-spec.github.io/awda-festival-passport/passport.html). · **Pitch deck (8 slides):** https://maazkhan-spec.github.io/awda-festival-passport/pitch.html · **Demo video (2 min):** [video/demo.mp4](video/demo.mp4) (captions: [video/demo.srt](video/demo.srt))
 
 ---
 
@@ -96,6 +96,7 @@ awda/
   docs/AI_TOOLS.md     AI tools used
   proof/               field logs, consent, partnership letters, photos
   site/                the web app (GitHub Pages)
+  video/               demo video, its storyboard and the script that builds it
   scripts/             deploy helper
 ```
 

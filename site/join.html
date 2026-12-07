@@ -83,6 +83,7 @@
   const A = window.AWDA, $ = s => document.querySelector(s);
   A.shell();
   const DRAFT = "awda.join";
+  const DEMO = new URLSearchParams(location.search).has("demo");
   let url = "", stall = null;
 
   function fillSelects() {
@@ -100,6 +101,7 @@
     if ($("#nA").value.trim()) o.nA = $("#nA").value.trim();
     if ($("#s").value.trim()) o.s = $("#s").value.trim();
     if ($("#r").value.trim()) o.r = $("#r").value.trim().toUpperCase();
+    if (DEMO) o.demo = 1;  // example stalls never open a real WhatsApp chat
     return o;
   }
   function saveDraft() { try { localStorage.setItem(DRAFT, JSON.stringify(read())); } catch (e) {} }
@@ -109,6 +111,12 @@
     fillSelects(); itemRows(d && d.i);
     if (d) { $("#n").value = d.n || ""; $("#nA").value = d.nA || ""; $("#w").value = d.w || ""; $("#c").value = d.c || "honey"; $("#tw").value = d.tw || "liwa"; $("#s").value = d.s || ""; $("#r").value = d.r || ""; }
     if (q.get("r")) $("#r").value = q.get("r").toUpperCase();
+    if (q.get("demo")) {  // example producer so anyone can see a finished poster
+      $("#n").value = "Example: Liwa Sidr Honey"; $("#nA").value = "مثال: عسل سدر ليوا"; $("#w").value = "0500000000"; $("#c").value = "honey"; $("#tw").value = "liwa";
+      $("#s").value = "Example stall. Three generations of beekeeping in the Liwa oasis.";
+      [["Sidr honey 500 g", 180], ["Samar honey 500 g", 120], ["Honeycomb box", 90]].forEach((x, k) => { $("#i" + k).value = x[0]; $("#p" + k).value = x[1]; });
+      setTimeout(() => $("#f").requestSubmit(), 50);
+    }
   }
 
   function qrSVG(text) {
@@ -127,7 +135,7 @@
   }
   function I(l, k) { return (window.AWDA_I18N[l] || {})[k] || k; }
 
-  $("#f").addEventListener("input", saveDraft);
+  $("#f").addEventListener("input", () => { if (!DEMO) saveDraft(); });
   $("#f").addEventListener("submit", e => {
     e.preventDefault();
     const o = read();
