@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWDA · Al Dhafra passport</title>
+<meta name="description" content="Scan a stall at Liwa festival, keep the producer, come back after the season. AWDA turns festival visits into year-round income for Al Dhafra.">
+<meta name="theme-color" content="#1d1512">
+<meta name="awda-repo" content="https://github.com/maazkhan-spec/awda-festival-passport">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .row{margin-top:18px}
+.book{position:relative;aspect-ratio:1/1;max-width:460px;margin-inline:auto;width:100%}
+.book svg{width:100%;height:100%}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px}
+.steps .card b{display:block;font-size:22px;margin-bottom:4px;color:var(--red)}
+.cal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:18px 0 8px}
+.cal div{height:64px;border-radius:8px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:13px;font-weight:600}
+.cal .f{background:var(--red);color:#fff}
+.cal .t{background:color-mix(in srgb,var(--green) 75%,transparent);color:#fff}
+.cal .q{background:var(--line);color:var(--mute)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.band2{background:var(--black);color:#f4ebdd;border-radius:20px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.band2 .muted{color:#cdbca6}
+.band2 .btn{background:transparent;color:#fff;border-color:#ffffff66}
+section{margin-top:clamp(36px,6vw,64px)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.book{max-width:340px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.band2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.steps{grid-template-columns:minmax(0,1fr)}.cal div{height:48px;font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div>
+      <h1 data-i18n="home.title"></h1>
+      <p class="lead" data-i18n="home.lead"></p>
+      <div class="row">
+        <a class="btn red" href="passport.html" data-i18n="home.open"></a>
+        <a class="btn" id="demoBtn" href="s.html?p=demo-honey" data-i18n="home.demo"></a>
+      </div>
+      <div class="row small">
+        <a href="join.html" data-i18n="home.producer"></a> · <a href="rafeeq.html" data-i18n="home.rafeeq"></a>
+      </div>
+    </div>
+    <div class="book" id="book" aria-hidden="true"></div>
+  </div>
+
+  <section>
+    <h2 data-i18n="home.how"></h2>
+    <div class="steps">
+      <div class="card"><b data-i18n="home.s1t"></b><span data-i18n="home.s1"></span></div>
+      <div class="card"><b data-i18n="home.s2t"></b><span data-i18n="home.s2"></span></div>
+      <div class="card"><b data-i18n="home.s3t"></b><span data-i18n="home.s3"></span></div>
+      <div class="card"><b data-i18n="home.s4t"></b><span data-i18n="home.s4"></span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="home.idea"></h2>
+    <p data-i18n="home.ideaP"></p>
+    <div class="cal" id="cal"></div>
+    <div class="legend"><span><i style="background:var(--red)"></i><span data-i18n="home.cal.f"></span></span><span><i style="background:var(--green)"></i><span data-i18n="home.cal.t"></span></span></div>
+  </section>
+
+  <section class="band2">
+    <div>
+      <h2 data-i18n="home.value"></h2>
+      <p class="muted" data-i18n="home.valueP"></p>
+      <a class="btn" href="impact.html" data-i18n="home.see"></a>
+    </div>
+    <div class="big" id="value">AED 0</div>
+  </section>
+
+  <section>
+    <h2 data-i18n="home.who"></h2>
+    <div class="grid">
+      <div class="card"><h3 data-i18n="home.w1t"></h3><p class="muted" data-i18n="home.w1"></p></div>
+      <div class="card"><h3 data-i18n="home.w2t"></h3><p class="muted" data-i18n="home.w2"></p></div>
+      <div class="card"><h3 data-i18n="home.w3t"></h3><p class="muted" data-i18n="home.w3"></p></div>
+    </div>
+  </section>
+</main>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+<script>
+{
+  const A = window.AWDA;
+  A.shell();
+  // passport booklet with three stamps
+  const demo = [
+    { n: "Liwa Honey", nA: "عسل ليوا", c: "honey", tw: "liwa", w: "1" },
+    { n: "Mezaira'a Dates", nA: "تمور مزيرعة", c: "dates", tw: "liwa", w: "2" },
+    { n: "Sadu House", nA: "بيت السدو", c: "sadu", tw: "mz", w: "3" }
+  ];
+  function drawBook() {
+    const st = demo.map((p, i) => A.stampSVG(p, new Date(2026, 11, 12 + i * 2), "b" + i).replace("<svg ", `<svg x="${[150, 270, 180][i]}" y="${[100, 175, 255][i]}" width="130" height="130" `)).join("");
+    document.getElementById("book").innerHTML = `<svg viewBox="0 0 460 460">
+      <defs><pattern id="sd" width="44" height="22" patternUnits="userSpaceOnUse"><rect width="44" height="22" fill="#1d1512"/><path d="M0 22 11 5 22 22Z" fill="#a3201c"/><path d="M22 22 33 5 44 22Z" fill="#c97a12"/><path d="M11 22 16.5 13.5 22 22ZM33 22 38.5 13.5 44 22Z" fill="#f4ebdd"/></pattern></defs>
+      <ellipse cx="240" cy="430" rx="190" ry="16" fill="#0000001f"/>
+      <g transform="rotate(-7 230 230)">
+        <rect x="40" y="40" width="300" height="380" rx="18" fill="#5d1512"/>
+        <rect x="40" y="40" width="300" height="56" fill="url(#sd)"/>
+        <rect x="40" y="364" width="300" height="56" fill="url(#sd)"/>
+        <rect x="40" y="40" width="300" height="380" rx="18" fill="none" stroke="#00000033" stroke-width="2"/>
+        <text x="190" y="205" text-anchor="middle" fill="#e8c27a" font-size="44" font-weight="700" font-family="Readex Pro,sans-serif">عودة</text>
+        <text x="190" y="250" text-anchor="middle" fill="#e8c27a" font-size="22" letter-spacing="8" font-family="Readex Pro,sans-serif">AWDA</text>
+        <text x="190" y="290" text-anchor="middle" fill="#e8c27a99" font-size="13" letter-spacing="2" font-family="Readex Pro,sans-serif">AL DHAFRA · الظفرة</text>
+      </g>
+      <g transform="rotate(5 300 260)">
+        <rect x="140" y="80" width="290" height="330" rx="10" fill="#fffaf0" stroke="#e6d8c2"/>
+        <path d="M140 110h290" stroke="#e6d8c2"/>
+      </g>${st}</svg>`;
+  }
+  const months = ["J","F","M","A","M","J","J","A","S","O","N","D"];
+  const monthsA = ["ينا","فبر","مار","أبر","ماي","يون","يول","أغس","سبت","أكت","نوف","ديس"];
+  function drawCal() {
+    const kind = i => i === 11 || i === 0 ? "f" : (i >= 1 && i <= 9 ? "t" : "q");
+    document.getElementById("cal").innerHTML = months.map((m, i) => `<div class="${kind(i)}">${A.lang === "ar" ? monthsA[i] : m}</div>`).join("");
+  }
+  async function value() {
+    const rows = await A.ledger();
+    const v = rows.filter(r => ["reorder", "ticket_redeemed", "experience_booked"].includes(r.type)).reduce((s, r) => s + (Number(r.aed) || 0), 0);
+    document.getElementById("value").textContent = A.aed(v);
+  }
+  function all() { drawBook(); drawCal(); value(); }
+  all();
+  document.addEventListener("awda:lang", all);
+}
+</script>
+</body>
+</html>

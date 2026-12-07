@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWDA · Impact</title>
+<meta name="theme-color" content="#1d1512">
+<meta name="awda-repo" content="https://github.com/maazkhan-spec/awda-festival-passport">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr));gap:12px;margin:18px 0}
+.kpis .stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px}
+.hero{background:var(--black);color:#f4ebdd;border-radius:18px;padding:clamp(20px,4vw,36px)}
+.hero .muted{color:#cdbca6}
+.bars{display:grid;gap:8px;margin-top:10px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 7em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--saffron)}
+.bar span:last-child{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+section{margin-top:30px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}.bar{grid-template-columns:6em minmax(0,1fr) 6em}}
+</style>
+</head>
+<body>
+<main>
+  <h1 data-i18n="im.title"></h1>
+  <p class="lead" data-i18n="im.lead"></p>
+  <div class="hero">
+    <div class="muted" data-i18n="im.value"></div>
+    <div class="big" id="v">AED 0</div>
+    <div class="bars" id="towns"></div>
+  </div>
+  <div class="kpis" id="k"></div>
+  <section>
+    <h2 data-i18n="im.ledger"></h2>
+    <div class="scroll" id="tbl"></div>
+  </section>
+  <section class="card">
+    <h2 data-i18n="im.method"></h2>
+    <p data-i18n="im.methodP"></p>
+  </section>
+</main>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+<script>
+{
+  const A = window.AWDA, $ = s => document.querySelector(s);
+  A.shell();
+  let rows = [];
+  const VALUE = ["reorder", "ticket_redeemed", "experience_booked"];
+  function render() {
+    const val = rows.filter(r => VALUE.includes(r.type));
+    const total = val.reduce((s, r) => s + (Number(r.aed) || 0), 0);
+    $("#v").textContent = A.aed(total);
+    const byTown = {};
+    val.forEach(r => byTown[r.town || "other"] = (byTown[r.town || "other"] || 0) + (Number(r.aed) || 0));
+    const max = Math.max(1, ...Object.values(byTown));
+    $("#towns").innerHTML = Object.entries(byTown).sort((a, b) => b[1] - a[1]).map(([t, v]) => `<div class="bar"><span>${A.esc(A.town(t))}</span><i style="width:${v / max * 100}%"></i><span>${A.aed(v)}</span></div>`).join("");
+    const count = t => rows.filter(r => r.type === t).length;
+    const rafeeqPaid = (() => {
+      const paid = new Set(), by = {};
+      let s = 0;
+      rows.forEach(r => { if (r.rafeeq && r.type === "reorder") { s += 0.05 * (Number(r.aed) || 0); paid.add(r.rafeeq + "|" + r.producer); } if (r.rafeeq && r.type === "experience_booked") s += Number(r.aed) || 0; });
+      return s + 25 * paid.size;
+    })();
+    const K = [["im.producers", count("producer_joined")], ["im.keeps", count("keep")], ["im.reorders", count("reorder")], ["im.tickets", count("ticket_redeemed")], ["im.rafeeq", A.aed(rafeeqPaid)]];
+    $("#k").innerHTML = K.map(([k, v]) => `<div class="stat"><b>${v}</b><span>${A.t(k)}</span></div>`).join("");
+    $("#tbl").innerHTML = rows.length ? `<table class="stack"><thead><tr><th>${A.t("im.date")}</th><th>${A.t("im.type")}</th><th>${A.t("im.who")}</th><th>${A.t("im.town")}</th><th class="n">${A.t("im.aed")}</th><th>${A.t("im.ev")}</th></tr></thead><tbody>${rows.slice().reverse().map(r => `<tr><td data-l="${A.t("im.date")}" style="white-space:nowrap">${A.esc(r.date)}</td><td data-l="${A.t("im.type")}">${A.esc(A.t("type." + r.type))}</td><td data-l="${A.t("im.who")}">${A.esc(r.producer)}</td><td data-l="${A.t("im.town")}">${A.esc(A.town(r.town))}</td><td class="n" data-l="${A.t("im.aed")}">${r.aed ? A.esc(r.aed) : ""}</td><td data-l="${A.t("im.ev")}">${A.esc(r.evidence)}</td></tr>`).join("")}</tbody></table>` : `<p class="muted">${A.t("im.empty")}</p>`;
+  }
+  A.ledger().then(r => { rows = r; render(); });
+  document.addEventListener("awda:lang", render);
+}
+</script>
+</body>
+</html>

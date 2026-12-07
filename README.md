@@ -1,0 +1,104 @@
+# AWDA — the festival passport that brings visitors back
+
+**Tatweer Hackathon Edition 2 · Track 2: Community**
+
+> Hundreds of thousands of people visit Liwa every winter. When they leave, the relationship with the producers they met leaves too.
+> AWDA keeps it — and gives every visitor a reason to come back when the festival is over.
+
+*Awda (عودة) means "return".*
+
+**Live app:** https://maazkhan-spec.github.io/awda-festival-passport/ · **Try it:** open the [demo stall](https://maazkhan-spec.github.io/awda-festival-passport/s.html?p=demo-honey), then the other two demo stalls, and watch your first Awda ticket unlock in [your passport](https://maazkhan-spec.github.io/awda-festival-passport/passport.html).
+
+---
+
+## 1. The problem
+
+- Liwa International Festival drew **more than 700,000 visitors** in its last edition (Abu Dhabi Media Office). The next edition runs **11 December 2026 – 2 January 2027**.
+- Productive families, date farms and small makers sell at the stall — then lose the customer. No name, no number, no reorder.
+- Rewards and offers are all **during** the season, **on** the festival grounds. The rest of Al Dhafra (Mirfa, Dalma, Ruwais, Ghayathi, Sila, the Liwa villages) and the other ten months get little of the value.
+- Young people of the region have few paid roles in the visitor economy outside festival weeks.
+
+## 2. What AWDA does
+
+| Piece | What happens |
+|---|---|
+| **Stall card in 3 minutes** | A producer sends a few photos, prices and a voice note on WhatsApp. AI turns it into a bilingual stall card and a printable QR poster. |
+| **The stamp** | A visitor scans the QR at the stall. No app: a web passport opens, the stamp lands, and the visitor chooses to *keep* this producer. |
+| **Reorder after leaving** | Every kept producer has a reorder button. Delivery anywhere in the UAE, or pickup on the next trip. The producer owns the customer relationship. |
+| **Awda tickets (the core idea)** | Stamps unlock rewards that are **only valid outside festival season and outside the festival grounds**: gahwa at a café in Mirfa, a date-farm visit in Liwa, a sunset dune walk with a young local guide. The peak is converted into off-season visits across the region. |
+| **Rafeeq (youth layer)** | Young people of Al Dhafra sign up as *Rafeeq*: they onboard producers, record elders' stories for each stamp, host experiences, and earn a share of every reorder and booking they bring. |
+| **Value that stayed** | A public counter of AED earned by Al Dhafra producers and hosts **after** visitors left. This is the number the brief asks for. |
+
+## 3. Who in Al Dhafra gains
+
+- **Producers and productive families:** repeat sales all year instead of one weekend.
+- **Young people:** paid roles as onboarders, storytellers and hosts.
+- **Towns beyond the festival grounds:** off-season visitors sent their way by Awda tickets.
+- **The region's planners:** first real data on where visitor value goes after the season.
+
+## 4. Proof (30 points — our biggest focus)
+
+The festival opens on 11 December, inside our build window. We run AWDA live:
+
+- Producers onboarded, QR posters printed, visitors stamped (logged with consent, names removed).
+- **Reorders after the visitor left** — the headline proof.
+- Awda tickets claimed and booked for off-season dates.
+- Rafeeq sign-ups and earnings.
+- At the finals in Liwa (25–27 December, festival still running): judges scan a stall and get stamped, live.
+
+Logs and photos: [proof/](proof/).
+
+## 5. Why it is new
+
+The official Liwa festival app, Visit Abu Dhabi, tourist passes, Instagram/WhatsApp Business and experience marketplaces all exist. None captures the relationship **at the stall for the producer**, none **defers rewards to the empty months and the wider region on purpose**, and none **pays local youth** to build the network. Full comparison: [docs/PRIOR_ART.md](docs/PRIOR_ART.md).
+
+## 6. Sustainability
+
+- A small commission on reorders (well below delivery platforms), shared with the Rafeeq who brought the producer.
+- Awda tickets funded by the businesses that want off-season visitors (a cheap acquisition channel for them).
+- Hosting costs near zero (static web app + free-tier database). Open-source so a municipality or the festival can adopt it.
+
+## 7. How it is built
+
+AWDA runs with **no server and no database**, on purpose:
+
+| Part | How | Why |
+|---|---|---|
+| Stall page | The stall's name, products, prices, story and WhatsApp number are encoded **inside its own QR link** (`s.html#d=…`). | A producer is live in 3 minutes, with no sign-up and no admin approval. Works for any stall, forever, at zero cost. |
+| Visitor passport | Stamps, kept producers and tickets live in the visitor's own browser (`localStorage`). | Privacy by design: AWDA keeps no list of visitors. |
+| Keep and reorder | Buttons open WhatsApp to the producer with a pre-filled message carrying the visitor's passport code and, if any, the Rafeeq code. | The producer owns the relationship, in the app they already use. Every message is evidence. |
+| Awda tickets | Unlocked at 3, 5 and 8 distinct stamps. Each code has a check-sum; partners check it on `verify.html`. Valid 1 Feb – 31 Oct only. | The off-season rule is built in. |
+| Value that stayed | A public `data/ledger.csv`. Each row is a real event (reorder, ticket used, producer joined) with an evidence file in `proof/evidence/`. | Every number on the impact page can be audited. Nothing is estimated. |
+| Offline | A service worker caches the app. | The festival grounds can have weak signal. |
+
+Bilingual Arabic/English with right-to-left layout. Vanilla HTML/CSS/JS, no build step.
+
+**Run it locally**
+
+```powershell
+python -m http.server 8411 --directory site
+```
+
+Then open http://localhost:8411.
+
+**Deploy:** the `site/` folder is published to GitHub Pages from the `gh-pages` branch (`scripts/deploy.ps1`).
+
+**Add a real result to the ledger:** add one row to `site/data/ledger.csv` (`date,type,producer,town,rafeeq,aed,evidence,note`) and save the anonymised screenshot under `proof/evidence/`.
+
+## 8. Repository map
+
+```
+awda/
+  README.md            this file
+  docs/PLAN.md         timeline, milestones, check-in drafts
+  docs/PRIOR_ART.md    what already exists and how AWDA differs
+  docs/PITCH.md        8-slide deck outline + 3-minute demo script
+  docs/AI_TOOLS.md     AI tools used
+  proof/               field logs, consent, partnership letters, photos
+  site/                the web app (GitHub Pages)
+  scripts/             deploy helper
+```
+
+## Team
+
+Names removed for submission, per hackathon rules. Every commit comes from a registered team member.

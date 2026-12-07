@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWDA · For producers</title>
+<meta name="theme-color" content="#1d1512">
+<meta name="awda-repo" content="https://github.com/maazkhan-spec/awda-festival-passport">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:start}
+.items{display:grid;gap:8px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px}
+.poster{background:#fffaf0;color:#22160f;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px #0000001a;aspect-ratio:148/210;display:grid;grid-template-rows:auto auto 1fr auto auto;text-align:center}
+.poster .sd{height:34px;background:var(--sadu);background-size:68px 34px}
+.poster .hd{padding:14px 18px 0}
+.poster .hd b{display:block;font-size:clamp(22px,3vw,30px);line-height:1.1}
+.poster .hd span{font-size:14px;color:#6e5b4b}
+.poster .qr{display:grid;place-items:center;padding:10px 26px}
+.poster .qr svg{width:100%;max-width:300px;height:auto;aspect-ratio:1}
+.poster .cta{padding:0 18px 12px;font-size:18px;font-weight:700;line-height:1.3}
+.poster .cta small{display:block;font-weight:400;font-size:14px;color:#6e5b4b}
+.poster .ft{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#1d1512;color:#f4ebdd;font-size:13px}
+.out[hidden]{display:none}
+.warn{color:var(--red);font-size:14px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media print{
+  @page{size:A5;margin:0}
+  .cols>div:first-child,.actions,h1,.lead,.fees{display:none!important}
+  .cols{display:block}
+  .poster{width:148mm;height:210mm;border:0;border-radius:0;box-shadow:none;aspect-ratio:auto}
+  .poster .sd{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .poster .ft{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<main>
+  <h1 data-i18n="join.title"></h1>
+  <p class="lead" data-i18n="join.lead"></p>
+  <div class="cols">
+    <div>
+      <form id="f" novalidate>
+        <label for="n" data-i18n="join.name"></label><input id="n" maxlength="40" required>
+        <label for="nA" data-i18n="join.nameA"></label><input id="nA" maxlength="40" dir="rtl">
+        <label for="w" data-i18n="join.wa"></label><input id="w" inputmode="tel" autocomplete="tel" placeholder="05X XXX XXXX" required>
+        <div class="hint" data-i18n="join.waH"></div>
+        <div class="it" style="margin-top:6px">
+          <div><label for="c" data-i18n="join.cat"></label><select id="c"></select></div>
+          <div><label for="tw" data-i18n="join.town"></label><select id="tw"></select></div>
+        </div>
+        <label for="s" data-i18n="join.story"></label><textarea id="s" maxlength="180" data-i18n-ph="join.storyPh"></textarea>
+        <label data-i18n="join.items"></label>
+        <div class="items" id="items"></div>
+        <label for="r" data-i18n="join.rafeeq"></label><input id="r" maxlength="12" placeholder="R-XXXX" autocapitalize="characters">
+        <p class="warn" id="err" hidden></p>
+        <button class="btn red block" style="margin-top:16px" type="submit" data-i18n="join.make"></button>
+        <p class="hint fees" data-i18n="join.fees"></p>
+      </form>
+    </div>
+    <div class="out" id="out" hidden>
+      <h2 data-i18n="join.poster"></h2>
+      <div class="poster" id="poster"></div>
+      <div class="row actions" style="margin-top:14px">
+        <button class="btn red" type="button" id="print" data-i18n="join.print"></button>
+        <button class="btn" type="button" id="copy" data-i18n="join.copy"></button>
+        <a class="btn" id="open" target="_blank" rel="noopener" data-i18n="join.preview"></a>
+        <a class="btn wa" id="send" hidden data-i18n="join.send"></a>
+      </div>
+      <p class="warn actions" id="long" hidden></p>
+    </div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+<script>
+{
+  const A = window.AWDA, $ = s => document.querySelector(s);
+  A.shell();
+  const DRAFT = "awda.join";
+  let url = "", stall = null;
+
+  function fillSelects() {
+    const cv = $("#c").value, tv = $("#tw").value;
+    $("#c").innerHTML = Object.keys(A.CATS).filter(k => k !== "experience").map(k => `<option value="${k}">${A.esc(A.cat(k).name)}</option>`).join("");
+    $("#tw").innerHTML = Object.keys(A.TOWNS).map(k => `<option value="${k}">${A.esc(A.town(k))}</option>`).join("");
+    if (cv) $("#c").value = cv; if (tv) $("#tw").value = tv;
+  }
+  function itemRows(v) {
+    $("#items").innerHTML = [0, 1, 2, 3].map(k => `<div class="it"><input id="i${k}" maxlength="34" placeholder="${A.esc(A.t("join.item"))} ${k + 1}" aria-label="${A.esc(A.t("join.item"))} ${k + 1}" value="${A.esc(v && v[k] ? v[k][0] : "")}"><input id="p${k}" inputmode="decimal" placeholder="${A.esc(A.t("join.price"))}" aria-label="${A.esc(A.t("join.price"))} ${k + 1}" value="${A.esc(v && v[k] ? v[k][1] : "")}"></div>`).join("");
+  }
+  function read() {
+    const i = [0, 1, 2, 3].map(k => [$("#i" + k).value.trim(), Number(String($("#p" + k).value).replace(/[^\d.]/g, "")) || 0]).filter(x => x[0]);
+    const o = { n: $("#n").value.trim(), w: A.uaePhone($("#w").value), c: $("#c").value, tw: $("#tw").value, i, v: 1 };
+    if ($("#nA").value.trim()) o.nA = $("#nA").value.trim();
+    if ($("#s").value.trim()) o.s = $("#s").value.trim();
+    if ($("#r").value.trim()) o.r = $("#r").value.trim().toUpperCase();
+    return o;
+  }
+  function saveDraft() { try { localStorage.setItem(DRAFT, JSON.stringify(read())); } catch (e) {} }
+  function loadDraft() {
+    let d = null; try { d = JSON.parse(localStorage.getItem(DRAFT)); } catch (e) {}
+    const q = new URLSearchParams(location.search);
+    fillSelects(); itemRows(d && d.i);
+    if (d) { $("#n").value = d.n || ""; $("#nA").value = d.nA || ""; $("#w").value = d.w || ""; $("#c").value = d.c || "honey"; $("#tw").value = d.tw || "liwa"; $("#s").value = d.s || ""; $("#r").value = d.r || ""; }
+    if (q.get("r")) $("#r").value = q.get("r").toUpperCase();
+  }
+
+  function qrSVG(text) {
+    const q = qrcode(0, "M"); q.addData(text); q.make();
+    const n = q.getModuleCount(); let d = "";
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+    return `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" shape-rendering="crispEdges" role="img" aria-label="QR"><rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#fff"/><path d="${d}" fill="#1d1512"/></svg>`;
+  }
+  function poster() {
+    const c = A.cat(stall.c);
+    $("#poster").innerHTML = `<div class="sd"></div>
+      <div class="hd"><b>${A.esc(stall.n)}</b>${stall.nA ? `<b dir="rtl" style="font-size:22px">${A.esc(stall.nA)}</b>` : ""}<span>${A.esc(c.name)} · ${A.esc(A.town(stall.tw))}</span></div>
+      <div class="qr">${qrSVG(url)}</div>
+      <div class="cta">${A.esc(I("en", "join.scan"))}<small>${A.esc(I("en", "join.scan2"))}</small><span dir="rtl">${A.esc(I("ar", "join.scan"))}</span><small dir="rtl">${A.esc(I("ar", "join.scan2"))}</small></div>
+      <div class="ft"><span>AWDA · عودة</span><span>${stall.r ? A.esc(stall.r) : "Al Dhafra · الظفرة"}</span></div>`;
+  }
+  function I(l, k) { return (window.AWDA_I18N[l] || {})[k] || k; }
+
+  $("#f").addEventListener("input", saveDraft);
+  $("#f").addEventListener("submit", e => {
+    e.preventDefault();
+    const o = read();
+    if (!o.n || o.w.length < 11 || !o.i.length) { $("#err").textContent = A.t("join.need"); $("#err").hidden = false; return; }
+    $("#err").hidden = true;
+    stall = o; url = A.stallURL(o);
+    $("#out").hidden = false; poster();
+    $("#open").href = url;
+    $("#long").hidden = url.length < 700;
+    $("#long").textContent = A.lang === "ar" ? "الرابط طويل، والرمز قد يصعب مسحه. اختصر القصة أو أسماء المنتجات." : "The link is long, so the QR may be hard to scan. Shorten the story or product names.";
+    if (A.TEAM_WA) { const s = $("#send"); s.hidden = false; s.href = A.wa(A.TEAM_WA, "AWDA new stall: " + o.n + " (" + A.town(o.tw) + ")\n" + url); }
+    $("#out").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+  $("#print").addEventListener("click", () => { try { window.print(); } catch (e) {} });
+  $("#copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(url); A.toast(A.t("join.copied")); }
+    catch (e) { A.toast(url); }
+  });
+  loadDraft();
+  document.addEventListener("awda:lang", () => { const v = read(); fillSelects(); itemRows(v.i); if (stall) poster(); });
+}
+</script>
+</body>
+</html>

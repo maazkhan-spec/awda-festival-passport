@@ -1,0 +1,6 @@
+[
+  {"town":"mirfa","tier":1,"status":"pending","title":"Gahwa welcome in Mirfa","titleA":"ضيافة القهوة في المرفأ","desc":"Arabic coffee and dates by the sea with a partner café. Partner being confirmed for the pilot.","descA":"قهوة عربية وتمر على البحر مع مقهى شريك. الشريك قيد التأكيد للتجربة."},
+  {"town":"liwa","tier":2,"status":"pending","title":"Morning on a Liwa date farm","titleA":"صباح في مزرعة تمور في ليوا","desc":"Walk the palms with the family that farms them. Farm being confirmed for the pilot.","descA":"تمشَّ بين النخيل مع الأسرة التي تزرعه. المزرعة قيد التأكيد للتجربة."},
+  {"town":"liwa","tier":3,"status":"pending","title":"Sunset dune walk with a Rafeeq","titleA":"مشي على الكثبان عند الغروب مع رفيق","desc":"A young local guide, a fire, stars. Host being confirmed for the pilot.","descA":"مرشد شاب من المنطقة، ونار، ونجوم. المضيف قيد التأكيد للتجربة."},
+  {"town":"dalma","tier":3,"status":"pending","title":"Boat day toward Dalma","titleA":"يوم بحري نحو دلما","desc":"A day at sea with a local boat owner. Partner being confirmed for the pilot.","descA":"يوم في البحر مع صاحب قارب من المنطقة. الشريك قيد التأكيد للتجربة."}
+]

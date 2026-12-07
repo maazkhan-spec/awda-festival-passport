@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWDA · Rafeeq</title>
+<meta name="theme-color" content="#1d1512">
+<meta name="awda-repo" content="https://github.com/maazkhan-spec/awda-festival-passport">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+section{margin-top:30px}
+.earn{display:grid;gap:10px}
+.earn div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.earn b{font-size:22px;color:var(--green);white-space:nowrap}
+.mine{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:16px;align-items:center}
+.mine .qr svg{width:100%;height:auto}
+.code{font-size:34px;font-weight:700;letter-spacing:.08em}
+code{overflow-wrap:anywhere;font-size:14px}
+@media(max-width:600px){.mine{grid-template-columns:minmax(0,1fr)}.mine .qr{max-width:200px}}
+</style>
+</head>
+<body>
+<main>
+  <h1 data-i18n="rf.title"></h1>
+  <p class="lead" data-i18n="rf.lead"></p>
+
+  <section>
+    <h2 data-i18n="rf.do"></h2>
+    <div class="grid">
+      <div class="card"><h3 data-i18n="rf.d1t"></h3><p class="muted" data-i18n="rf.d1"></p></div>
+      <div class="card"><h3 data-i18n="rf.d2t"></h3><p class="muted" data-i18n="rf.d2"></p></div>
+      <div class="card"><h3 data-i18n="rf.d3t"></h3><p class="muted" data-i18n="rf.d3"></p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="rf.earn"></h2>
+    <div class="earn">
+      <div><b>AED 25</b><span data-i18n="rf.e1"></span></div>
+      <div><b>5%</b><span data-i18n="rf.e2"></span></div>
+      <div><b>100%</b><span data-i18n="rf.e3"></span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="rf.code"></h2>
+    <form id="f" class="row" style="align-items:end">
+      <div style="flex:1 1 220px"><label for="nm" data-i18n="rf.name"></label><input id="nm" maxlength="24" autocomplete="given-name"></div>
+      <button class="btn red" type="submit" data-i18n="rf.make"></button>
+    </form>
+    <div class="mine" id="mine" hidden style="margin-top:18px">
+      <div>
+        <div class="small muted" data-i18n="rf.yours"></div>
+        <div class="code" id="code"></div>
+        <div class="small muted" style="margin-top:10px" data-i18n="rf.link"></div>
+        <code id="lnk"></code>
+        <div class="row" style="margin-top:10px"><button class="btn" type="button" id="cp" data-i18n="join.copy"></button></div>
+      </div>
+      <div class="qr" id="qr"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="rf.board"></h2>
+    <p class="muted small" data-i18n="rf.boardP"></p>
+    <div class="scroll" id="board"></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+<script>
+{
+  const A = window.AWDA, $ = s => document.querySelector(s);
+  A.shell();
+  const K = "awda.rafeeq";
+  function qr(text) {
+    if (!window.qrcode) return "";
+    const q = qrcode(0, "M"); q.addData(text); q.make();
+    const n = q.getModuleCount(); let d = "";
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+    return `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#fff"/><path d="${d}" fill="#1d1512"/></svg>`;
+  }
+  function show(me) {
+    if (!me) return;
+    const link = A.base() + "join.html?r=" + me.code;
+    $("#mine").hidden = false; $("#code").textContent = me.code; $("#lnk").textContent = link; $("#qr").innerHTML = qr(link);
+    $("#nm").value = me.name;
+    $("#cp").onclick = async () => { try { await navigator.clipboard.writeText(link); A.toast(A.t("join.copied")); } catch (e) { A.toast(link); } };
+  }
+  let me = null; try { me = JSON.parse(localStorage.getItem(K)); } catch (e) {}
+  show(me);
+  $("#f").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = $("#nm").value.trim(); if (!name) return;
+    if (!me) me = { code: "R-" + A.rand(4), name };
+    me.name = name;
+    try { localStorage.setItem(K, JSON.stringify(me)); } catch (e2) {}
+    show(me);
+  });
+
+  async function board() {
+    const rows = await A.ledger();
+    const by = {};
+    rows.forEach(r => {
+      if (!r.rafeeq) return;
+      const b = by[r.rafeeq] || (by[r.rafeeq] = { producers: new Set(), paidProducers: new Set(), reorder: 0, exp: 0 });
+      if (r.type === "producer_joined") b.producers.add(r.producer);
+      if (r.type === "reorder") { b.reorder += Number(r.aed) || 0; b.paidProducers.add(r.producer); }
+      if (r.type === "experience_booked") b.exp += Number(r.aed) || 0;
+    });
+    const list = Object.entries(by).map(([k, b]) => ({ k, p: b.producers.size, earn: 25 * b.paidProducers.size + 0.05 * b.reorder + b.exp })).sort((a, b) => b.earn - a.earn);
+    $("#board").innerHTML = list.length ? `<table><thead><tr><th>Rafeeq</th><th>${A.t("im.producers")}</th><th class="n">${A.t("im.rafeeq")}</th></tr></thead><tbody>${list.map(r => `<tr><td>${A.esc(r.k)}</td><td>${r.p}</td><td class="n">${A.aed(r.earn)}</td></tr>`).join("")}</tbody></table>` : `<p class="muted">${A.t("rf.none")}</p>`;
+  }
+  board();
+  document.addEventListener("awda:lang", board);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWDA · My passport</title>
+<meta name="theme-color" content="#1d1512">
+<meta name="awda-repo" content="https://github.com/maazkhan-spec/awda-festival-passport">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+.cover{background:#5d1512;color:#f4ebdd;border-radius:18px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;padding:0}
+.cover .in{padding:22px 24px}
+.cover h1{color:#f6d79b;margin:0}
+.cover .code{font-size:clamp(24px,4vw,34px);font-weight:700;letter-spacing:.08em;white-space:nowrap}
+.cover .s{grid-column:1/-1;height:26px;background:var(--sadu);background-size:52px 26px}
+.cover .meta{padding:22px 24px;text-align:end}
+.cover small{display:block;color:#e8c27a;font-size:13px}
+section{margin-top:30px}
+.kept{display:grid;gap:10px}
+.k{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.k .mini{width:56px;height:56px}
+.k .mini svg{width:100%;height:100%}
+.tickets{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.state{font-size:14px;color:var(--mute)}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;padding:16px;z-index:30}
+.modal.on{display:grid}
+.modal .card{max-width:420px;width:100%}
+@media(max-width:520px){.cover{grid-template-columns:minmax(0,1fr)}.cover .meta{text-align:start;padding-top:0}}
+</style>
+</head>
+<body>
+<main>
+  <div class="cover">
+    <div class="in"><small data-i18n="pp.title"></small><h1>عودة · AWDA</h1></div>
+    <div class="meta"><small data-i18n="pp.code"></small><div class="code" id="code"></div></div>
+    <div class="s"></div>
+  </div>
+
+  <section>
+    <h2><span data-i18n="pp.stamps"></span> <span class="muted" id="count"></span></h2>
+    <div class="stamps" id="stamps"></div>
+    <p class="muted small" id="empty" data-i18n="pp.empty" hidden></p>
+  </section>
+
+  <section>
+    <h2 data-i18n="pp.tickets"></h2>
+    <p class="muted" data-i18n="pp.ticketsP"></p>
+    <div class="tickets" id="tickets"></div>
+    <p style="margin-top:12px"><a class="btn" href="explore.html" data-i18n="pp.where"></a></p>
+  </section>
+
+  <section>
+    <h2 data-i18n="pp.kept"></h2>
+    <div class="kept" id="kept"></div>
+  </section>
+
+  <section class="card">
+    <p class="small" data-i18n="pp.privacy"></p>
+    <button class="btn" id="clear" type="button" data-i18n="pp.clear"></button>
+  </section>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="cq"><div class="card">
+  <h3 id="cq" data-i18n="pp.clearQ"></h3>
+  <div class="row"><button class="btn red" id="yes" type="button" data-i18n="pp.yes"></button><button class="btn" id="no" type="button" data-i18n="pp.no"></button></div>
+</div></div>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+<script>
+{
+  const A = window.AWDA, $ = s => document.querySelector(s);
+  A.shell();
+  let S = A.load(); A.syncTickets(S); A.save(S);
+
+  function link(p) {
+    if (p.id && !String(p.id).startsWith("x")) return "s.html?p=" + encodeURIComponent(p.id);
+    const o = Object.assign({}, p); delete o.id; delete o.demo;
+    return "s.html#d=" + A.encodeStall(o);
+  }
+  function ticketState(k) {
+    const now = Date.now();
+    if (now < k.opens) return { cls: "locked", txt: A.t("pp.opens", { d: A.fmtDate(k.opens) }) };
+    if (now > k.closes) return { cls: "locked", txt: A.t("pp.closed") };
+    return { cls: "", txt: A.t("pp.open", { d: A.fmtDate(k.closes) }) };
+  }
+  function render() {
+    $("#code").textContent = S.visitor;
+    const uniq = [...new Map(S.stamps.map(x => [x.id, x])).values()];
+    const n = uniq.length, nextNeed = (A.TIERS.find(t => t.need > n) || { need: n }).need;
+    $("#count").textContent = "· " + n;
+    $("#empty").hidden = n > 0;
+    const slots = Array.from({ length: Math.max(0, nextNeed - n) }, () => `<div class="slot">${A.t("pp.next")}</div>`).join("");
+    $("#stamps").innerHTML = uniq.map(x => `<a class="stamp" href="${link(x.p)}" title="${A.esc(x.p.n)}">${A.stampSVG(x.p, x.t)}</a>`).join("") + slots;
+
+    $("#tickets").innerHTML = A.TIERS.map((tr, i) => {
+      const k = S.tickets.find(x => x.tier === i);
+      const name = A.t("t" + (i + 1)), desc = A.t("t" + (i + 1) + "d");
+      if (!k) return `<div class="ticket locked"><div><h3>${name}</h3><p class="small muted">${desc}</p><span class="state">${A.t("pp.locked", { n: tr.need })}</span></div><div class="code" aria-hidden="true">🔒</div></div>`.replace("🔒", "—");
+      const st = ticketState(k);
+      return `<div class="ticket ${st.cls}"><div><h3>${name}</h3><p class="small muted">${desc}</p><span class="state">${st.txt}</span></div><div class="code">${A.esc(k.code)}</div></div>`;
+    }).join("");
+
+    $("#kept").innerHTML = S.kept.length ? S.kept.map(k => {
+      const p = k.p, nm = A.esc(A.lang === "ar" && p.nA ? p.nA : p.n);
+      return `<div class="k"><div class="mini">${A.stampSVG(p, k.t)}</div><div><b>${nm}</b><div class="small muted">${A.esc(A.cat(p.c).name)} · ${A.esc(A.town(p.tw))}</div></div><a class="btn wa" href="${link(p)}">${A.t("pp.reorder")}</a></div>`;
+    }).join("") : `<p class="muted small">${A.t("pp.keptEmpty")}</p>`;
+  }
+  render();
+  document.addEventListener("awda:lang", render);
+  $("#clear").addEventListener("click", () => { $("#modal").classList.add("on"); $("#no").focus(); });
+  $("#no").addEventListener("click", () => $("#modal").classList.remove("on"));
+  $("#yes").addEventListener("click", () => { try { localStorage.removeItem("awda.v1"); } catch (e) {} S = A.load(); render(); $("#modal").classList.remove("on"); });
+}
+</script>
+</body>
+</html>

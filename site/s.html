@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWDA · Stall</title>
+<meta name="theme-color" content="#1d1512">
+<meta name="awda-repo" content="https://github.com/maazkhan-spec/awda-festival-passport">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+.wrap{max-width:720px;margin:0 auto}
+.head{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:center}
+.head .stamp{width:150px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.story{font-size:18px;border-inline-start:4px solid var(--saffron);padding-inline-start:14px;margin:6px 0 0}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.item .p{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:20px;cursor:pointer}
+.qty output{min-width:26px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;padding:12px 0}
+.prog{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
+.prog i{display:block;height:100%;background:var(--green);border-radius:6px}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;padding:16px;z-index:30}
+.modal.on{display:grid}
+.modal .card{max-width:440px;width:100%}
+.modal pre{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:12px;font:inherit;font-size:15px}
+section{margin-top:22px}
+@media(max-width:480px){.head{grid-template-columns:minmax(0,1fr) 110px}.head .stamp{width:110px}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"><p class="muted">…</p></main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card">
+  <h3 id="mt">Demo stall</h3><p class="small muted" id="mp"></p><pre id="mm"></pre>
+  <button class="btn block" type="button" id="mx">OK</button></div></div>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+<script>
+{
+  const A = window.AWDA, $ = s => document.querySelector(s);
+  A.shell();
+  let P = null, S = A.load(), fresh = false, qty = {};
+
+  async function resolve() {
+    const q = new URLSearchParams(location.search);
+    const h = new URLSearchParams(location.hash.slice(1));
+    if (h.get("d")) { const o = A.decodeStall(h.get("d")); if (o) return Object.assign({ id: A.stallId(o) }, o); }
+    if (q.get("p")) {
+      const list = await A.producers();
+      const o = list.find(x => x.id === q.get("p"));
+      if (o) return o;
+    }
+    return null;
+  }
+
+  function collect() {
+    if (!S.stamps.some(x => x.id === P.id)) {
+      const where = new URLSearchParams(location.search).get("at") || "festival";
+      S.stamps.push({ id: P.id, t: Date.now(), at: where, p: slim(P) });
+      fresh = true;
+      const added = A.syncTickets(S);
+      A.save(S);
+      if (added.length) setTimeout(() => A.toast(A.t("stall.newTicket") + " " + A.t("t" + (added[0].tier + 1))), 900);
+    }
+  }
+  function slim(p) { return { n: p.n, nA: p.nA, w: p.w, c: p.c, tw: p.tw, s: p.s, i: p.i, r: p.r, demo: p.demo ? 1 : 0, id: p.id }; }
+
+  function nextTier() {
+    const n = new Set(S.stamps.map(x => x.id)).size;
+    const tr = A.TIERS.find(x => x.need > n);
+    return { n, tr };
+  }
+
+  function render() {
+    const app = $("#app");
+    if (!P) { app.innerHTML = `<h1 data-i18n="stall.notfound"></h1><a class="btn" href="index.html" data-i18n="nav.home"></a>`; A.applyLang(); return; }
+    const c = A.cat(P.c), name = A.esc(A.lang === "ar" && P.nA ? P.nA : P.n);
+    const st = S.stamps.find(x => x.id === P.id);
+    const { n, tr } = nextTier();
+    const items = (P.i || []).slice(0, 6);
+    app.innerHTML = `
+      <div class="head">
+        <div>
+          <div class="badges">
+            <span class="pill">${A.esc(c.name)} · ${A.esc(A.town(P.tw))}</span>
+            ${P.demo ? `<span class="pill demo">${A.t("stall.demo")}</span>` : ""}
+            ${P.r ? `<span class="pill ok">${A.t("stall.verified")} ${A.esc(P.r)}</span>` : ""}
+          </div>
+          <h1>${name}</h1>
+          <p class="muted"><b style="color:var(--green)">✓ ${A.t(fresh ? "stall.collected" : "stall.already")}</b></p>
+        </div>
+        <div class="stamp${fresh ? " new" : ""}">${A.stampSVG(P, st ? st.t : Date.now())}</div>
+      </div>
+      ${P.s ? `<p class="story">${A.esc(P.s)}</p>` : ""}
+      <section>
+        <button class="btn wa block" id="keep" type="button">${A.t("stall.keep")}</button>
+        <p class="hint">${A.t("stall.keepP")}</p>
+      </section>
+      ${items.length ? `<section class="card">
+        <h2 style="font-size:22px">${A.t("stall.menu")}</h2>
+        ${items.map((it, k) => `<div class="item"><span>${A.esc(it[0])}</span><span class="p">${A.aed(it[1])}</span>
+          <span class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="-">−</button><output id="q${k}">${qty[k] || 0}</output><button type="button" data-k="${k}" data-d="1" aria-label="+">+</button></span></div>`).join("")}
+        <div class="tot"><span>${A.t("stall.total")}</span><span id="tot">${A.aed(total())}</span></div>
+        <label for="city">${A.t("stall.deliver")}</label>
+        <input id="city" autocomplete="address-level2" placeholder="${A.esc(A.t("stall.deliverPh"))}" value="${A.esc(S.city || "")}">
+        <button class="btn red block" id="order" type="button" style="margin-top:12px" ${total() ? "" : "disabled"}>${A.t("stall.order")}</button>
+      </section>` : ""}
+      <section class="card">
+        ${tr ? `<b>${A.t("stall.progress", { n, m: tr.need })}</b><div class="prog"><i style="width:${Math.min(100, n / tr.need * 100)}%"></i></div><p class="small muted">${A.t("t" + (A.TIERS.indexOf(tr) + 1))}: ${A.t("t" + (A.TIERS.indexOf(tr) + 1) + "d")}</p>` : `<b>${A.t("stall.allDone")}</b>`}
+        <a class="btn block" href="passport.html">${A.t("stall.passport")}</a>
+      </section>`;
+    $("#keep").addEventListener("click", keep);
+    app.querySelectorAll(".qty button").forEach(b => b.addEventListener("click", () => {
+      const k = +b.dataset.k; qty[k] = Math.max(0, Math.min(99, (qty[k] || 0) + Number(b.dataset.d)));
+      $("#q" + k).textContent = qty[k]; $("#tot").textContent = A.aed(total()); $("#order").disabled = !total();
+    }));
+    const o = $("#order"); if (o) o.addEventListener("click", order);
+  }
+  function total() { return (P.i || []).reduce((s, it, k) => s + (Number(it[1]) || 0) * (qty[k] || 0), 0); }
+
+  function send(text) {
+    if (P.demo || !A.uaePhone(P.w) || A.uaePhone(P.w).length < 9) {
+      $("#mt").textContent = A.t("stall.demo");
+      $("#mp").textContent = A.lang === "ar" ? "في كشك حقيقي يُفتح واتساب المنتج بهذه الرسالة:" : "At a real stall, this opens the producer's WhatsApp with this message:";
+      $("#mm").textContent = text;
+      $("#modal").classList.add("on"); $("#mx").focus();
+      return;
+    }
+    location.href = A.wa(P.w, text);
+  }
+  function keep() {
+    if (!S.kept.some(x => x.id === P.id)) { S.kept.push({ id: P.id, t: Date.now(), p: slim(P) }); A.save(S); }
+    let msg = A.t("stall.keepMsg", { where: A.t("stall.festival"), code: S.visitor });
+    if (P.r) msg += " [" + P.r + "]";
+    A.toast(A.t("stall.kept"));
+    send(msg);
+  }
+  function order() {
+    const city = $("#city").value.trim();
+    S.city = city;
+    const lines = (P.i || []).map((it, k) => qty[k] ? `• ${qty[k]} × ${it[0]} (AED ${it[1]})` : "").filter(Boolean).join("\n");
+    const ref = S.visitor + "-" + A.rand(3);
+    S.orders.push({ id: P.id, t: Date.now(), total: total(), ref });
+    if (!S.kept.some(x => x.id === P.id)) S.kept.push({ id: P.id, t: Date.now(), p: slim(P) });
+    A.save(S);
+    let msg = A.t("stall.orderMsg", { code: S.visitor, lines, total: total(), city: city || "-", ref });
+    if (P.r) msg += " [" + P.r + "]";
+    send(msg);
+  }
+  $("#mx").addEventListener("click", () => $("#modal").classList.remove("on"));
+  $("#modal").addEventListener("click", e => { if (e.target.id === "modal") $("#modal").classList.remove("on"); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") $("#modal").classList.remove("on"); });
+
+  resolve().then(p => {
+    P = p;
+    if (P) { document.title = "AWDA · " + P.n; collect(); }
+    render();
+  });
+  document.addEventListener("awda:lang", () => { fresh = false; render(); });
+}
+</script>
+</body>
+</html>
