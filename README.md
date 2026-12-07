@@ -22,11 +22,11 @@
 
 | Piece | What happens |
 |---|---|
-| **Stall card in 3 minutes** | A producer sends a few photos, prices and a voice note on WhatsApp. AI turns it into a bilingual stall card and a printable QR poster. |
+| **Stall card in 3 minutes** | A producer, or a Rafeeq sitting with them, fills in one short form: name, WhatsApp number, products, prices and a two-line story. AWDA makes a bilingual stall page and a printable QR poster. No server and no account: the stall lives inside its own QR link. |
 | **The stamp** | A visitor scans the QR at the stall. No app: a web passport opens, the stamp lands, and the visitor chooses to *keep* this producer. |
 | **Reorder after leaving** | Every kept producer has a reorder button. Delivery anywhere in the UAE, or pickup on the next trip. The producer owns the customer relationship. |
 | **Awda tickets (the core idea)** | Stamps unlock rewards that are **only valid outside festival season and outside the festival grounds**: gahwa at a café in Mirfa, a date-farm visit in Liwa, a sunset dune walk with a young local guide. The peak is converted into off-season visits across the region. |
-| **Rafeeq (youth layer)** | Young people of Al Dhafra sign up as *Rafeeq*: they onboard producers, record elders' stories for each stamp, host experiences, and earn a share of every reorder and booking they bring. |
+| **Rafeeq (youth layer)** | Young people of Al Dhafra sign up as *Rafeeq*: they sign up producers, write down each producer's story, host experiences, and earn a share of every reorder and booking they bring. |
 | **Value that stayed** | A public counter of AED earned by Al Dhafra producers and hosts **after** visitors left. This is the number the brief asks for. |
 
 ## 3. Who in Al Dhafra gains

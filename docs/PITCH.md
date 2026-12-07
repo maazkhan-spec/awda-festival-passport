@@ -18,7 +18,7 @@
 | Time | Shot | Voice-over |
 |---|---|---|
 | 0:00–0:20 | Festival crowd, then an empty stall in February | "In December, everyone comes. In February, nobody remembers where the honey came from." |
-| 0:20–0:50 | Producer sends a voice note; the stall card and QR appear | Onboarding in 3 minutes |
+| 0:20–0:50 | Producer fills in one short form; the stall page and QR poster appear | Onboarding in 3 minutes |
 | 0:50–1:30 | Visitor scans, gets stamped, keeps the producer, hears a 20-second story | The visit |
 | 1:30–2:00 | Weeks later: visitor reorders from Abu Dhabi; Awda ticket for a Mirfa café in March | The return |
 | 2:00–2:35 | Real festival footage + numbers + Rafeeq clip | The proof |
