@@ -1,32 +1,124 @@
 {
   "voice": "en-GB-RyanNeural",
-  "brand": {"bg": "#1d1512", "accent": "#a3201c", "ink": "#f4ebdd"},
-  "title": ["AWDA", "The festival passport that brings visitors back"],
+  "brand": {
+    "bg": "#1d1512",
+    "accent": "#a3201c",
+    "ink": "#f4ebdd"
+  },
+  "title": [
+    "AWDA",
+    "The festival passport that brings visitors back"
+  ],
   "title_sub": "Tatweer Hackathon Edition 2  ·  Track 2: Community",
-  "end": ["Try it now", "maazkhan-spec.github.io/awda-festival-passport"],
+  "end": [
+    "Try it now",
+    "maazkhan-spec.github.io/awda-festival-passport"
+  ],
   "end_sub": "Open source  ·  Arabic and English  ·  Live at Liwa International Festival from 11 December",
   "shots": {
-    "home": {"url": "http://localhost:8411/index.html"},
-    "poster": {"url": "http://localhost:8411/join.html?demo=1", "h": 1500},
-    "stall1": {"url": "http://localhost:8411/s.html?p=demo-honey"},
-    "stall2": {"url": "http://localhost:8411/s.html?p=demo-dates"},
-    "stall3": {"url": "http://localhost:8411/s.html?p=demo-sadu"},
-    "passport": {"url": "http://localhost:8411/passport.html", "h": 1700},
-    "wa": {"file": "whatsapp_mock.html"},
-    "explore": {"url": "http://localhost:8411/explore.html"},
-    "rafeeq": {"url": "http://localhost:8411/rafeeq.html", "h": 1200},
-    "impact": {"url": "http://localhost:8411/impact.html"}
+    "home": {
+      "url": "http://localhost:8411/index.html"
+    },
+    "poster": {
+      "url": "http://localhost:8411/join.html?demo=1",
+      "h": 1500
+    },
+    "stall1": {
+      "url": "http://localhost:8411/s.html?p=demo-honey"
+    },
+    "stall2": {
+      "url": "http://localhost:8411/s.html?p=demo-dates"
+    },
+    "stall3": {
+      "url": "http://localhost:8411/s.html?p=demo-sadu"
+    },
+    "passport": {
+      "url": "http://localhost:8411/passport.html",
+      "h": 1700
+    },
+    "wa": {
+      "file": "whatsapp_mock.html"
+    },
+    "explore": {
+      "url": "http://localhost:8411/explore.html"
+    },
+    "rafeeq": {
+      "url": "http://localhost:8411/rafeeq.html",
+      "h": 1200
+    },
+    "impact": {
+      "url": "http://localhost:8411/impact.html"
+    }
   },
   "segments": [
-    {"shot": "home", "text": "Every winter, more than seven hundred thousand people visit the Liwa festival in Al Dhafra. They buy honey, dates and sadu from local families. Then they drive home, and the relationship goes with them."},
-    {"shot": "poster", "crop": [60, 280, 1411, 1040, 1440], "text": "AWDA is a festival passport. A producer fills in one short form, and gets a QR poster for the stall in three minutes. No app, no fee unless they sell."},
-    {"shot": "stall1", "text": "A visitor points their camera at the poster. The stamp lands in a passport that lives only on their phone. No app, no sign-up."},
-    {"shot": "wa", "text": "One tap keeps the producer on WhatsApp. The producer now owns the customer, and the visitor can reorder from anywhere in the UAE, long after the festival."},
-    {"shot": "passport", "crop": [0, 0, 1440, 810, 1440], "text": "Every stamp is collected in the visitor's Al Dhafra passport."},
-    {"shot": "passport", "crop": [160, 470, 1280, 1100, 1440], "text": "And here is the new idea. Stamps unlock Awda tickets, and they only open from February to October, at places beyond the festival grounds."},
-    {"shot": "explore", "text": "A coffee in Mirfa. A morning on a Liwa date farm. A boat day toward Dalma. The December crowd becomes visits all year, across the whole region."},
-    {"shot": "rafeeq", "text": "Young people of Al Dhafra become Rafeeq. They sign up stalls with their own code, record each family's story, and earn from every reorder they bring."},
-    {"shot": "impact", "text": "Every real result goes into a public ledger: reorders after visitors left, tickets used, and the money that stayed in Al Dhafra. Nothing is estimated."},
-    {"shot": "home", "text": "AWDA costs almost nothing to run. It works offline, in Arabic and English, and it is open source. We go live at the Liwa festival from the eleventh of December."}
-  ]
+    {
+      "shot": "home",
+      "text": "Every winter, more than seven hundred thousand people visit the Liwa festival in Al Dhafra. They buy honey, dates and sadu from local families. Then they drive home, and the relationship goes with them.",
+      "video": "motion/awda-scenes/renders/leak.mp4"
+    },
+    {
+      "shot": "poster",
+      "crop": [
+        60,
+        280,
+        1411,
+        1040,
+        1440
+      ],
+      "text": "AWDA is a festival passport. A producer fills in one short form, and gets a QR poster for the stall in three minutes. No app, no fee unless they sell."
+    },
+    {
+      "shot": "stall1",
+      "text": "A visitor points their camera at the poster. The stamp lands in a passport that lives only on their phone. No app, no sign-up.",
+      "video": "motion/awda-scenes/renders/stamp.mp4"
+    },
+    {
+      "shot": "wa",
+      "text": "One tap keeps the producer on WhatsApp. The producer now owns the customer, and the visitor can reorder from anywhere in the UAE, long after the festival."
+    },
+    {
+      "shot": "passport",
+      "crop": [
+        0,
+        0,
+        1440,
+        810,
+        1440
+      ],
+      "text": "Every stamp is collected in the visitor's Al Dhafra passport."
+    },
+    {
+      "shot": "passport",
+      "crop": [
+        160,
+        470,
+        1280,
+        1100,
+        1440
+      ],
+      "text": "And here is the new idea. Stamps unlock Awda tickets, and they only open from February to October, at places beyond the festival grounds.",
+      "video": "motion/awda-scenes/renders/tickets.mp4"
+    },
+    {
+      "shot": "explore",
+      "text": "A coffee in Mirfa. A morning on a Liwa date farm. A boat day toward Dalma. The December crowd becomes visits all year, across the whole region.",
+      "video": "motion/awda-scenes/renders/map.mp4"
+    },
+    {
+      "shot": "rafeeq",
+      "text": "Young people of Al Dhafra become Rafeeq. They sign up stalls with their own code, write down each family's story, and earn from every reorder they bring.",
+      "video": "motion/awda-scenes/renders/rafeeq.mp4"
+    },
+    {
+      "shot": "impact",
+      "text": "Every real result goes into a public ledger: reorders after visitors left, tickets used, and the money that stayed in Al Dhafra. Nothing is estimated."
+    },
+    {
+      "shot": "home",
+      "text": "AWDA costs almost nothing to run. It works offline, in Arabic and English, and it is open source. The Liwa festival opens on the eleventh of December, and AWDA is ready for it.",
+      "video": "motion/awda-scenes/renders/close.mp4"
+    }
+  ],
+  "title_video": "motion/awda-scenes/renders/title.mp4",
+  "end_video": "motion/awda-scenes/renders/end.mp4"
 }

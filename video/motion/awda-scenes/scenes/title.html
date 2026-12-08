@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/base.css" />
+    <style>
+      .sadu.bot { bottom: 0; transform: scaleY(-1); }
+      #big { width: 560px; height: 560px; left: 680px; top: 150px; border-width: 12px; background: rgba(239, 90, 79, 0.06); }
+      #big::before { inset: 22px; border-width: 4px; }
+      #big .w { font-size: 150px; line-height: 1; letter-spacing: 0.04em; }
+      #big .a { font-size: 96px; line-height: 1.1; direction: rtl; font-weight: 600; }
+      #big .s { font-family: var(--mono); font-size: 28px; letter-spacing: 0.08em; margin-top: 8px; }
+      .ring { position: absolute; left: 960px; top: 430px; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; border: 4px solid var(--red); }
+      #tag { position: absolute; left: 0; right: 0; top: 760px; text-align: center; font-size: 56px; font-weight: 500; letter-spacing: -0.01em; }
+      #tag em { font-style: normal; color: var(--saffron); }
+      #sub { position: absolute; left: 0; right: 0; top: 850px; text-align: center; font-family: var(--mono); font-size: 28px; color: var(--mute); letter-spacing: 0.1em; }
+      #tag, #sub, .ring { visibility: hidden; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4.6" data-fps="30" data-width="1920" data-height="1080">
+      <div class="stage clip" id="stage" data-start="0" data-duration="4.6" data-track-index="0">
+        <div class="glow"></div>
+        <div class="sadu top" id="st"></div>
+        <div class="sadu bot" id="sb"></div>
+        <div id="shake" style="position: absolute; inset: 0">
+          <div class="ring" id="r1"></div><div class="ring" id="r2"></div>
+          <div class="stamp" id="big">
+            <div class="w">AWDA</div>
+            <div class="a">عودة</div>
+            <div class="s">AL DHAFRA PASSPORT</div>
+          </div>
+        </div>
+        <div id="tag">The festival passport that <em>brings visitors back</em></div>
+        <div id="sub">TATWEER HACKATHON EDITION 2 · TRACK 2: COMMUNITY</div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#st", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "expo.out" }, 0.05);
+      tl.fromTo("#sb", { scaleX: 0, transformOrigin: "right center" }, { scaleX: 1, duration: 0.9, ease: "expo.out" }, 0.12);
+      // the stamp falls from above the lens and slams down
+      tl.fromTo("#big", { scale: 2.6, rotation: -28, opacity: 0 }, { scale: 1, rotation: -9, opacity: 1, duration: 0.42, ease: "power4.in" }, 0.35);
+      tl.fromTo("#shake", { x: 0, y: 0 }, { keyframes: [{ x: -14, y: 9, duration: 0.05 }, { x: 11, y: -7, duration: 0.05 }, { x: -6, y: 4, duration: 0.05 }, { x: 0, y: 0, duration: 0.07 }], ease: "none" }, 0.77);
+      tl.fromTo("#r1", { autoAlpha: 0.9, scale: 1 }, { autoAlpha: 0, scale: 1.55, duration: 0.8, ease: "expo.out" }, 0.77);
+      tl.fromTo("#r2", { autoAlpha: 0.6, scale: 1 }, { autoAlpha: 0, scale: 1.9, duration: 1.1, ease: "expo.out" }, 0.82);
+      tl.fromTo("#tag", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power3.out" }, 1.2);
+      tl.fromTo("#sub", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: "sine.out" }, 1.7);
+      tl.to("#big", { rotation: -7, scale: 1.02, duration: 2.6, ease: "sine.inOut" }, 1.4);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

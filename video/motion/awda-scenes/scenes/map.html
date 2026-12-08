@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/base.css" />
+    <style>
+      .left { position: absolute; left: 0; top: 20px; width: 600px; display: flex; flex-direction: column; gap: 22px; }
+      .row { display: flex; align-items: center; gap: 22px; padding: 18px 22px; border-radius: 18px; background: var(--panel2); border: 2px solid var(--line); }
+      .row .ic { flex: 0 0 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 700; color: var(--tent); }
+      .row b { display: block; font-size: 40px; line-height: 1.1; }
+      .row span { font-size: 30px; color: var(--mute); }
+      .yr { margin-top: 18px; font-size: 44px; font-weight: 700; line-height: 1.15; }
+      .yr em { font-style: normal; color: var(--green); }
+      .mo { font-family: var(--mono); font-size: 40px; color: var(--green); }
+      #map { position: absolute; left: 0; top: 0; width: 1600px; height: 690px; overflow: visible; }
+      #map text { font-family: var(--font); font-size: 30px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: #14100d; stroke-width: 8px; }
+      #map .sm { font-size: 28px; font-weight: 500; fill: var(--mute); }
+      #map .sea { font-family: var(--mono); font-size: 28px; fill: #6d8aa0; stroke: none; letter-spacing: 0.3em; }
+      #r1, #r2, #r3, #yr, #mo, .dst, .twn, .arc, .trav { visibility: hidden; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12.88" data-fps="30" data-width="1920" data-height="1080">
+      <div class="stage clip" id="stage" data-start="0" data-duration="12.88" data-track-index="0">
+        <div class="glow"></div>
+        <div class="sadu top"></div>
+        <div class="topbar"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#a3201c"/><path d="M6 24 16 7l10 17z" fill="#f4ebdd"/><path d="M11 24l5-8.5 5 8.5z" fill="#1d1512"/></svg><div class="eyebrow">Al Dhafra · where the tickets send people</div><div class="rule"></div></div>
+        <div class="safe">
+          <svg id="map" viewBox="0 0 1600 690"></svg>
+          <div class="left">
+            <div class="row" id="r1"><div class="ic" style="background: var(--saffron)">3</div><div><b>Gahwa welcome</b><span>Mirfa, by the sea</span></div></div>
+            <div class="row" id="r2"><div class="ic" style="background: #c9853a">5</div><div><b>Date-farm morning</b><span>Liwa villages</span></div></div>
+            <div class="row" id="r3"><div class="ic" style="background: var(--red)">8</div><div><b>Boat day</b><span>toward Dalma island</span></div></div>
+            <div class="yr" id="yr">December crowd →<br/><em>visits all year</em></div>
+            <div class="mo" id="mo">FEB</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const $ = s => document.querySelector(s);
+      const X = lon => 640 + (lon - 51.55) * 285, Y = lat => (24.72 - lat) * 318;
+      const P = (lon, lat) => X(lon).toFixed(1) + " " + Y(lat).toFixed(1);
+      // simplified Al Dhafra coastline, west to east (approximate)
+      const coast = [[51.45,24.32],[51.58,24.26],[51.75,24.06],[52.0,24.01],[52.3,24.08],[52.6,24.2],[52.73,24.12],[53.0,24.06],[53.25,24.08],[53.45,24.12],[53.8,24.16],[54.1,24.26],[54.37,24.47],[54.62,24.55],[54.72,24.6]];
+      const coastD = "M" + coast.map(c => P(c[0], c[1])).join(" L");
+      const land = coastD + " L" + P(54.72, 22.3) + " L" + P(51.45, 22.3) + " Z";
+      const isl = (lon, lat, r) => `<ellipse cx="${X(lon)}" cy="${Y(lat)}" rx="${r * 1.6}" ry="${r}" fill="#2a211b" stroke="#c9a46a" stroke-width="3"/>`;
+      // Liwa crescent: an arc of oasis villages
+      const cres = [[53.32,23.08],[53.5,23.12],[53.7,23.13],[53.9,23.12],[54.1,23.08],[54.28,23.0]];
+      const H = { lon: 54.07, lat: 22.99 }; // festival grounds, Moreeb dune
+      const D = [
+        { lon: 53.45, lat: 24.12, n: "Mirfa", c: "#f2a83b", dx: 18, dy: -18 },
+        { lon: 53.62, lat: 23.13, n: "Liwa farm", c: "#c9853a", dx: -22, dy: -26, anchor: "end" },
+        { lon: 52.31, lat: 24.5, n: "Dalma", c: "#ef5a4f", dx: 26, dy: 10 }
+      ];
+      const T = [[52.73, 24.12, "Ruwais"], [52.8, 23.84, "Ghayathi"], [53.7, 23.68, "Madinat Zayed", 1], [51.75, 24.06, "Sila"]];
+      const arc = d => { const x0 = X(H.lon), y0 = Y(H.lat), x1 = X(d.lon), y1 = Y(d.lat); const mx = (x0 + x1) / 2, my = Math.min(y0, y1) - 60 - Math.abs(x1 - x0) * 0.15; return `M${x0} ${y0} Q${mx} ${Math.max(my, 24)} ${x1} ${y1}`; };
+      let g = `<defs><radialGradient id="fade" cx="0.55" cy="0.45" r="0.62"><stop offset="0.78" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+        <mask id="mk" maskUnits="userSpaceOnUse" x="${X(51.45)}" y="0" width="${X(54.72) - X(51.45)}" height="690"><rect x="${X(51.45)}" y="0" width="${X(54.72) - X(51.45)}" height="690" fill="url(#fade)"/></mask></defs>
+        <g mask="url(#mk)"><path d="${land}" fill="#33271e"/><path d="${coastD}" fill="none" stroke="#c9a46a" stroke-width="3"/></g>`;
+      g += isl(52.31, 24.5, 13) + isl(52.6, 24.3, 17);
+      g += `<text class="sea" x="${X(52.75)}" y="${Y(24.66)}">ARABIAN GULF</text>`;
+      g += `<path d="M${cres.map(c => P(c[0], c[1])).join(" L")}" fill="none" stroke="#5cc08f" stroke-width="14" stroke-linecap="round" opacity="0.5"/>`;
+      g += `<circle cx="${X(54.37)}" cy="${Y(24.47)}" r="8" fill="var(--mute)"/><text class="sm" x="${X(54.37) - 14}" y="${Y(24.47) - 18}" text-anchor="end">Abu Dhabi city</text>`;
+      T.forEach(t => { g += `<g class="twn"><circle cx="${X(t[0])}" cy="${Y(t[1])}" r="10" fill="var(--green)"/><text class="sm" x="${X(t[0]) + (t[3] ? -16 : 16)}" y="${Y(t[1]) + 36}" text-anchor="${t[3] ? "end" : "start"}" style="fill: var(--green)">${t[2]}</text></g>`; });
+      D.forEach((d, k) => { g += `<path class="arc" id="a${k}" d="${arc(d)}" fill="none" stroke="${d.c}" stroke-width="5" stroke-dasharray="14 10"/>`; });
+      D.forEach((d, k) => { g += `<g class="dst" id="d${k}"><circle cx="${X(d.lon)}" cy="${Y(d.lat)}" r="16" fill="${d.c}" stroke="#14100d" stroke-width="4"/><text x="${X(d.lon) + d.dx}" y="${Y(d.lat) + d.dy}" text-anchor="${d.anchor || "start"}">${d.n}</text></g>`; });
+      D.forEach((d, k) => { g += `<circle class="trav" id="t${k}" r="11" fill="#f4ebdd"/>`; });
+      g += `<text class="sm" x="1560" y="680" text-anchor="end" style="font-size: 28px">Simplified map</text><g id="hub"><circle id="pulse" cx="${X(H.lon)}" cy="${Y(H.lat)}" r="30" fill="none" stroke="var(--red)" stroke-width="4"/><circle cx="${X(H.lon)}" cy="${Y(H.lat)}" r="22" fill="var(--red)" stroke="#14100d" stroke-width="5"/><text x="${X(H.lon) + 34}" y="${Y(H.lat) + 52}">Festival grounds</text></g>`;
+      $("#map").innerHTML = g;
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#map", { autoAlpha: 0, scale: 1.04, transformOrigin: "70% 60%" }, { autoAlpha: 1, scale: 1, duration: 0.8, ease: "power2.out" }, 0);
+      tl.fromTo("#pulse", { attr: { r: 24 }, opacity: 1 }, { attr: { r: 70 }, opacity: 0, duration: 1.2, ease: "sine.out", repeat: 9 }, 0.2);
+      // each beat: draw the arc, send a traveller along it, land the pin, show the row
+      const beat = (k, t) => {
+        const a = $("#a" + k), L = a.getTotalLength(), tv = $("#t" + k);
+        tl.fromTo(a, { autoAlpha: 1, strokeDashoffset: L, strokeDasharray: L + " " + L }, { strokeDashoffset: 0, duration: 1.0, ease: "power2.inOut" }, t);
+        tl.set(a, { strokeDasharray: "14 10", strokeDashoffset: 0 }, t + 1.0);
+        tl.fromTo("#d" + k, { autoAlpha: 0, scale: 0, transformOrigin: "50% 50%" }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "back.out(2.5)" }, t + 0.85);
+        tl.fromTo("#r" + (k + 1), { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: "power3.out" }, t);
+      };
+      beat(0, 0.25); beat(1, 2.4); beat(2, 5.15);
+      // "The December crowd becomes visits all year" — travellers loop along all three routes, months tick by
+      tl.fromTo("#yr", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 7.65);
+      tl.fromTo("#mo", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 8.0);
+      const MO = ["FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT"];
+      const mo = { v: 0 };
+      tl.fromTo(mo, { v: 0 }, { v: 8.99, duration: 4.6, ease: "none", onUpdate: () => { $("#mo").textContent = MO[Math.floor(mo.v)] + "  ·  tickets in use"; } }, 8.0);
+      [0, 1, 2].forEach(k => {
+        const a = $("#a" + k), L = a.getTotalLength(), tv = $("#t" + k), pr = { p: 0 };
+        tl.fromTo(tv, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, 7.8 + k * 0.25);
+        tl.fromTo(pr, { p: 0 }, { p: 3, duration: 4.6, ease: "none", onUpdate: () => { const q = a.getPointAtLength((pr.p % 1) * L); tv.setAttribute("cx", q.x); tv.setAttribute("cy", q.y); } }, 7.8 + k * 0.25);
+      });
+      // "across the whole region"
+      tl.fromTo(".twn", { autoAlpha: 0, scale: 0, transformOrigin: "50% 50%" }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)", stagger: 0.15 }, 10.25);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

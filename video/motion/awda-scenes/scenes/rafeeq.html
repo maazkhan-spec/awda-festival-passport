@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/base.css" />
+    <style>
+      .badge { position: absolute; left: 0; top: 10px; width: 340px; height: 640px; border-radius: 26px; background: var(--paper); color: var(--paper-ink); overflow: hidden; display: flex; flex-direction: column; align-items: center; padding-top: 70px; gap: 6px; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+      .badge .band { position: absolute; left: 0; right: 0; top: 0; height: 40px; background: var(--sadu) repeat-x; background-size: 80px 40px; }
+      .badge .av { width: 170px; height: 170px; border-radius: 50%; background: #e6d8c2; position: relative; overflow: hidden; margin-bottom: 14px; }
+      .badge .av::before { content: ""; position: absolute; left: 50px; top: 30px; width: 70px; height: 70px; border-radius: 50%; background: #a3201c; }
+      .badge .av::after { content: ""; position: absolute; left: 25px; top: 110px; width: 120px; height: 100px; border-radius: 60px 60px 0 0; background: #a3201c; }
+      .badge .ar { font-size: 92px; font-weight: 700; direction: rtl; color: #a3201c; line-height: 1; }
+      .badge .en { font-family: var(--mono); font-size: 30px; letter-spacing: 0.3em; }
+      .badge .who { font-size: 30px; color: #6e5b4b; text-align: center; margin-top: 8px; line-height: 1.25; }
+      .badge .code { margin-top: 22px; font-family: var(--mono); font-size: 46px; padding: 8px 26px; border: 3px solid #22160f; border-radius: 14px; }
+      .col { position: absolute; top: 10px; width: 390px; height: 640px; display: flex; flex-direction: column; gap: 20px; }
+      #k1 { left: 390px; } #k2 { left: 800px; } #k3 { left: 1210px; }
+      .hd { white-space: nowrap; display: flex; align-items: center; gap: 14px; font-size: 34px; font-weight: 700; line-height: 1.1; }
+      .hd i { font-style: normal; flex: 0 0 52px; height: 52px; border-radius: 50%; background: var(--red); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+      .st { white-space: nowrap; display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-radius: 14px; background: var(--panel2); border: 2px solid var(--line); font-size: 32px; font-weight: 600; }
+      .st .tag { font-family: var(--mono); font-size: 28px; color: var(--saffron); border: 2px solid var(--saffron); border-radius: 8px; padding: 2px 10px; }
+      .note { background: var(--paper); color: var(--paper-ink); border-radius: 16px; padding: 24px; font-size: 30px; line-height: 1.4; height: 300px; position: relative; }
+      .note b { display: block; font-size: 32px; color: #a3201c; margin-bottom: 8px; }
+      .note .ln { white-space: nowrap; display: block; clip-path: inset(0 100% 0 0); }
+      .msg { align-self: flex-end; background: #005c4b; border-radius: 16px 16px 4px 16px; padding: 14px 20px; font-size: 30px; line-height: 1.3; }
+      .msg small { display: block; font-size: 28px; color: #b6d7cf; }
+      .split { display: flex; flex-direction: column; gap: 14px; margin-top: 6px; }
+      .sp { white-space: nowrap; display: flex; justify-content: space-between; align-items: baseline; padding: 14px 20px; border-radius: 14px; font-size: 30px; font-weight: 600; background: var(--panel2); border: 2px solid var(--line); }
+      .sp b { font-family: var(--mono); font-size: 40px; }
+      .sp.me { border-color: var(--saffron); } .sp.me b { color: var(--saffron); }
+      .fine { font-size: 28px; color: var(--mute); line-height: 1.3; }
+      #intro, #k1 > *, #k2 > *, #k3 > * { visibility: hidden; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10.58" data-fps="30" data-width="1920" data-height="1080">
+      <div class="stage clip" id="stage" data-start="0" data-duration="10.58" data-track-index="0">
+        <div class="glow"></div>
+        <div class="sadu top"></div>
+        <div class="topbar"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#a3201c"/><path d="M6 24 16 7l10 17z" fill="#f4ebdd"/><path d="M11 24l5-8.5 5 8.5z" fill="#1d1512"/></svg><div class="eyebrow">Rafeeq · paid work for young people · example</div><div class="rule"></div></div>
+        <div class="safe">
+          <div class="badge" id="badge">
+            <div class="band"></div>
+            <div class="av"></div>
+            <div class="ar">رفيق</div>
+            <div class="en">RAFEEQ</div>
+            <div class="who">Young, local,<br/>knows every stall</div>
+            <div class="code" id="code">R-7KQ2</div>
+          </div>
+          <div id="intro" style="position:absolute;left:400px;top:150px;width:1150px">
+            <div style="font-size:120px;font-weight:700;color:var(--red);direction:rtl;text-align:left;line-height:1">رفيق</div>
+            <div style="font-size:64px;font-weight:700;letter-spacing:-0.02em;margin-top:20px">Rafeeq means <span style="color:var(--saffron)">companion</span>.</div>
+            <div style="font-size:40px;color:var(--mute);margin-top:16px">Young people who know the region, paid to grow it.</div>
+          </div>
+          <div class="col" id="k1">
+            <div class="hd"><i>1</i>Signs up stalls</div>
+            <div class="st">Sidr honey <span class="tag">R-7KQ2</span></div>
+            <div class="st">Liwa dates <span class="tag">R-7KQ2</span></div>
+            <div class="st">Sadu rugs <span class="tag">R-7KQ2</span></div>
+            <div class="fine">Their code goes inside each stall's QR poster.</div>
+          </div>
+          <div class="col" id="k2">
+            <div class="hd"><i>2</i>Writes the story</div>
+            <div class="note" id="note"><b>Sample stall story</b>
+              <span class="ln">Three generations</span><span class="ln">keep these hives.</span><span class="ln">Their bees feed on</span><span class="ln">sidr after the rain.</span></div>
+          </div>
+          <div class="col" id="k3">
+            <div class="hd"><i>3</i>Earns from reorders</div>
+            <div class="msg">Reorder: Sidr honey<small>March · Dubai · AED 180</small></div>
+            <div class="split">
+              <div class="sp">Family <b>AED 171</b></div>
+              <div class="sp me">Rafeeq 5% <b>AED 9</b></div>
+            </div>
+            <div class="fine">Plus AED 25 for each producer they sign up who gets a reorder.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // "Young people of Al Dhafra become Rafeeq."
+      tl.fromTo("#badge", { autoAlpha: 0, y: 60, rotation: -6 }, { autoAlpha: 1, y: 0, rotation: -1.5, duration: 0.7, ease: "back.out(1.5)" }, 0.15);
+      tl.fromTo("#code", { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.45, ease: "back.out(2.5)" }, 1.2);
+      tl.fromTo("#intro", { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.5);
+      tl.to("#intro", { autoAlpha: 0, x: -40, duration: 0.35, ease: "power2.in" }, 2.85);
+      // "They sign up stalls with their own code"
+      tl.fromTo("#k1 .hd", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.2);
+      tl.fromTo("#k1 .st", { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.35, ease: "power3.out", stagger: 0.18 }, 3.45);
+      tl.fromTo("#k1 .tag", { scale: 2.2, rotation: -12 }, { scale: 1, rotation: 0, duration: 0.3, ease: "power4.in", stagger: 0.18 }, 3.7);
+      tl.fromTo("#k1 .fine", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, 4.3);
+      // "write down each family's story"
+      tl.fromTo("#k2 .hd", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.out" }, 5.4);
+      tl.fromTo("#note", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.out" }, 5.5);
+      tl.fromTo("#note .ln", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.32, ease: "none", stagger: 0.32 }, 5.8);
+      // "and earn from every reorder they bring"
+      tl.fromTo("#k3 .hd", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.out" }, 7.35);
+      tl.fromTo("#k3 .msg", { autoAlpha: 0, y: 30, scale: 0.9 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 7.55);
+      tl.fromTo("#k3 .split", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.out" }, 8.2);
+      tl.fromTo(".sp.me", { scale: 1 }, { scale: 1.06, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.inOut" }, 8.8);
+      tl.fromTo("#k3 .fine", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, 8.6);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

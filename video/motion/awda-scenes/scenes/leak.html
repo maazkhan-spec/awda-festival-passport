@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/base.css" />
+    <style>
+      .left { position: absolute; left: 0; top: 0; width: 640px; height: 690px; }
+      .step { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+      .when { font-size: 44px; font-weight: 500; color: var(--saffron); }
+      .n { font-size: 132px; font-weight: 700; letter-spacing: -0.04em; line-height: 0.95; font-variant-numeric: tabular-nums; }
+      .lbl { font-size: 44px; font-weight: 500; line-height: 1.2; }
+      .src { font-family: var(--mono); font-size: 28px; color: var(--mute); margin-top: 8px; }
+      .q { font-size: 76px; font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; }
+      .q em { font-style: normal; color: var(--red); }
+      .kept { display: inline-flex; align-items: baseline; gap: 18px; margin-top: 20px; padding: 14px 26px; border: 3px solid var(--red); border-radius: 16px; font-size: 38px; font-weight: 600; align-self: flex-start; white-space: nowrap; }
+      .kept b { font-size: 64px; color: var(--red); font-family: var(--mono); }
+      .scene { position: absolute; left: 680px; top: 0; width: 920px; height: 690px; }
+      .scene svg { width: 920px; height: 690px; overflow: visible; }
+      .scene text { font-family: var(--font); font-size: 32px; fill: var(--ink); font-weight: 600; }
+      .scene .t2 { font-family: var(--mono); font-size: 28px; fill: var(--mute); font-weight: 500; }
+      #s2, #kept, #srcl, #lblN, #dest { visibility: hidden; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="14.27" data-fps="30" data-width="1920" data-height="1080">
+      <div class="stage clip" id="stage" data-start="0" data-duration="14.27" data-track-index="0">
+        <div class="glow"></div>
+        <div class="sadu top"></div>
+        <div class="topbar"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#a3201c"/><path d="M6 24 16 7l10 17z" fill="#f4ebdd"/><path d="M11 24l5-8.5 5 8.5z" fill="#1d1512"/></svg><div class="eyebrow">The problem · Liwa International Festival</div><div class="rule"></div></div>
+        <div class="safe">
+          <div class="left">
+            <div class="step" id="s1">
+              <div class="when" id="when">Every winter</div>
+              <div class="n" id="num">0</div>
+              <div class="lbl" id="lblN">visitors to the Liwa festival in Al Dhafra</div>
+              <div class="src" id="srcl">Last edition · Abu Dhabi Media Office</div>
+            </div>
+            <div class="step" id="s2">
+              <div class="q">They drive home.</div>
+              <div class="q">The relationship <em>goes with them.</em></div>
+              <div class="kept" id="kept">Customers the stall can reach again <b>0</b></div>
+            </div>
+          </div>
+          <div class="scene">
+            <svg viewBox="0 0 920 690" id="svg">
+              <path d="M-40 640 H960" stroke="var(--line)" stroke-width="40" stroke-linecap="round" />
+              <path d="M-40 640 H960" stroke="var(--mute)" stroke-width="3" stroke-dasharray="26 22" opacity="0.6" />
+              <g id="stalls"></g>
+              <g id="threads"></g>
+              <g id="dots"></g>
+              <g id="dest"><text x="900" y="600" text-anchor="end" class="t2">to Abu Dhabi · Dubai · Al Ain →</text></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const $ = s => document.querySelector(s);
+      // three stalls with Sadu awnings
+      const SX = [150, 460, 770], NAMES = ["Honey", "Dates", "Sadu"], COLS = ["#f2a83b", "#c9853a", "#ef5a4f"];
+      $("#stalls").innerHTML = SX.map((x, k) => `<g transform="translate(${x} 250)"><g class="stall">
+        <rect x="-120" y="40" width="240" height="150" rx="10" fill="var(--panel2)" stroke="var(--line)" stroke-width="3"/>
+        <path d="M-140 44 L-110 -20 H110 L140 44 Z" fill="#a3201c"/>
+        <path d="M-140 44 ${[...Array(8)].map((_, j) => `L${-140 + j * 35 + 17.5} 64 L${-140 + (j + 1) * 35} 44`).join(" ")}" fill="#f4ebdd"/>
+        <circle class="goods" cx="-50" cy="140" r="26" fill="${COLS[k]}"/><circle class="goods" cx="0" cy="140" r="26" fill="${COLS[k]}" opacity="0.8"/><circle class="goods" cx="50" cy="140" r="26" fill="${COLS[k]}" opacity="0.6"/>
+        <text x="0" y="104" text-anchor="middle">${NAMES[k]}</text></g></g>`).join("");
+      // 48 visitors, fixed positions (no randomness): they gather in front of the stalls
+      const P = [];
+      for (let k = 0; k < 72; k++) { const s = k % 3; P.push({ x: SX[s] - 110 + ((k * 53) % 220), y: 470 + ((k * 37) % 120), s }); }
+      $("#dots").innerHTML = P.map(p => `<circle class="v" r="12" cx="-60" cy="640" fill="var(--ink)"/>`).join("");
+      // a red thread from a stall to every visitor who buys (the relationship)
+      const BUY = P.map((p, k) => k).filter(k => k % 3 === 0);
+      $("#threads").innerHTML = BUY.map(k => `<line class="th" x1="${SX[P[k].s]}" y1="440" x2="${P[k].x}" y2="${P[k].y}" stroke="var(--red)" stroke-width="3"/>`).join("");
+      const dots = gsap.utils.toArray(".v"), ths = gsap.utils.toArray(".th");
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#when", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.2);
+      tl.fromTo(".stall", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "back.out(1.6)", stagger: 0.15 }, 0.3);
+      // "more than seven hundred thousand people visit"
+      const n = { v: 0 };
+      tl.fromTo(n, { v: 0 }, { v: 700000, duration: 2.2, ease: "power3.out", onUpdate: () => { $("#num").textContent = Math.round(n.v / 1000).toLocaleString("en-GB") + (n.v > 699000 ? ",000+" : ",000"); } }, 1.1);
+      tl.fromTo("#lblN", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: "sine.out" }, 1.6);
+      tl.fromTo("#srcl", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: "sine.out" }, 3.0);
+      dots.forEach((d, k) => {
+        tl.fromTo(d, { attr: { cx: -60, cy: 640 } }, { attr: { cx: P[k].x, cy: P[k].y }, duration: 1.3, ease: "power2.out" }, 1.2 + k * 0.05);
+      });
+      // "They buy honey, dates and sadu from local families" — threads tie each buyer to a stall
+      tl.fromTo(".goods", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "back.out(2.5)", stagger: 0.05 }, 5.9);
+      tl.fromTo(ths, { strokeDasharray: 300, strokeDashoffset: 300 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.out", stagger: 0.08 }, 6.6);
+      // "Then they drive home" — everyone streams out along the road; threads stretch with them
+      tl.to("#s1", { autoAlpha: 0, y: -30, duration: 0.35, ease: "power2.in" }, 9.8);
+      tl.fromTo("#s2", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, 10.15);
+      tl.fromTo("#s2 .q:nth-child(1)", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 10.15);
+      tl.fromTo("#s2 .q:nth-child(2)", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 11.4);
+      tl.fromTo("#dest", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, ease: "sine.out" }, 10.2);
+      dots.forEach((d, k) => {
+        const t0 = 10.2 + (71 - k) * 0.025;
+        tl.to(d, { keyframes: [{ attr: { cy: 640, cx: P[k].x + 60 }, duration: 0.35 }, { attr: { cx: 1060 }, opacity: 0, duration: 1.1 }], ease: "power2.in" }, t0);
+      });
+      BUY.forEach((k, j) => {
+        const t0 = 10.2 + (71 - k) * 0.025;
+        tl.to(ths[j], { keyframes: [{ attr: { y2: 640, x2: P[k].x + 60 }, duration: 0.35 }, { attr: { x2: 1000 }, duration: 1.1 }], ease: "power2.in" }, t0);
+      });
+      // "and the relationship goes with them" — the threads snap
+      tl.to(ths, { opacity: 0, duration: 0.25, ease: "power2.in", stagger: 0.02 }, 11.5);
+      tl.fromTo("#kept", { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 12.4);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

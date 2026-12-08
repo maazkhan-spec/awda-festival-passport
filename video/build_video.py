@@ -5,6 +5,8 @@
 Needs: ffmpeg on PATH (or FFMPEG env var), Microsoft Edge (for screenshots), `pip install edge-tts pillow`.
 Outputs video/demo.mp4 and video/demo.srt next to the storyboard.
 
+Segments may also carry "audio" (a recording to play instead of narration), "clip" (seconds) and "caption".
+
 Storyboard format:
 {
   "voice": "en-GB-RyanNeural",
@@ -16,6 +18,7 @@ Storyboard format:
 }
 """
 import asyncio
+import hashlib
 import json
 import os
 import re
@@ -62,6 +65,16 @@ def shoot(shots, work, base_dir):
             cmd.insert(3, "--blink-settings=preferredColorScheme=1")
         subprocess.run(cmd, capture_output=True, timeout=120)
         print("shot", name, out.exists())
+
+
+def contain(img, bg):
+    """Letterbox the whole image on a brand-coloured canvas (for charts that must not be cropped)."""
+    img = img.convert("RGB")
+    r = min((W - 160) / img.width, (H - 260) / img.height)
+    img = img.resize((round(img.width * r), round(img.height * r)), Image.LANCZOS)
+    canvas = Image.new("RGB", (W, H), bg)
+    canvas.paste(img, ((W - img.width) // 2, 70))
+    return canvas
 
 
 def fit(img, crop=None):
@@ -131,6 +144,27 @@ def card(lines, brand, sub=None):
     return img
 
 
+def clip_frames(src, dur, work, tag, captions=None, brand=None):
+    """Turn a rendered motion clip into frames of `dur` seconds, burning in captions [(t0, t1, text)]."""
+    d = work / f"clip_{tag}"
+    shutil.rmtree(d, ignore_errors=True); d.mkdir()
+    subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(src), "-t", f"{dur:.3f}", "-vf", f"fps={FPS},scale={W}:{H}",
+                    str(d / "r_%05d.png")], check=True)
+    raw = sorted(d.glob("r_*.png"))
+    while len(raw) < round(dur * FPS):            # hold the last frame if the clip is shorter than the narration
+        raw.append(raw[-1])
+    out = []
+    for k, fp in enumerate(raw[:round(dur * FPS)]):
+        tt = k / FPS
+        line = next((x for a, b, x in (captions or []) if a <= tt < b), None)
+        if line:
+            fp2 = d / f"c_{k:05d}.png"
+            caption(Image.open(fp).convert("RGB"), line, brand).save(fp2, compress_level=1)
+            fp = fp2
+        out.append((fp, 1 / FPS))
+    return out
+
+
 async def tts(text, voice, path):
     import edge_tts
     for attempt in range(8):
@@ -167,16 +201,41 @@ def main(sb_path):
     frames, audio, subs, t = [], [], [], 0.0
     gap = 0.45
     # title card (silent)
-    p = work / "f_title.png"; card(sb["title"], brand, sb.get("title_sub")).save(p)
-    frames.append((p, 3.2)); t += 3.2
+    if sb.get("title_video"):
+        src = out_dir / sb["title_video"]
+        td = duration(src)
+        frames += clip_frames(src, td, work, "title"); t += td
+    else:
+        p = work / "f_title.png"; card(sb["title"], brand, sb.get("title_sub")).save(p)
+        frames.append((p, 3.2)); t += 3.2
     for i, seg in enumerate(sb["segments"]):
-        a = work / f"a_{i:02d}.mp3"
-        if not a.exists() or a.stat().st_size < 1000:
+        # narration is cached by its exact words and voice, so editing the text always re-records it
+        key = hashlib.sha1((sb["voice"] + "|" + seg.get("text", seg.get("audio", ""))).encode("utf-8")).hexdigest()[:10]
+        a = work / f"a_{i:02d}_{key}.mp3"
+        if "audio" in seg:
+            # a real recording (e.g. the worker's voice note), trimmed to `clip` seconds with a fade-out
+            clip = seg.get("clip", 8)
+            subprocess.run([FFMPEG, "-y", "-i", str((out_dir / seg["audio"]).resolve()), "-t", str(clip),
+                            "-af", f"afade=t=out:st={clip - 1.2}:d=1.2", str(a)], capture_output=True)
+            seg = {**seg, "text": seg["caption"]}
+        elif not a.exists() or a.stat().st_size < 1000:
             asyncio.run(tts(seg["text"], sb["voice"], a))
         dur = duration(a) + gap
         audio.append((a, t))
+        if "video" in seg:
+            parts = chunks(seg["text"])
+            total = sum(len(x) for x in parts)
+            caps, c0 = [], 0.0
+            for line in parts:
+                dj = dur * len(line) / total
+                caps.append((c0, c0 + dj, line)); subs.append((t + c0, t + c0 + dj, line)); c0 += dj
+            frames += clip_frames(out_dir / seg["video"], dur, work, f"s{i:02d}", caps, brand)
+            t += dur
+            continue
         if "shot" in seg:
             base = fit(Image.open(work / f"shot_{seg['shot']}.png"), seg.get("crop"))
+        elif seg.get("contain"):
+            base = contain(Image.open(out_dir / seg["image"]), seg.get("bg", "#fbf8f1"))
         else:
             base = fit(Image.open(out_dir / seg["image"]).convert("RGB"), seg.get("crop"))
         parts = chunks(seg["text"])
@@ -188,8 +247,13 @@ def main(sb_path):
             frames.append((fp, dj))
             subs.append((t, t + dj, line))
             t += dj
-    p = work / "f_end.png"; card(sb["end"], brand, sb.get("end_sub")).save(p)
-    frames.append((p, 4.0)); t += 4.0
+    if sb.get("end_video"):
+        src = out_dir / sb["end_video"]
+        td = duration(src)
+        frames += clip_frames(src, td, work, "end"); t += td
+    else:
+        p = work / "f_end.png"; card(sb["end"], brand, sb.get("end_sub")).save(p)
+        frames.append((p, 4.0)); t += 4.0
 
     # image sequence
     lst = work / "frames.txt"

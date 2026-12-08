@@ -3,3 +3,8 @@ Thumbs.db
 *.log
 .claude/
 video/_build/
+video/motion/*/.hyperframes/
+video/motion/*/node_modules/
+video/motion/*/renders/*
+!video/motion/*/renders/*.mp4
+video/_tts.py

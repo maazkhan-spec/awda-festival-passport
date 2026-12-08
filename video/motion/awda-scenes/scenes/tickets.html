@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/base.css" />
+    <style>
+      h2 { font-size: 72px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+      h2 em { font-style: normal; color: var(--saffron); }
+      .tix { position: absolute; top: 110px; left: 0; right: 0; display: flex; gap: 40px; }
+      .tk { flex: 1; height: 250px; border-radius: 20px; background: var(--paper); color: var(--paper-ink); position: relative; padding: 26px 30px 26px 150px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+      .tk::after { content: ""; position: absolute; left: 118px; top: 18px; bottom: 18px; border-left: 4px dashed #c9b79c; }
+      .tk .n { position: absolute; left: 0; top: 0; bottom: 0; width: 118px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 72px; font-weight: 700; color: #a3201c; line-height: 1; }
+      .tk .n small { font-size: 28px; font-weight: 600; margin-top: 6px; }
+      .tk b { font-size: 40px; line-height: 1.12; }
+      .tk span { font-size: 30px; color: #6e5b4b; font-weight: 500; }
+      .cal { position: absolute; top: 480px; left: 0; right: 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; }
+      .m { height: 120px; border-radius: 14px; background: var(--panel2); border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 600; color: var(--mute); }
+      .lab { position: absolute; top: 618px; font-size: 32px; font-weight: 600; white-space: nowrap; }
+      #lv { left: 133px; color: var(--green); } #lf { right: 0; color: var(--red); text-align: right; }
+      #lf, #lv, .tix .tk, #where { visibility: hidden; opacity: 0; }
+      #where { position: absolute; top: 664px; left: 133px; font-size: 32px; color: var(--ink); font-weight: 500; }
+      #where b { color: var(--saffron); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10.65" data-fps="30" data-width="1920" data-height="1080">
+      <div class="stage clip" id="stage" data-start="0" data-duration="10.65" data-track-index="0">
+        <div class="glow"></div>
+        <div class="sadu top"></div>
+        <div class="topbar"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#a3201c"/><path d="M6 24 16 7l10 17z" fill="#f4ebdd"/><path d="M11 24l5-8.5 5 8.5z" fill="#1d1512"/></svg><div class="eyebrow">Awda tickets · the new idea</div><div class="rule"></div></div>
+        <div class="safe">
+          <h2 id="h2">Stamps unlock rewards <em>for coming back</em></h2>
+          <div class="tix">
+            <div class="tk"><div class="n">3<small>stamps</small></div><b>Gahwa welcome</b><span>a café in Mirfa</span></div>
+            <div class="tk"><div class="n">5<small>stamps</small></div><b>Date-farm morning</b><span>a family farm in Liwa</span></div>
+            <div class="tk"><div class="n">8<small>stamps</small></div><b>Sunset dune walk</b><span>with a young local guide</span></div>
+          </div>
+          <div class="cal" id="cal"></div>
+          <div id="crowd" style="position:absolute;left:0;top:0;width:1600px;height:690px"></div>
+          <div class="lab" id="lv">Tickets valid 1 Feb – 31 Oct</div>
+          <div class="lab" id="lf">Festival weeks: not valid</div>
+          <div id="where">… and only at places <b>beyond the festival grounds</b></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      document.querySelector("#cal").innerHTML = M.map((m, i) => `<div class="m" id="m${i}">${m}</div>`).join("");
+      // 36 visitors piled on the festival months, who later spread across Feb–Oct
+      const CW = (1600 - 110) / 12, cx = i => i * (CW + 10) + CW / 2;
+      const V = [], H0 = [], H1 = [];
+      for (let k = 0; k < 36; k++) {
+        const m0 = k % 2 ? 11 : 0, j0 = Math.floor(k / 2), c0 = j0 % 4, r0 = Math.floor(j0 / 4);
+        H0.push({ x: cx(m0) + (c0 - 1.5) * 24 - 9, y: 455 - r0 * 22 });
+        const m1 = 1 + (k % 9), j1 = Math.floor(k / 9), c1 = j1 % 2, r1 = Math.floor(j1 / 2);
+        H1.push({ x: cx(m1) + (c1 - 0.5) * 24 - 9, y: 455 - r1 * 22 });
+        V.push(`<i class="vd" style="position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:#f4ebdd"></i>`);
+      }
+      document.querySelector("#crowd").innerHTML = V.join("");
+      const vds = gsap.utils.toArray(".vd");
+      const valid = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => "#m" + i);
+      const tl = gsap.timeline({ paused: true });
+      // "And here is the new idea."
+      tl.fromTo("#h2", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.2);
+      tl.fromTo(".m", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out", stagger: 0.04 }, 0.6);
+      // the festival months glow red: 11 Dec – 2 Jan
+      tl.fromTo(["#m11", "#m0"], { backgroundColor: "#2a211b", borderColor: "#3a2f26", color: "#bfae99" }, { backgroundColor: "#4a1b17", borderColor: "#ef5a4f", color: "#f4ebdd", duration: 0.5, ease: "sine.out" }, 1.4);
+      vds.forEach((d, k) => tl.fromTo(d, { x: H0[k].x, y: H0[k].y - 80, opacity: 0 }, { x: H0[k].x, y: H0[k].y, opacity: 1, duration: 0.35, ease: "bounce.out" }, 1.3 + k * 0.025));
+      tl.fromTo("#lf", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, ease: "sine.out" }, 1.6);
+      // "Stamps unlock Awda tickets"
+      tl.fromTo(".tix .tk", { autoAlpha: 0, y: 50, rotation: (k) => [-6, 4, -3][k] }, { autoAlpha: 1, y: 0, rotation: (k) => [-1.5, 1, -1][k], duration: 0.55, ease: "back.out(1.6)", stagger: 0.22 }, 2.75);
+      // "and they only open from February to October"
+      tl.fromTo(valid, { backgroundColor: "#2a211b", borderColor: "#3a2f26", color: "#bfae99" }, { backgroundColor: "#173a2a", borderColor: "#5cc08f", color: "#f4ebdd", duration: 0.3, ease: "sine.out", stagger: 0.12 }, 4.5);
+      vds.forEach((d, k) => tl.to(d, { x: H1[k].x, y: H1[k].y, duration: 0.9, ease: "power2.inOut" }, 4.6 + (k % 9) * 0.06));
+      tl.fromTo("#lv", { autoAlpha: 0, x: -20 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: "power3.out" }, 5.3);
+      // "at places beyond the festival grounds"
+      tl.fromTo("#where", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 7.05);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

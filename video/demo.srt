@@ -1,111 +1,115 @@
 1
-00:00:03,200 --> 00:00:04,132
+00:00:04,600 --> 00:00:05,532
 Every winter,
 
 2
-00:00:04,132 --> 00:00:09,654
+00:00:05,532 --> 00:00:11,054
 more than seven hundred thousand people visit the Liwa festival in Al Dhafra.
 
 3
-00:00:09,654 --> 00:00:14,888
+00:00:11,054 --> 00:00:16,288
 They buy honey, dates and sadu from local families. Then they drive home,
 
 4
-00:00:14,888 --> 00:00:17,470
+00:00:16,288 --> 00:00:18,870
 and the relationship goes with them.
 
 5
-00:00:17,470 --> 00:00:23,329
+00:00:18,870 --> 00:00:24,729
 AWDA is a festival passport. A producer fills in one short form,
 
 6
-00:00:23,329 --> 00:00:28,823
+00:00:24,729 --> 00:00:30,223
 and gets a QR poster for the stall in three minutes. No app,
 
 7
-00:00:28,823 --> 00:00:31,020
+00:00:30,223 --> 00:00:32,420
 no fee unless they sell.
 
 8
-00:00:31,020 --> 00:00:34,739
+00:00:32,420 --> 00:00:36,139
 A visitor points their camera at the poster.
 
 9
-00:00:34,739 --> 00:00:39,894
+00:00:36,139 --> 00:00:41,294
 The stamp lands in a passport that lives only on their phone.
 
 10
-00:00:39,894 --> 00:00:41,500
+00:00:41,294 --> 00:00:42,900
 No app, no sign-up.
 
 11
-00:00:41,500 --> 00:00:47,002
+00:00:42,900 --> 00:00:48,402
 One tap keeps the producer on WhatsApp. The producer now owns the customer,
 
 12
-00:00:47,002 --> 00:00:50,889
+00:00:48,402 --> 00:00:52,289
 and the visitor can reorder from anywhere in the UAE,
 
 13
-00:00:50,889 --> 00:00:52,650
+00:00:52,289 --> 00:00:54,050
 long after the festival.
 
 14
-00:00:52,650 --> 00:00:57,400
+00:00:54,050 --> 00:00:58,800
 Every stamp is collected in the visitor's Al Dhafra passport.
 
 15
-00:00:57,400 --> 00:01:01,581
+00:00:58,800 --> 00:01:02,981
 And here is the new idea. Stamps unlock Awda tickets,
 
 16
-00:01:01,581 --> 00:01:05,052
+00:01:02,981 --> 00:01:06,452
 and they only open from February to October,
 
 17
-00:01:05,052 --> 00:01:08,050
+00:01:06,452 --> 00:01:09,450
 at places beyond the festival grounds.
 
 18
-00:01:08,050 --> 00:01:12,526
+00:01:09,450 --> 00:01:13,926
 A coffee in Mirfa. A morning on a Liwa date farm.
 
 19
-00:01:12,526 --> 00:01:18,738
+00:01:13,926 --> 00:01:20,138
 A boat day toward Dalma. The December crowd becomes visits all year,
 
 20
-00:01:18,738 --> 00:01:20,930
+00:01:20,138 --> 00:01:22,330
 across the whole region.
 
 21
-00:01:20,930 --> 00:01:23,763
+00:01:22,330 --> 00:01:25,133
 Young people of Al Dhafra become Rafeeq.
 
 22
-00:01:23,763 --> 00:01:28,578
-They sign up stalls with their own code, record each family's story,
+00:01:25,133 --> 00:01:30,177
+They sign up stalls with their own code, write down each family's story,
 
 23
-00:01:28,578 --> 00:01:31,340
+00:01:30,177 --> 00:01:32,910
 and earn from every reorder they bring.
 
 24
-00:01:31,340 --> 00:01:36,892
+00:01:32,910 --> 00:01:38,462
 Every real result goes into a public ledger: reorders after visitors left,
 
 25
-00:01:36,892 --> 00:01:42,520
+00:01:38,462 --> 00:01:44,090
 tickets used, and the money that stayed in Al Dhafra. Nothing is estimated.
 
 26
-00:01:42,520 --> 00:01:48,847
+00:01:44,090 --> 00:01:50,617
 AWDA costs almost nothing to run. It works offline, in Arabic and English,
 
 27
-00:01:48,847 --> 00:01:50,729
+00:01:50,617 --> 00:01:52,558
 and it is open source.
 
 28
-00:01:50,729 --> 00:01:56,030
-We go live at the Liwa festival from the eleventh of December.
+00:01:52,558 --> 00:01:57,145
+The Liwa festival opens on the eleventh of December,
+
+29
+00:01:57,145 --> 00:01:59,350
+and AWDA is ready for it.
