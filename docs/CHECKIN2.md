@@ -12,4 +12,4 @@ Every stall at Liwa International Festival gets an AWDA QR poster. A visitor sca
 - Code: https://github.com/maazkhan-spec/awda-festival-passport
 - Demo video (2:05) and 8-slide deck are done: https://github.com/maazkhan-spec/awda-festival-passport/blob/main/video/demo.mp4 · https://maazkhan-spec.github.io/awda-festival-passport/pitch.html
 
-**Next:** first real producers and visitors at the festival, first reorders after visitors leave, and Awda ticket hosts in Mirfa and Liwa.
+**Next:** an online pilot: small UAE producers make their stall page and QR poster themselves, and test visitors collect stamps, keep a producer and send a reorder. Every result goes into the public ledger.
