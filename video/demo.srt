@@ -99,17 +99,33 @@ Every real result goes into a public ledger: reorders after visitors left,
 tickets used, and the money that stayed in Al Dhafra. Nothing is estimated.
 
 26
-00:01:44,090 --> 00:01:50,617
-AWDA costs almost nothing to run. It works offline, in Arabic and English,
+00:01:44,090 --> 00:01:48,310
+We have already put it in front of real visitors, online.
 
 27
-00:01:50,617 --> 00:01:52,558
-and it is open source.
+00:01:48,310 --> 00:01:51,049
+Both found it easy, four out of five.
 
 28
-00:01:52,558 --> 00:01:57,145
-The Liwa festival opens on the eleventh of December,
+00:01:51,049 --> 00:01:55,046
+Both would keep a producer on WhatsApp to order again.
 
 29
-00:01:57,145 --> 00:01:59,350
+00:01:55,046 --> 00:01:59,710
+And one said a ticket alone would bring them back to Al Dhafra.
+
+30
+00:01:59,710 --> 00:02:06,041
+AWDA costs almost nothing to run. It works offline, in Arabic and English,
+
+31
+00:02:06,041 --> 00:02:07,923
+and it is open source.
+
+32
+00:02:07,923 --> 00:02:12,371
+The Liwa festival opens on the eleventh of December,
+
+33
+00:02:12,371 --> 00:02:14,510
 and AWDA is ready for it.
