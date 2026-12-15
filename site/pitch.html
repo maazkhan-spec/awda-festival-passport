@@ -89,7 +89,8 @@ body{background:#0b0806}
 </div><div class="ft"><span>AWDA</span><span>5 / 8</span></div></div></section>
 
 <section class="slide"><div class="s dark"><div class="sd"></div><div class="in">
-  <h2>Proof: live at Liwa International Festival from 11 December.</h2>
+  <h2>Proof: tested with real people, counted only when real.</h2>
+  <p>Online tests, with consent and no names: 2 visitors rated it 4/5 for ease, both would keep a producer on WhatsApp to reorder, and one said an Awda ticket would bring them back to Al Dhafra (one maybe).</p>
   <div class="g4" id="proof"></div>
   <p id="proofNote">Every number comes from the public ledger in the repository. Each entry has an anonymised screenshot as evidence.</p>
 </div><div class="ft"><span>Live from site/data/ledger.csv</span><span>6 / 8</span></div></div></section>
@@ -140,7 +141,7 @@ body{background:#0b0806}
     const v = rows.filter(r => ["reorder", "ticket_redeemed", "experience_booked"].includes(r.type)).reduce((s, r) => s + (Number(r.aed) || 0), 0);
     const K = [[c("producer_joined"), "producers live"], [c("keep"), "visitors kept a producer"], [c("reorder"), "reorders after leaving"], ["AED " + v.toLocaleString("en"), "value that stayed"]];
     $("#proof").innerHTML = K.map(([k, t]) => `<div class="box"><b class="k" style="font-size:5cqw;color:#f2a83b">${k}</b><p>${t}</p></div>`).join("");
-    if (!rows.length) $("#proofNote").textContent = "The pilot starts at Liwa International Festival on 11 December. These counters fill from the public ledger as real events happen; nothing is estimated.";
+    if (!rows.length) $("#proofNote").textContent = "These counters fill from the public ledger only as real events happen: producers, kept customers, reorders and money that stayed. Nothing is estimated.";
   });
   const slides = [...document.querySelectorAll(".slide")];
   const go = d => { const y = $("#deck").scrollTop, h = $("#deck").clientHeight; const i = Math.round(y / h) + d; slides[Math.max(0, Math.min(slides.length - 1, i))].scrollIntoView(); };
