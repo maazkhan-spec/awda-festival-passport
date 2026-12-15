@@ -96,7 +96,7 @@ section{margin-top:22px}
         </div>
         <div class="stamp${fresh ? " new" : ""}">${A.stampSVG(P, st ? st.t : Date.now())}</div>
       </div>
-      ${P.s ? `<p class="story">${A.esc(P.s)}</p>` : ""}
+      ${P.s ? `<p class="story">${A.esc(A.lang === "ar" && P.sA || P.s)}</p>` : ""}
       <section>
         <button class="btn wa block" id="keep" type="button">${A.t("stall.keep")}</button>
         <p class="hint">${A.t("stall.keepP")}</p>
