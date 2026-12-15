@@ -118,7 +118,7 @@ pre{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);bo
   ["#keepq", "#backq", "#posterq", "#rewardq"].forEach((id, k) => radios(id, "q" + k, ["Yes", "Maybe", "No"]));
   const val = n => { const e = document.querySelector(`input[name="${n}"]:checked`); return e ? e.value : "-"; };
   const role = () => val("role");
-  const code = (() => { try { let c = localStorage.getItem("awda.tester"); if (!c) { c = "T-" + A.rand(4); localStorage.setItem("awda.tester", c); } return c; } catch (e) { return "T-" + A.rand(4); } })();
+  const code = "T-" + A.rand(4); // a fresh code for every test, even on a shared phone
 
   $("#consent").addEventListener("change", e => { $("#rest").hidden = !e.target.checked; });
   document.querySelectorAll('input[name="role"]').forEach(r => r.addEventListener("change", () => {
