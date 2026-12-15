@@ -19,7 +19,8 @@
 .opts input{width:auto;min-height:0}
 .scale{display:flex;gap:8px;flex-wrap:wrap}
 .scale label{flex:1;justify-content:center;min-width:54px}
-.tasks a{display:block;margin-top:8px}
+.tasks a,.tasks button{display:flex;margin-top:8px}
+#frame{width:100%;height:640px;margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
 .ok{color:var(--green);font-weight:700}
 pre{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:14px}
 [hidden]{display:none!important}
@@ -50,13 +51,14 @@ pre{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);bo
 
     <div class="card step" id="visitorTask">
       <h2><i>3</i>Collect three stamps</h2>
-      <p>Open each demo stall below, like scanning a QR code at a stall. Tap <b>Keep</b> on any producer you like. Then come back to this page.</p>
+      <p>Tap each demo stall below. It opens here, just like scanning the QR code at a real stall, and the stamp lands in your passport. Try <b>Keep</b> or an order on any producer you like.</p>
       <div class="tasks">
-        <a class="btn block" href="s.html?p=demo-honey" target="_blank" rel="noopener">Stall 1: Sidr honey</a>
-        <a class="btn block" href="s.html?p=demo-dates" target="_blank" rel="noopener">Stall 2: Liwa dates</a>
-        <a class="btn block" href="s.html?p=demo-sadu" target="_blank" rel="noopener">Stall 3: Sadu weaving</a>
-        <a class="btn block" href="passport.html" target="_blank" rel="noopener">Then open your passport</a>
+        <button class="btn block" type="button" data-open="s.html?p=demo-honey">Stall 1: Sidr honey</button>
+        <button class="btn block" type="button" data-open="s.html?p=demo-dates">Stall 2: Liwa dates</button>
+        <button class="btn block" type="button" data-open="s.html?p=demo-sadu">Stall 3: Sadu weaving</button>
+        <button class="btn block" type="button" data-open="passport.html">Then open your passport</button>
       </div>
+      <iframe id="frame" title="AWDA stall" hidden></iframe>
       <p class="hint" id="pstate"></p>
     </div>
 
@@ -128,16 +130,20 @@ pre{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);bo
   // read the passport this browser holds, so the result shows what the tester actually did
   const passport = () => {
     const s = A.load(), ids = new Set(s.stamps.map(x => x.id));
-    return { stamps: ids.size, kept: s.kept.length, tickets: s.tickets.length };
+    return { stamps: ids.size, kept: s.kept.length, tickets: s.tickets.length, orders: s.orders.length };
   };
   const showState = () => { const p = passport(); $("#pstate").innerHTML = p.stamps >= 3 ? `<span class="ok">Done: ${p.stamps} stamps, ${p.tickets} ticket(s) unlocked.</span>` : `Stamps so far: ${p.stamps} of 3.`; };
+  document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => {
+    const f = $("#frame"); f.hidden = false; f.src = b.dataset.open; f.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+  $("#frame").addEventListener("load", () => { showState(); setTimeout(showState, 1200); });
   showState(); window.addEventListener("focus", showState); document.addEventListener("visibilitychange", showState);
 
   $("#make").onclick = () => {
     const d = new Date(), day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     const p = passport(), lines = ["AWDA test result", `Tester: ${code} · ${day} · consent: yes`, `Role: ${role()} · lives in: ${$("#where").value.trim() || "-"}`];
     if (role() === "visitor") {
-      lines.push(`Passport on this phone: ${p.stamps} stamps, ${p.kept} producer(s) kept, ${p.tickets} ticket(s)`);
+      lines.push(`Passport on this phone: ${p.stamps} stamps, ${p.kept} producer(s) kept, ${p.orders} order(s) tried, ${p.tickets} ticket(s)`);
       lines.push(`Easy (1-5): ${val("easy")} · keep on WhatsApp: ${val("q0")} · ticket would bring me back: ${val("q1")}`);
     } else {
       lines.push(`Made a stall page in: ${$("#mins").value.trim() || "-"} min`);
