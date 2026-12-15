@@ -40,13 +40,9 @@
 
 ## 4. Proof (30 points — our biggest focus)
 
-The festival opens on 11 December, inside our build window. We run AWDA live:
+**Tested with real people, online.** The team could not travel to Liwa during the build window, so the first tests ran online with the [test page](https://maazkhan-spec.github.io/awda-festival-passport/test.html), with consent and without names. Two visitors tried it: one collected all three demo stamps and unlocked a first Awda ticket; the other's stamps opened in a different browser, so the demo stalls now open inside the test page. Both rated it 4/5 for ease and both would keep a producer on WhatsApp to reorder. Asked whether an Awda ticket would bring them back to Al Dhafra: one yes, one maybe. Log: [proof/user-tests/](proof/user-tests/).
 
-- Producers onboarded, QR posters printed, visitors stamped (logged with consent, names removed).
-- **Reorders after the visitor left** — the headline proof.
-- Awda tickets claimed and booked for off-season dates.
-- Rafeeq sign-ups and earnings.
-- At the finals in Liwa (25–27 December, festival still running): judges scan a stall and get stamped, live.
+**Not yet, and not invented.** Real producers at the festival, reorders after visitors leave, tickets used and Rafeeq earnings. The [public ledger](https://maazkhan-spec.github.io/awda-festival-passport/impact.html) stays at zero until real events happen. Any producer can make their own stall and QR poster today at [join.html](https://maazkhan-spec.github.io/awda-festival-passport/join.html), with no help from us.
 
 Logs and photos: [proof/](proof/).
 
