@@ -28,83 +28,83 @@ pre{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);bo
 </head>
 <body>
 <main class="wrap">
-  <h1>Try AWDA and tell us what you think</h1>
-  <p class="lead">This takes about 5 minutes on your phone. At the end you get a short message to send back to the team. It never includes your name.</p>
+  <h1 data-i18n="tp.h1">Try AWDA and tell us what you think</h1>
+  <p class="lead" data-i18n="tp.lead">This takes about 5 minutes on your phone. At the end you get a short message to send back to the team. It never includes your name.</p>
 
   <div class="card step">
-    <h2><i>1</i>Your consent</h2>
+    <h2><i>1</i><span data-i18n="tp.consent">Your consent</span></h2>
     <p>We are taking part in the Tatweer Hackathon and building AWDA for Al Dhafra. We would like you to try it and tell us what you think. Your answers are saved without your name. You can stop at any time.</p>
     <p dir="rtl" lang="ar">نحن مشاركون في هاكاثون تطوير ونبني «عودة» لمنطقة الظفرة. نود أن تجرب التطبيق وتخبرنا برأيك. تُحفظ إجاباتك بدون اسمك، ويمكنك التوقف في أي وقت.</p>
-    <div class="opts"><label><input type="checkbox" id="consent"> I agree to take part</label></div>
+    <div class="opts"><label><input type="checkbox" id="consent"> <span data-i18n="tp.agree">I agree to take part</span></label></div>
   </div>
 
   <div id="rest" hidden>
     <div class="card step">
-      <h2><i>2</i>Who are you?</h2>
+      <h2><i>2</i><span data-i18n="tp.who">Who are you?</span></h2>
       <div class="opts" id="role">
-        <label><input type="radio" name="role" value="visitor" checked> A visitor (I go to festivals or markets)</label>
-        <label><input type="radio" name="role" value="producer"> A producer or seller (I sell food, crafts or services)</label>
+        <label><input type="radio" name="role" value="visitor" checked> <span data-i18n="tp.visitor">A visitor (I go to festivals or markets)</span></label>
+        <label><input type="radio" name="role" value="producer"> <span data-i18n="tp.producer">A producer or seller (I sell food, crafts or services)</span></label>
       </div>
-      <label for="where">Where do you live? (emirate or town, optional)</label>
+      <label for="where" data-i18n="tp.where">Where do you live? (emirate or town, optional)</label>
       <input id="where" maxlength="40" placeholder="e.g. Abu Dhabi">
     </div>
 
     <div class="card step" id="visitorTask">
-      <h2><i>3</i>Collect three stamps</h2>
-      <p>Tap each demo stall below. It opens here, just like scanning the QR code at a real stall, and the stamp lands in your passport. Try <b>Keep</b> or an order on any producer you like.</p>
+      <h2><i>3</i><span data-i18n="tp.collect">Collect three stamps</span></h2>
+      <p data-i18n="tp.collectP">Tap each demo stall below. It opens here, just like scanning the QR code at a real stall, and the stamp lands in your passport. Try "Keep" or an order on any producer you like.</p>
       <div class="tasks">
-        <button class="btn block" type="button" data-open="s.html?p=demo-honey">Stall 1: Sidr honey</button>
-        <button class="btn block" type="button" data-open="s.html?p=demo-dates">Stall 2: Liwa dates</button>
-        <button class="btn block" type="button" data-open="s.html?p=demo-sadu">Stall 3: Sadu weaving</button>
-        <button class="btn block" type="button" data-open="passport.html">Then open your passport</button>
+        <button class="btn block" type="button" data-open="s.html?p=demo-honey" data-i18n="tp.stall1">Stall 1: Sidr honey</button>
+        <button class="btn block" type="button" data-open="s.html?p=demo-dates" data-i18n="tp.stall2">Stall 2: Liwa dates</button>
+        <button class="btn block" type="button" data-open="s.html?p=demo-sadu" data-i18n="tp.stall3">Stall 3: Sadu weaving</button>
+        <button class="btn block" type="button" data-open="passport.html" data-i18n="tp.openPass">Then open your passport</button>
       </div>
       <iframe id="frame" title="AWDA stall" hidden></iframe>
       <p class="hint" id="pstate"></p>
     </div>
 
     <div class="card step" id="producerTask" hidden>
-      <h2><i>3</i>Make your own stall page</h2>
-      <p>Open the form and make a stall page with your real products (or test ones). Time yourself. You get a QR poster at the end. Then come back to this page.</p>
-      <div class="tasks"><a class="btn block red" href="join.html" target="_blank" rel="noopener">Open the stall form</a></div>
-      <label for="mins">How many minutes did it take?</label>
+      <h2><i>3</i><span data-i18n="tp.make">Make your own stall page</span></h2>
+      <p data-i18n="tp.makeP">Open the form and make a stall page with your real products (or test ones). Time yourself. You get a QR poster at the end. Then come back to this page.</p>
+      <div class="tasks"><a class="btn block red" href="join.html" target="_blank" rel="noopener" data-i18n="tp.openForm">Open the stall form</a></div>
+      <label for="mins" data-i18n="tp.mins">How many minutes did it take?</label>
       <input id="mins" inputmode="numeric" maxlength="3" placeholder="e.g. 4">
     </div>
 
     <div class="card step">
-      <h2><i>4</i>A few questions</h2>
-      <label>How easy was it? (1 = very hard, 5 = very easy)</label>
+      <h2><i>4</i><span data-i18n="tp.qs">A few questions</span></h2>
+      <label data-i18n="tp.easy">How easy was it? (1 = very hard, 5 = very easy)</label>
       <div class="opts scale" id="easy"></div>
 
       <div id="vq">
-        <label>Would you keep a producer on WhatsApp like this, to order again after the festival?</label>
+        <label data-i18n="tp.keepq">Would you keep a producer on WhatsApp like this, to order again after the festival?</label>
         <div class="opts" id="keepq"></div>
-        <label>Stamps unlock an "Awda ticket", valid only from February to October, somewhere in Al Dhafra outside the festival (a coffee in Mirfa, a date-farm morning in Liwa, a sunset dune walk). Would that make you come back to Al Dhafra?</label>
+        <label data-i18n="tp.backq">Stamps unlock an "Awda ticket", valid only from February to October, somewhere in Al Dhafra outside the festival (a coffee in Mirfa, a date-farm morning in Liwa, a sunset dune walk). Would that make you come back to Al Dhafra?</label>
         <div class="opts" id="backq"></div>
       </div>
       <div id="pq" hidden>
-        <label>Would you put this QR poster on your stall?</label>
+        <label data-i18n="tp.posterq">Would you put this QR poster on your stall?</label>
         <div class="opts" id="posterq"></div>
-        <label>Would you offer a small reward for customers who come back after the festival?</label>
+        <label data-i18n="tp.rewardq">Would you offer a small reward for customers who come back after the festival?</label>
         <div class="opts" id="rewardq"></div>
       </div>
 
-      <label for="liked">What did you like most?</label>
+      <label for="liked" data-i18n="tp.liked">What did you like most?</label>
       <input id="liked" maxlength="160">
-      <label for="fix">What was confusing, or what should change?</label>
+      <label for="fix" data-i18n="tp.fix">What was confusing, or what should change?</label>
       <input id="fix" maxlength="160">
     </div>
 
     <div class="card step">
-      <h2><i>5</i>Send it to the team</h2>
-      <button class="btn red block" id="make" type="button">Make my result</button>
+      <h2><i>5</i><span data-i18n="tp.send">Send it to the team</span></h2>
+      <button class="btn red block" id="make" type="button" data-i18n="tp.result">Make my result</button>
       <div id="out" hidden>
         <pre id="txt"></pre>
         <div class="row">
-          <a class="btn wa" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a>
-          <a class="btn" id="mail">Send by email</a>
-          <button class="btn" id="copy" type="button">Copy</button>
+          <a class="btn wa" id="wa" target="_blank" rel="noopener" data-i18n="tp.wa">Send on WhatsApp</a>
+          <a class="btn" id="mail" data-i18n="tp.mail">Send by email</a>
+          <button class="btn" id="copy" type="button" data-i18n="tp.copy">Copy</button>
         </div>
-        <p class="hint">Send it to the person who shared this page with you.</p>
+        <p class="hint" data-i18n="tp.hint">Send it to the person who shared this page with you.</p>
       </div>
     </div>
   </div>
@@ -115,9 +115,10 @@ pre{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);bo
 {
   const A = window.AWDA, $ = s => document.querySelector(s);
   A.shell();
-  const radios = (id, name, opts) => { $(id).innerHTML = opts.map(o => `<label><input type="radio" name="${name}" value="${o}"> ${o}</label>`).join(""); };
+  const radios = (id, name, opts) => { $(id).innerHTML = opts.map(o => { const k = /\d/.test(o) ? "" : ` data-i18n="tp.${o.toLowerCase()}"`; return `<label><input type="radio" name="${name}" value="${o}"> <span${k}>${o}</span></label>`; }).join(""); };
   radios("#easy", "easy", ["1", "2", "3", "4", "5"]);
   ["#keepq", "#backq", "#posterq", "#rewardq"].forEach((id, k) => radios(id, "q" + k, ["Yes", "Maybe", "No"]));
+  A.applyLang();
   const val = n => { const e = document.querySelector(`input[name="${n}"]:checked`); return e ? e.value : "-"; };
   const role = () => val("role");
   const code = "T-" + A.rand(4); // a fresh code for every test, even on a shared phone
@@ -132,12 +133,12 @@ pre{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);bo
     const s = A.load(), ids = new Set(s.stamps.map(x => x.id));
     return { stamps: ids.size, kept: s.kept.length, tickets: s.tickets.length, orders: s.orders.length };
   };
-  const showState = () => { const p = passport(); $("#pstate").innerHTML = p.stamps >= 3 ? `<span class="ok">Done: ${p.stamps} stamps, ${p.tickets} ticket(s) unlocked.</span>` : `Stamps so far: ${p.stamps} of 3.`; };
+  const showState = () => { const p = passport(); $("#pstate").innerHTML = p.stamps >= 3 ? `<span class="ok">${A.esc(A.t("tp.done", { n: p.stamps, t: p.tickets }))}</span>` : A.esc(A.t("tp.sofar", { n: p.stamps })); };
   document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => {
     const f = $("#frame"); f.hidden = false; f.src = b.dataset.open; f.scrollIntoView({ behavior: "smooth", block: "start" });
   }));
   $("#frame").addEventListener("load", () => { showState(); setTimeout(showState, 1200); });
-  showState(); window.addEventListener("focus", showState); document.addEventListener("visibilitychange", showState);
+  showState(); document.addEventListener("awda:lang", showState); window.addEventListener("focus", showState); document.addEventListener("visibilitychange", showState);
 
   $("#make").onclick = () => {
     const d = new Date(), day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -156,7 +157,7 @@ pre{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);bo
     $("#mail").href = "mailto:?subject=" + encodeURIComponent("AWDA test result " + code) + "&body=" + encodeURIComponent(t);
     $("#out").scrollIntoView({ behavior: "smooth" });
   };
-  $("#copy").onclick = async () => { try { await navigator.clipboard.writeText($("#txt").textContent); A.toast("Copied"); } catch (e) { A.toast("Select the text to copy it"); } };
+  $("#copy").onclick = async () => { try { await navigator.clipboard.writeText($("#txt").textContent); A.toast(A.t("tp.copied")); } catch (e) { A.toast(A.t("tp.selcopy")); } };
 }
 </script>
 </body>
