@@ -227,7 +227,7 @@
     stall = o; url = A.stallURL(o);
     $("#open").href = url;
     $("#out").hidden = false; poster();
-    if (A.TEAM_WA) { const s = $("#send"); s.hidden = false; s.href = A.wa(A.TEAM_WA, "AWDA new stall: " + o.n + " (" + A.town(o.tw) + ")\n" + url); }
+    if (!DEMO && A.TEAM_WA) { const s = $("#send"); s.hidden = false; s.href = A.wa(A.TEAM_WA, "AWDA new stall: " + o.n + " (" + A.town(o.tw) + ")\n" + url); }
     $("#out").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
   $("#print").addEventListener("click", () => { if (!$("#poster").hidden) { try { window.print(); } catch (e) {} } });
