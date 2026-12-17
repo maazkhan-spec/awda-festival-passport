@@ -74,6 +74,8 @@ window.AWDA_I18N = {
     "rf.d3t": "Host experiences", "rf.d3": "Turn what you know into an Awda ticket: a dune walk, a farm morning, a sea day.",
     "rf.earn": "How you earn", "rf.e1": "AED 25 for every producer you sign up who gets a reorder", "rf.e2": "5% of that producer's AWDA reorders for 12 months", "rf.e3": "The full price of experiences you host",
     "rf.code": "Get your Rafeeq code", "rf.name": "Your first name or nickname", "rf.make": "Make my code", "rf.yours": "Your Rafeeq code",
+    "rf.copy": "Copy sign-up link", "rf.qr": "QR code for your producer sign-up link",
+    "rf.qrUnavailable": "The QR code isn’t available. Copy the sign-up link or share your Rafeeq code instead.",
     "rf.link": "Your sign-up link for producers", "rf.board": "Rafeeq board", "rf.boardP": "From the public ledger.",
     "rf.none": "No Rafeeq entries in the ledger yet.",
 
@@ -201,6 +203,8 @@ window.AWDA_I18N = {
     "rf.d3t": "يستضيف التجارب", "rf.d3": "حوّل ما تعرفه إلى تذكرة عودة: مشي على الكثبان، صباح في مزرعة، يوم في البحر.",
     "rf.earn": "كيف تكسب", "rf.e1": "٢٥ درهماً عن كل منتج تسجّله ويحصل على طلب متكرر", "rf.e2": "٥٪ من طلبات ذلك المنتج عبر عودة لمدة ١٢ شهراً", "rf.e3": "كامل سعر التجارب التي تستضيفها",
     "rf.code": "احصل على رمز الرفيق", "rf.name": "اسمك الأول أو لقبك", "rf.make": "اصنع رمزي", "rf.yours": "رمز الرفيق الخاص بك",
+    "rf.copy": "انسخ رابط التسجيل", "rf.qr": "رمز QR لرابط تسجيل المنتجين",
+    "rf.qrUnavailable": "رمز QR غير متاح. انسخ رابط التسجيل أو شارك رمز الرفيق بدلاً منه.",
     "rf.link": "رابط التسجيل الخاص بك للمنتجين", "rf.board": "لوحة الرفقاء", "rf.boardP": "من السجل العام.",
     "rf.none": "لا قيود للرفقاء في السجل بعد.",
 
