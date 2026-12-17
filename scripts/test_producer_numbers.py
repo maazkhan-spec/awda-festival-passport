@@ -1,8 +1,7 @@
 """AWDA bilingual producer prices: real QR decode and visitor preview, with local fixtures.
 
-Requires Python Playwright with Chromium, Pillow and zxing-cpp. AWDA_QR_JS points
-to the app's pinned qrcode-generator@1.4.4/qrcode.min.js. Set AWDA_CHROMIUM to use
-a different browser binary. Test traffic stays on localhost; no live contact.
+Requires Python Playwright with Chromium, Pillow and zxing-cpp. Set AWDA_CHROMIUM
+to use a different browser binary. Test traffic stays on localhost; no live contact.
 """
 from functools import partial
 from http.server import ThreadingHTTPServer
@@ -158,8 +157,6 @@ def test_draft_and_errors(page, origin):
 
 def main():
     root = Path(__file__).resolve().parents[1] / "site"
-    qr_js = Path(os.environ["AWDA_QR_JS"]).resolve()
-    assert qr_js.is_file()
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietFileServer, directory=root))
     origin = f"http://127.0.0.1:{server.server_port}"
     Thread(target=server.serve_forever, daemon=True).start()
@@ -170,8 +167,6 @@ def main():
             def local(route):
                 if route.request.url.startswith(origin + "/"):
                     route.continue_()
-                elif route.request.url == "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js":
-                    route.fulfill(path=qr_js, content_type="text/javascript")
                 else:
                     route.abort()
             context.route("**/*", local)

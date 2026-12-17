@@ -1,5 +1,4 @@
-"""Browser regression for the producer example. Run with Python Playwright, Chromium,
-and AWDA_QR_JS pointing to AWDA's pinned qrcode-generator@1.4.4/qrcode.min.js.
+"""Browser regression for the producer example. Run with Python Playwright and Chromium.
 All inputs are fixtures; nothing is posted, shared, or added to the public ledger.
 """
 import base64
@@ -25,8 +24,6 @@ def payload(link):
 
 def main():
     site = Path(__file__).resolve().parents[1] / "site"
-    qr = Path(os.environ["AWDA_QR_JS"]).resolve()
-    assert qr.is_file(), "Provide the pinned qrcode-generator script in AWDA_QR_JS"
     server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(QuietFileServer, directory=site))
     origin = f"http://127.0.0.1:{server.server_port}"
     Thread(target=server.serve_forever, daemon=True).start()
@@ -38,8 +35,6 @@ def main():
                 url = route.request.url
                 if url.startswith(origin + "/"):
                     route.continue_()
-                elif url == "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js":
-                    route.fulfill(path=qr, content_type="text/javascript")
                 else:
                     route.abort()
             context.route("**/*", local_only)

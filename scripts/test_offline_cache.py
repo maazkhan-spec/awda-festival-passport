@@ -46,7 +46,11 @@ class TestServer(SimpleHTTPRequestHandler):
             self.respond(200, "new network document", "text/plain")
         elif self.path.startswith(SITE_PATH):
             self.path = self.path[len(SITE_PATH) - 1:]
-            super().do_GET()
+            try:
+                super().do_GET()
+            except (BrokenPipeError, ConnectionResetError):
+                # Chromium may cancel parallel cache requests after an install fails.
+                self.close_connection = True
         else:
             self.send_error(404)
 
@@ -68,8 +72,8 @@ def test_cache_isolation(browser, url, server):
     page = context.new_page()
     page.goto(url)
     page.evaluate("""async () => {
-        const names = ["sibling-offline-v7", "awda-v3-backup", "awda-festival-passport-v5",
-                       "awda-v1", "awda-v2", "awda-v3"];
+        const names = ["sibling-offline-v7", "awda-v3-backup", "awda-festival-passport-v6",
+                       "awda-v1", "awda-v2", "awda-v3", "awda-festival-passport-v4"];
         for (const name of names) {
             const cache = await caches.open(name);
             await cache.put("index.html", new Response("fixture: " + name));
@@ -78,10 +82,10 @@ def test_cache_isolation(browser, url, server):
     }""")
     register(page)
     names = page.evaluate("caches.keys()")
-    retained = {"sibling-offline-v7", "awda-v3-backup", "awda-festival-passport-v5"}
+    retained = {"sibling-offline-v7", "awda-v3-backup", "awda-festival-passport-v6"}
     assert retained <= set(names), f"AWDA deleted a cache it does not own: {retained - set(names)}"
-    assert not {"awda-v1", "awda-v2", "awda-v3"} & set(names), names
-    assert "awda-festival-passport-v4" in names, names
+    assert not {"awda-v1", "awda-v2", "awda-v3", "awda-festival-passport-v4"} & set(names), names
+    assert "awda-festival-passport-v5" in names, names
     assert page.evaluate("""async () => {
         const c = await caches.open("sibling-offline-v7");
         const r = await c.match("index.html");
