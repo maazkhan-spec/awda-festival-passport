@@ -72,7 +72,11 @@
   function fmtDate(d) {
     return new Date(d).toLocaleDateString(L === "ar" ? "ar-AE" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
   }
-  function aed(n) { return (L === "ar" ? "" : "AED ") + Number(n || 0).toLocaleString(L === "ar" ? "ar-AE" : "en-AE", { maximumFractionDigits: 0 }) + (L === "ar" ? " د.إ" : ""); }
+  function aed(n, withFils = false) {
+    const amount = Number(n || 0), fraction = withFils && !Number.isInteger(amount) ? 2 : 0;
+    return (L === "ar" ? "" : "AED ") + amount.toLocaleString(L === "ar" ? "ar-AE" : "en-AE",
+      { minimumFractionDigits: fraction, maximumFractionDigits: fraction }) + (L === "ar" ? " د.إ" : "");
+  }
 
   // ---------- stall encoding: the stall lives inside its own QR link ----------
   // compact form: {n:name, nA:name ar, w:whatsapp, c:category, tw:town, s:story, i:[[item,price]], r:rafeeq, v:1}

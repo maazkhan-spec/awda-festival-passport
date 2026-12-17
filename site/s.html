@@ -113,9 +113,9 @@ section{margin-top:22px}
       </section>
       ${items.length ? `<section class="card">
         <h2 style="font-size:22px">${A.t("stall.menu")}</h2>
-        ${items.map((it, k) => `<div class="item"><span>${A.esc(it[0])}</span><span class="p">${A.aed(it[1])}</span>
+        ${items.map((it, k) => `<div class="item"><span>${A.esc(it[0])}</span><span class="p">${A.aed(it[1], true)}</span>
           <span class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="-">−</button><output id="q${k}">${qty[k] || 0}</output><button type="button" data-k="${k}" data-d="1" aria-label="+">+</button></span></div>`).join("")}
-        <div class="tot"><span>${A.t("stall.total")}</span><span id="tot">${A.aed(total())}</span></div>
+        <div class="tot"><span>${A.t("stall.total")}</span><span id="tot">${A.aed(total(), true)}</span></div>
         <label for="city">${A.t("stall.deliver")}</label>
         <input id="city" autocomplete="address-level2" placeholder="${A.esc(A.t("stall.deliverPh"))}" value="${A.esc(S.city || "")}">
         <button class="btn red block" id="order" type="button" style="margin-top:12px" ${total() ? "" : "disabled"}>${A.t("stall.order")}</button>
@@ -127,11 +127,14 @@ section{margin-top:22px}
     $("#keep").addEventListener("click", keep);
     app.querySelectorAll(".qty button").forEach(b => b.addEventListener("click", () => {
       const k = +b.dataset.k; qty[k] = Math.max(0, Math.min(99, (qty[k] || 0) + Number(b.dataset.d)));
-      $("#q" + k).textContent = qty[k]; $("#tot").textContent = A.aed(total()); $("#order").disabled = !total();
+      $("#q" + k).textContent = qty[k]; $("#tot").textContent = A.aed(total(), true); $("#order").disabled = !total();
     }));
     const o = $("#order"); if (o) o.addEventListener("click", order);
   }
-  function total() { return (P.i || []).reduce((s, it, k) => s + (Number(it[1]) || 0) * (qty[k] || 0), 0); }
+  function total() {
+    const cents = (P.i || []).reduce((sum, it, k) => sum + Math.round((Number(it[1]) || 0) * 100) * (qty[k] || 0), 0);
+    return cents / 100;
+  }
 
   function send(text) {
     if (P.demo || !A.uaePhone(P.w) || A.uaePhone(P.w).length < 9) {
@@ -154,12 +157,12 @@ section{margin-top:22px}
   function order() {
     const city = $("#city").value.trim();
     S.city = city;
-    const lines = (P.i || []).map((it, k) => qty[k] ? `• ${qty[k]} × ${it[0]} (AED ${it[1]})` : "").filter(Boolean).join("\n");
+    const lines = (P.i || []).map((it, k) => qty[k] ? `• ${qty[k]} × ${it[0]} (${A.aed(it[1], true)})` : "").filter(Boolean).join("\n");
     const ref = S.visitor + "-" + A.rand(3);
     S.orders.push({ id: P.id, t: Date.now(), total: total(), ref });
     if (!S.kept.some(x => x.id === P.id)) S.kept.push({ id: P.id, t: Date.now(), p: slim(P) });
     A.save(S);
-    let msg = A.t("stall.orderMsg", { code: S.visitor, lines, total: total(), city: city || "-", ref });
+    let msg = A.t("stall.orderMsg", { code: S.visitor, lines, total: A.aed(total(), true), city: city || "-", ref });
     if (P.r) msg += " [" + P.r + "]";
     send(msg);
     testEvent("order");

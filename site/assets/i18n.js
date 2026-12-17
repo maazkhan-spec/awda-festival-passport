@@ -30,7 +30,7 @@ window.AWDA_I18N = {
     "stall.progress": "{n} of {m} stamps to your next Awda ticket", "stall.allDone": "You have every Awda ticket. Thank you for coming back.",
     "stall.passport": "Open my passport", "stall.notfound": "This stall link is incomplete. Ask the producer to show their AWDA poster again.",
     "stall.keepMsg": "Salam! We met at {where} through AWDA. My passport code is {code}. Please keep me so I can order again after the festival.",
-    "stall.orderMsg": "Salam! AWDA order from passport {code}:\n{lines}\nTotal: AED {total}\nDeliver to: {city}\n(Ref {ref})",
+    "stall.orderMsg": "Salam! AWDA order from passport {code}:\n{lines}\nTotal: {total}\nDeliver to: {city}\n(Ref {ref})",
     "stall.kept": "Kept. Your WhatsApp is opening.", "stall.newTicket": "New Awda ticket unlocked!",
     "stall.festival": "Liwa festival",
 
@@ -58,6 +58,10 @@ window.AWDA_I18N = {
     "join.make": "Make my poster", "join.preview": "Your stall page", "join.poster": "Your poster", "join.print": "Print poster",
     "join.copy": "Copy stall link", "join.copied": "Link copied", "join.send": "Send my details to the AWDA team",
     "join.need": "Please add a name, a WhatsApp number and at least one product.",
+    "join.priceH": "Use a dot or ٫ for decimals. Leave the price blank for a free product.",
+    "join.phoneError": "Enter a UAE mobile or landline number, such as 050 000 0000 or +971 50 000 0000.",
+    "join.priceError": "Enter a price from zero to under AED 1 billion, with up to two decimal digits (for example, 180.50).",
+    "join.itemError": "Add a product name beside this price.",
     "join.scan": "Scan to collect our stamp", "join.scan2": "and keep us after the festival",
     "join.fees": "Fair and simple: AWDA is free at the stall. After the festival, on reorders that come through AWDA, 8% (5% goes to the Rafeeq who signed you up).",
 
@@ -151,7 +155,7 @@ window.AWDA_I18N = {
     "stall.progress": "{n} من {m} أختام لتذكرة عودة القادمة", "stall.allDone": "لديك كل تذاكر عودة. شكراً لعودتك.",
     "stall.passport": "افتح جوازي", "stall.notfound": "رابط الكشك غير مكتمل. اطلب من المنتج أن يريك ملصق عودة مرة أخرى.",
     "stall.keepMsg": "السلام عليكم! تعرفنا في {where} عن طريق عودة. رمز جوازي {code}. احتفظ برقمي لأطلب منكم بعد المهرجان.",
-    "stall.orderMsg": "السلام عليكم! طلب عودة من الجواز {code}:\n{lines}\nالمجموع: {total} درهم\nالتوصيل إلى: {city}\n(مرجع {ref})",
+    "stall.orderMsg": "السلام عليكم! طلب عودة من الجواز {code}:\n{lines}\nالمجموع: {total}\nالتوصيل إلى: {city}\n(مرجع {ref})",
     "stall.kept": "تم. يُفتح واتساب الآن.", "stall.newTicket": "فُتحت تذكرة عودة جديدة!",
     "stall.festival": "مهرجان ليوا",
 
@@ -179,6 +183,10 @@ window.AWDA_I18N = {
     "join.make": "اصنع ملصقي", "join.preview": "صفحة كشكك", "join.poster": "ملصقك", "join.print": "اطبع الملصق",
     "join.copy": "انسخ رابط الكشك", "join.copied": "تم نسخ الرابط", "join.send": "أرسل بياناتي لفريق عودة",
     "join.need": "أضف اسماً ورقم واتساب ومنتجاً واحداً على الأقل.",
+    "join.priceH": "استخدم النقطة أو ٫ للفصل العشري. اترك السعر فارغاً إذا كان المنتج مجانياً.",
+    "join.phoneError": "أدخل رقم هاتف إماراتياً متحركاً أو ثابتاً، مثل ٠٥٠ ٠٠٠ ٠٠٠٠ أو ‎+٩٧١ ٥٠ ٠٠٠ ٠٠٠٠.",
+    "join.priceError": "أدخل سعراً من صفر إلى أقل من مليار درهم، برقمين عشريين على الأكثر (مثلاً ١٨٠٫٥٠).",
+    "join.itemError": "أضف اسم المنتج بجانب هذا السعر.",
     "join.scan": "امسح لتجمع ختمنا", "join.scan2": "واحتفظ بنا بعد المهرجان",
     "join.fees": "عادل وبسيط: عودة مجانية في الكشك. بعد المهرجان، على الطلبات التي تأتي عبر عودة ٨٪ (منها ٥٪ للرفيق الذي سجّلك).",
 
