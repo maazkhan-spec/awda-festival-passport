@@ -86,7 +86,7 @@ section{margin-top:22px}
     return { n, tr };
   }
 
-  function render() {
+  function render(deliveryCity = S.city || "") {
     const app = $("#app");
     if (!P) { app.innerHTML = `<h1 data-i18n="stall.notfound"></h1><a class="btn" href="index.html" data-i18n="nav.home"></a>`; A.applyLang(); return; }
     const c = A.cat(P.c), name = A.esc(A.lang === "ar" && P.nA ? P.nA : P.n);
@@ -121,7 +121,7 @@ section{margin-top:22px}
           </span></div>`).join("")}
         <div class="tot"><span>${A.t("stall.total")}</span><span id="tot">${A.aed(total(), true)}</span></div>
         <label for="city">${A.t("stall.deliver")}</label>
-        <input id="city" autocomplete="address-level2" placeholder="${A.esc(A.t("stall.deliverPh"))}" value="${A.esc(S.city || "")}">
+        <input id="city" autocomplete="address-level2" placeholder="${A.esc(A.t("stall.deliverPh"))}" value="${A.esc(deliveryCity)}">
         <button class="btn red block" id="order" type="button" style="margin-top:12px" ${total() ? "" : "disabled"}>${A.t("stall.order")}</button>
       </section>` : ""}
       <section class="card">
@@ -188,7 +188,12 @@ section{margin-top:22px}
       });
     }
   });
-  document.addEventListener("awda:lang", () => { fresh = false; render(); });
+  document.addEventListener("awda:lang", () => {
+    // Carry the current edit (including an empty field) into this render only.
+    const deliveryCity = $("#city")?.value;
+    fresh = false;
+    render(deliveryCity);
+  });
 }
 </script>
 </body>
