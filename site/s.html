@@ -114,7 +114,11 @@ section{margin-top:22px}
       ${items.length ? `<section class="card">
         <h2 style="font-size:22px">${A.t("stall.menu")}</h2>
         ${items.map((it, k) => `<div class="item"><span>${A.esc(it[0])}</span><span class="p">${A.aed(it[1], true)}</span>
-          <span class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="-">−</button><output id="q${k}">${qty[k] || 0}</output><button type="button" data-k="${k}" data-d="1" aria-label="+">+</button></span></div>`).join("")}
+          <span class="qty">
+            <button type="button" data-k="${k}" data-d="-1" aria-label="${A.esc(A.t("stall.qtyDecrease", { item: it[0] }))}">−</button>
+            <output id="q${k}">${qty[k] || 0}</output>
+            <button type="button" data-k="${k}" data-d="1" aria-label="${A.esc(A.t("stall.qtyIncrease", { item: it[0] }))}">+</button>
+          </span></div>`).join("")}
         <div class="tot"><span>${A.t("stall.total")}</span><span id="tot">${A.aed(total(), true)}</span></div>
         <label for="city">${A.t("stall.deliver")}</label>
         <input id="city" autocomplete="address-level2" placeholder="${A.esc(A.t("stall.deliverPh"))}" value="${A.esc(S.city || "")}">
