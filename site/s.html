@@ -44,7 +44,15 @@ section{margin-top:22px}
 {
   const A = window.AWDA, $ = s => document.querySelector(s);
   A.shell();
+  const query = new URLSearchParams(location.search);
+  const testToken = query.get("awdaTest");
   let P = null, S = A.load(), fresh = false, qty = {};
+
+  const inDemoTest = () => testToken && window.parent !== window && P?.demo && P.id === query.get("p");
+  function testEvent(action, result = {}) {
+    if (!inDemoTest()) return;
+    window.parent.postMessage({ type: "awda:demo-test", token: testToken, stall: P.id, action, ...result }, location.origin);
+  }
 
   async function resolve() {
     const q = new URLSearchParams(location.search);
@@ -66,7 +74,9 @@ section{margin-top:22px}
       const added = A.syncTickets(S);
       A.save(S);
       if (added.length) setTimeout(() => A.toast(A.t("stall.newTicket") + " " + A.t("t" + (added[0].tier + 1))), 900);
+      return added;
     }
+    return [];
   }
   function slim(p) { return { n: p.n, nA: p.nA, w: p.w, c: p.c, tw: p.tw, s: p.s, i: p.i, r: p.r, demo: p.demo ? 1 : 0, id: p.id }; }
 
@@ -139,6 +149,7 @@ section{margin-top:22px}
     if (P.r) msg += " [" + P.r + "]";
     A.toast(A.t("stall.kept"));
     send(msg);
+    testEvent("keep");
   }
   function order() {
     const city = $("#city").value.trim();
@@ -151,6 +162,7 @@ section{margin-top:22px}
     let msg = A.t("stall.orderMsg", { code: S.visitor, lines, total: total(), city: city || "-", ref });
     if (P.r) msg += " [" + P.r + "]";
     send(msg);
+    testEvent("order");
   }
   $("#mx").addEventListener("click", () => $("#modal").classList.remove("on"));
   $("#modal").addEventListener("click", e => { if (e.target.id === "modal") $("#modal").classList.remove("on"); });
@@ -158,8 +170,16 @@ section{margin-top:22px}
 
   resolve().then(p => {
     P = p;
-    if (P) { document.title = "AWDA · " + P.n; collect(); }
+    const added = P ? collect() : [];
+    if (P) document.title = "AWDA · " + P.n;
     render();
+    if (inDemoTest()) {
+      const saved = A.load();
+      testEvent("visit", {
+        newStamp: fresh && saved.stamps.some(x => x.id === P.id),
+        newTickets: added.filter(ticket => saved.tickets.some(x => x.code === ticket.code)).length
+      });
+    }
   });
   document.addEventListener("awda:lang", () => { fresh = false; render(); });
 }

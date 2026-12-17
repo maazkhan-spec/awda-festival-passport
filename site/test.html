@@ -50,7 +50,7 @@ pre{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);bo
     </div>
 
     <div class="card step" id="visitorTask">
-      <h2><i>3</i><span data-i18n="tp.collect">Collect three stamps</span></h2>
+      <h2><i>3</i><span data-i18n="tp.collect">Visit three demo stalls</span></h2>
       <p data-i18n="tp.collectP">Tap each demo stall below. It opens here, just like scanning the QR code at a real stall, and the stamp lands in your passport. Try "Keep" or an order on any producer you like.</p>
       <div class="tasks">
         <button class="btn block" type="button" data-open="s.html?p=demo-honey" data-i18n="tp.stall1">Stall 1: Sidr honey</button>
@@ -59,7 +59,7 @@ pre{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);bo
         <button class="btn block" type="button" data-open="passport.html" data-i18n="tp.openPass">Then open your passport</button>
       </div>
       <iframe id="frame" title="AWDA stall" hidden></iframe>
-      <p class="hint" id="pstate"></p>
+      <p class="hint" id="pstate" role="status"></p>
     </div>
 
     <div class="card step" id="producerTask" hidden>
@@ -121,30 +121,90 @@ pre{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);bo
   A.applyLang();
   const val = n => { const e = document.querySelector(`input[name="${n}"]:checked`); return e ? e.value : "-"; };
   const role = () => val("role");
-  const code = "T-" + A.rand(4); // a fresh code for every test, even on a shared phone
+  let code = "T-" + A.rand(4); // a fresh code for every test, even on a shared phone
 
-  $("#consent").addEventListener("change", e => { $("#rest").hidden = !e.target.checked; });
-  document.querySelectorAll('input[name="role"]').forEach(r => r.addEventListener("change", () => {
+  const frame = $("#frame"), stalls = new Set(["demo-honey", "demo-dates", "demo-sadu"]);
+  const visited = new Set(), stamped = new Set(), kept = new Set();
+  let tickets = 0, orders = 0, navigation = 0, active = null;
+  const allowed = () => $("#consent").checked && role() === "visitor";
+  const showState = () => {
+    const done = visited.size === stalls.size;
+    $("#pstate").classList.toggle("ok", done);
+    $("#pstate").textContent = A.t(done ? "tp.done" : "tp.sofar", { n: visited.size, s: stamped.size });
+  };
+  const closeFrame = () => {
+    active = null;
+    frame.hidden = true;
+    frame.removeAttribute("src");
+  };
+  const discardResult = () => {
+    $("#out").hidden = true;
+    $("#txt").textContent = "";
+    $("#wa").removeAttribute("href"); $("#mail").removeAttribute("href");
+  };
+  $("#rest").addEventListener("input", discardResult);
+  const updateRole = () => {
     const p = role() === "producer";
     $("#visitorTask").hidden = p; $("#producerTask").hidden = !p; $("#vq").hidden = p; $("#pq").hidden = !p;
-  }));
-  // read the passport this browser holds, so the result shows what the tester actually did
-  const passport = () => {
-    const s = A.load(), ids = new Set(s.stamps.map(x => x.id));
-    return { stamps: ids.size, kept: s.kept.length, tickets: s.tickets.length, orders: s.orders.length };
+    if (p) closeFrame();
+    discardResult();
   };
-  const showState = () => { const p = passport(); $("#pstate").innerHTML = p.stamps >= 3 ? `<span class="ok">${A.esc(A.t("tp.done", { n: p.stamps, t: p.tickets }))}</span>` : A.esc(A.t("tp.sofar", { n: p.stamps })); };
+  $("#consent").addEventListener("change", e => {
+    $("#rest").hidden = !e.target.checked;
+    if (!e.target.checked) {
+      closeFrame();
+      visited.clear(); stamped.clear(); kept.clear();
+      tickets = orders = 0;
+      code = "T-" + A.rand(4);
+      document.querySelectorAll("#rest input").forEach(input => {
+        if (input.type === "radio") input.checked = input.defaultChecked;
+        else input.value = input.defaultValue;
+      });
+      updateRole();
+      showState();
+    }
+  });
+  document.querySelectorAll('input[name="role"]').forEach(r => r.addEventListener("change", updateRole));
   document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => {
-    const f = $("#frame"); f.hidden = false; f.src = b.dataset.open; f.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!allowed()) return;
+    const url = new URL(b.dataset.open, location.href), stall = url.searchParams.get("p");
+    active = null;
+    if (stalls.has(stall)) {
+      const token = code + "-" + ++navigation;
+      active = { stall, token, opened: false };
+      url.searchParams.set("awdaTest", token);
+    }
+    frame.hidden = false;
+    frame.src = url.href;
+    frame.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   }));
-  $("#frame").addEventListener("load", () => { showState(); setTimeout(showState, 1200); });
-  showState(); document.addEventListener("awda:lang", showState); window.addEventListener("focus", showState); document.addEventListener("visibilitychange", showState);
+  window.addEventListener("message", e => {
+    if (!allowed() || !active || e.origin !== location.origin || e.source !== frame.contentWindow) return;
+    const m = e.data;
+    if (!m || m.type !== "awda:demo-test" || m.token !== active.token || m.stall !== active.stall) return;
+    if (m.action === "visit" && !active.opened) {
+      active.opened = true;
+      visited.add(m.stall);
+      if (m.newStamp === true) stamped.add(m.stall);
+      if (Number.isInteger(m.newTickets) && m.newTickets >= 0 && m.newTickets <= A.TIERS.length) tickets += m.newTickets;
+      showState();
+      discardResult();
+    } else if (active.opened && m.action === "keep") {
+      kept.add(m.stall);
+      discardResult();
+    } else if (active.opened && m.action === "order") {
+      orders++;
+      discardResult();
+    }
+  });
+  showState(); document.addEventListener("awda:lang", showState);
 
   $("#make").onclick = () => {
     const d = new Date(), day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    const p = passport(), lines = ["AWDA test result", `Tester: ${code} · ${day} · consent: yes`, `Role: ${role()} · lives in: ${$("#where").value.trim() || "-"}`];
+    if (!$("#consent").checked) return;
+    const lines = ["AWDA test result", `Tester: ${code} · ${day} · consent: yes`, `Role: ${role()} · lives in: ${$("#where").value.trim() || "-"}`];
     if (role() === "visitor") {
-      lines.push(`Passport on this phone: ${p.stamps} stamps, ${p.kept} producer(s) kept, ${p.orders} order(s) tried, ${p.tickets} ticket(s)`);
+      lines.push(`This test session: ${visited.size} of ${stalls.size} demo stalls visited, ${stamped.size} new passport stamp(s), ${kept.size} demo stall(s) tried with Keep, ${orders} demo order attempt(s), ${tickets} new passport ticket(s)`);
       lines.push(`Easy (1-5): ${val("easy")} · keep on WhatsApp: ${val("q0")} · ticket would bring me back: ${val("q1")}`);
     } else {
       lines.push(`Made a stall page in: ${$("#mins").value.trim() || "-"} min`);
