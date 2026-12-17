@@ -106,12 +106,14 @@
   }
   function saveDraft() { try { localStorage.setItem(DRAFT, JSON.stringify(read())); } catch (e) {} }
   function loadDraft() {
-    let d = null; try { d = JSON.parse(localStorage.getItem(DRAFT)); } catch (e) {}
+    // A sample poster can be shared. Never seed it from a producer's private draft.
+    let d = null;
+    if (!DEMO) { try { d = JSON.parse(localStorage.getItem(DRAFT)); } catch (e) {} }
     const q = new URLSearchParams(location.search);
     fillSelects(); itemRows(d && d.i);
     if (d) { $("#n").value = d.n || ""; $("#nA").value = d.nA || ""; $("#w").value = d.w || ""; $("#c").value = d.c || "honey"; $("#tw").value = d.tw || "liwa"; $("#s").value = d.s || ""; $("#r").value = d.r || ""; }
-    if (q.get("r")) $("#r").value = q.get("r").toUpperCase();
-    if (q.get("demo")) {  // example producer so anyone can see a finished poster
+    if (!DEMO && q.get("r")) $("#r").value = q.get("r").toUpperCase();
+    if (DEMO) {  // example producer so anyone can see a finished poster
       $("#n").value = "Example: Liwa Sidr Honey"; $("#nA").value = "مثال: عسل سدر ليوا"; $("#w").value = "0500000000"; $("#c").value = "honey"; $("#tw").value = "liwa";
       $("#s").value = "Example stall. Three generations of beekeeping in the Liwa oasis.";
       [["Sidr honey 500 g", 180], ["Samar honey 500 g", 120], ["Honeycomb box", 90]].forEach((x, k) => { $("#i" + k).value = x[0]; $("#p" + k).value = x[1]; });
