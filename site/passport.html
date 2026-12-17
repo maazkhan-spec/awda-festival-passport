@@ -77,7 +77,9 @@ section{margin-top:30px}
 
   function link(p) {
     if (p.id && !String(p.id).startsWith("x")) return "s.html?p=" + encodeURIComponent(p.id);
-    const o = Object.assign({}, p); delete o.id; delete o.demo;
+    const { id, demo, ...o } = p;
+    // Stamp and reorder links must not turn a sample stall into a WhatsApp contact.
+    if (demo) o.demo = 1;
     return "s.html#d=" + A.encodeStall(o);
   }
   function ticketState(k) {
