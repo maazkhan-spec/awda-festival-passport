@@ -179,7 +179,10 @@
   function checksum(body) {
     let s = 0;
     for (let i = 0; i < body.length; i++) s = (s * 7 + ALPH.indexOf(body[i]) * (i + 3)) % 1021;
-    return ALPH[s % 32] + ALPH[Math.floor(s / 32) % 32];
+    // Tier 1 is not in ALPH. Normalize JavaScript's signed remainder only at output,
+    // so previously well-formed checksums keep their exact characters.
+    const checksumIndex = (s + 1021) % 1021;
+    return ALPH[checksumIndex % 32] + ALPH[Math.floor(checksumIndex / 32) % 32];
   }
   function newTicket(tierIdx) {
     const body = (tierIdx + 1) + rand(5);

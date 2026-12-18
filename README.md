@@ -71,6 +71,8 @@ AWDA runs with **no server and no database**, on purpose:
 
 Bilingual Arabic/English with right-to-left layout. Vanilla HTML/CSS/JS, no build step.
 
+**Sample ticket codes:** the checker verifies format and checksum only. This update does not change previously stored malformed sample codes. To test a new code without touching your existing passport, open a fresh private browser window and visit the three sample stalls.
+
 **Run it locally**
 
 ```powershell
