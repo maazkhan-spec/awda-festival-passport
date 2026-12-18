@@ -35,4 +35,7 @@ assert.ok(pitch.indexOf('id="deck-status-copy"')<pitch.indexOf('id="deck"'));
 assert.match(readme,/draft proposal PDF\]\(site\/deck\.pdf\)/);
 assert.match(readme,/an 8% fee[\s\S]*?5 percentage points/);
 assert.match(readme,/examples, not confirmed partners or bookings/);
+assert.doesNotMatch(readme,/Nothing is estimated|none \*\*pays local youth/);
+assert.match(readme,/not a payout/);
+assert.match(readme,/No Rafeeq payouts have been recorded/);
 console.log("Proposal framing checks passed for pitch entry, PDF link, live Rafeeq and Impact labels, ticket demos, and both locales.");

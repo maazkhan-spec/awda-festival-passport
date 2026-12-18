@@ -48,7 +48,7 @@ Logs and photos: [proof/](proof/).
 
 ## 5. Why it is new
 
-The official Liwa festival app, Visit Abu Dhabi, tourist passes, Instagram/WhatsApp Business and experience marketplaces all exist. None captures the relationship **at the stall for the producer**, none **defers rewards to the empty months and the wider region on purpose**, and none **pays local youth** to build the network. Full comparison: [docs/PRIOR_ART.md](docs/PRIOR_ART.md).
+The official Liwa festival app, Visit Abu Dhabi, tourist passes, Instagram/WhatsApp Business and experience marketplaces all exist. AWDA combines a direct connection **at the stall for the producer** with rewards designed for the quieter months and the wider region. The proposed Rafeeq role would give local youth a way to take part in building the network. No Rafeeq payouts have been recorded. Full comparison: [docs/PRIOR_ART.md](docs/PRIOR_ART.md).
 
 ## 6. Sustainability
 
@@ -66,7 +66,7 @@ AWDA runs with **no server and no database**, on purpose:
 | Visitor passport | Stamps, kept producers and tickets live in the visitor's own browser (`localStorage`). | Privacy by design: AWDA keeps no list of visitors. |
 | Keep and reorder | Buttons open WhatsApp to the producer with a pre-filled message carrying the visitor's passport code and, if any, the Rafeeq code. | Visitors can contact the producer directly. A click, chat, or order draft is not proof of a paid reorder. |
 | Awda tickets | Unlocked at 3, 5 and 8 distinct stamps. Each sample code has a check-sum and can be checked on `verify.html`. The intended window is 1 Feb – 31 Oct. | A code check does not confirm a host, booking, or redemption. |
-| Value that stayed | A public `data/ledger.csv`. Each row is a real event (reorder, ticket used, producer joined) with an evidence file in `proof/evidence/`. | Every number on the impact page can be audited. Nothing is estimated. |
+| Value that stayed | A public `data/ledger.csv`. Each row is a real event (reorder, ticket used, producer joined) with an evidence file in `proof/evidence/`. | Recorded events and their amounts are traceable to ledger entries. The separately labelled Rafeeq share is an estimate under the proposed terms, not a payout. |
 | Offline | A service worker caches the app. | The festival grounds can have weak signal. |
 
 Bilingual Arabic/English with right-to-left layout. Vanilla HTML/CSS/JS, no build step.
