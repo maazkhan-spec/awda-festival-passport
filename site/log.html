@@ -71,6 +71,9 @@ pre{background:var(--paper);border:1px solid var(--line);border-radius:10px;padd
   const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   $("#date").value = today;
   const checks = [...$("#paidGate").querySelectorAll('input[type="checkbox"]')];
+  const material = ["date", "producer", "town", "rafeeq", "aed"];
+  const affirmed = new Map(), nativeClicks = new Map();
+  const currentEntry = () => JSON.stringify([$("#type").value, ...material.map(id => $("#" + id).value)]);
   const paidMode = () => $("#type").value === "reorder";
   const key = () => paidMode() ? PAID : K;
   const rows = () => {
@@ -89,7 +92,10 @@ pre{background:var(--paper);border:1px solid var(--line);border-radius:10px;padd
     $("#legacyHint").hidden = paidMode() || !rows().some(legacy);
   };
   const q = v => /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
-  const resetChecks = () => checks.forEach(c => { c.checked = false; });
+  const resetChecks = () => {
+    affirmed.clear(); nativeClicks.clear();
+    checks.forEach(c => { c.checked = false; });
+  };
   const err = (message = "", input) => {
     $("#formError").textContent = message;
     $("#formError").hidden = !message;
@@ -114,10 +120,27 @@ pre{background:var(--paper);border:1px solid var(--line);border-radius:10px;padd
     show();
   }
   $("#type").addEventListener("change", mode);
-  for (const id of ["date", "producer", "town", "rafeeq", "aed"]) {
+  for (const id of material) {
     $("#" + id).addEventListener("input", () => { if (paidMode()) { resetChecks(); err(); } });
   }
   $("#paidGate").addEventListener("input", () => err());
+  // A restored checked property is not consent. Pair a native control activation
+  // (including keyboard activation) with its affirmative change in this task.
+  $("#paidGate").addEventListener("click", e => {
+    const c = e.target;
+    if (!e.isTrusted || !checks.includes(c)) return;
+    const activation = {};
+    nativeClicks.set(c, activation);
+    setTimeout(() => { if (nativeClicks.get(c) === activation) nativeClicks.delete(c); }, 0);
+  });
+  $("#paidGate").addEventListener("change", e => {
+    const c = e.target;
+    if (!checks.includes(c)) return;
+    const activated = nativeClicks.delete(c);
+    if (!e.isTrusted || !activated || !c.checked) resetChecks();
+    else affirmed.set(c, currentEntry());
+    err();
+  });
   function paidAmount(raw) {
     const text = raw.trim().replace(/[\u0660-\u0669\u06f0-\u06f9]/g, c => String(c.charCodeAt(0) % 16)).replace(/٫/g, ".");
     if (!/^\d+(?:\.\d{1,2})?$/.test(text)) return "";
@@ -131,7 +154,9 @@ pre{background:var(--paper);border:1px solid var(--line);border-radius:10px;padd
     const producer = $("#producer").value.trim(), rafeeq = $("#rafeeq").value.trim().toUpperCase();
     let aed = String(Number($("#aed").value) || ""), note = $("#note").value.trim(), ev;
     if (paid) {
-      if (checks.some(c => !c.checked)) { err("Complete the paid reorder checks before saving.", checks.find(c => !c.checked)); return; }
+      const entry = currentEntry();
+      const missing = checks.find(c => !c.checked || affirmed.get(c) !== entry);
+      if (missing) { resetChecks(); err("Confirm each check for this draft before saving.", missing); return; }
       if (!date || date > today) { err("Choose the date the payment was received. It cannot be in the future.", $("#date")); return; }
       const code = producer.match(/^P\d{2,4}(?:-([a-z][a-z-]*))?$/);
       if (!code || (code[1] && !Object.hasOwn(A.CATS, code[1]))) {

@@ -28,10 +28,16 @@ def assert_never_staged(page, prior=None):
 
 
 def confirmed(page, privacy=True):
-    page.locator("#sourceOk").check()
-    page.locator("#paidOk").check()
+    # Chromium keyboard activation, not a JS update of the checked property.
+    selectors = ["#sourceOk", "#paidOk"]
     if privacy:
-        page.locator("#privateOk").check()
+        selectors.append("#privateOk")
+    for selector in selectors:
+        control = page.locator(selector)
+        expect(control).not_to_be_checked()
+        control.focus()
+        page.keyboard.press("Space")
+        expect(control).to_be_checked()
 
 
 def switch(page, event):
@@ -76,6 +82,27 @@ def run_guard(page):
     page.locator("#make").click()
     assert_never_staged(page)
 
+    # Simulate values passively restored by a browser with no checkbox activations.
+    page.locator("#aed").fill("180.50")
+    page.evaluate("""() => document.querySelectorAll('#paidGate input[type=checkbox]')
+        .forEach(control => { control.checked = true; })""")
+    expect(page.locator("#privateOk")).to_be_checked()
+    page.locator("#make").click()
+    assert_never_staged(page)
+    expect(page.locator("#copy")).to_be_disabled()
+    expect(page.locator("#sourceOk")).not_to_be_checked()
+    expect(page.locator("#formError")).to_contain_text("Confirm each check")
+
+    # A synthetic change notification is not an affirmative user action either.
+    page.evaluate("""() => document.querySelectorAll('#paidGate input[type=checkbox]')
+        .forEach(control => {
+          control.checked = true;
+          control.dispatchEvent(new Event("change", { bubbles: true }));
+        })""")
+    page.locator("#make").click()
+    assert_never_staged(page)
+    expect(page.locator("#copy")).to_be_disabled()
+
     for disallowed in ("", "0", "0.00", "-1.25", "1e3", "Infinity", "abc", "١٠٫٠٠١", "1,00"):
         page.locator("#aed").fill(disallowed)
         confirmed(page)
@@ -92,6 +119,16 @@ def run_guard(page):
     page.locator("#privateOk").uncheck()
     page.locator("#make").click()
     assert_never_staged(page)
+    expect(page.locator("#sourceOk")).not_to_be_checked()
+    expect(page.locator("#paidOk")).not_to_be_checked()
+
+    confirmed(page)
+    # Even a browser-restored amount with no input event changes what was attested.
+    page.evaluate("document.querySelector('#aed').value = '181.50'")
+    page.locator("#make").click()
+    assert_never_staged(page)
+    expect(page.locator("#formError")).to_contain_text("Confirm each check")
+    expect(page.locator("#privateOk")).not_to_be_checked()
 
     confirmed(page)
     page.locator("#aed").fill("180.51")
@@ -165,7 +202,7 @@ def run_guard(page):
     assert_never_staged(page)
     assert len(stored(page, "awda.log")) == 3
     expect(page.locator("#copy")).to_be_disabled()
-    print("PASS: explicit paid checks and validation, isolated save/copy/clear, stale input reset, no real data or requests.")
+    print("PASS: prefill/untrusted/revoked checks blocked, native keyboard affirmed, private save/export isolated.")
 
 
 def main():
