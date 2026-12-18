@@ -29,6 +29,8 @@ body{background:#0b0806}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw}
 .box{background:#fffdf8;border:1px solid #e6d8c2;border-radius:1.2cqw;padding:2cqw}
 .dark .box,.red .box{background:#ffffff12;border-color:#ffffff22}
+.proposed-terms .box{padding-block:1.25cqw}
+@media screen and (max-width:700px){.proposed-terms .box{padding-block:10px}}
 .box b{display:block;font-size:2.4cqw;color:#a3201c;margin-bottom:.6cqw}
 .dark .box b,.red .box b{color:#f2a83b}
 .cal{display:grid;grid-template-columns:repeat(12,1fr);gap:.5cqw}
@@ -85,25 +87,26 @@ body{background:#0b0806}
 <section class="slide"><div class="s dark"><div class="sd"></div><div class="in">
   <h2>The new idea: rewards that only open when the festival is over.</h2>
   <div class="cal" id="cal"></div>
-  <div class="g2" style="align-items:start"><p>Awda tickets are valid <b>1 February to 31 October</b>, and only at places <b>beyond the festival grounds</b>: gahwa in Mirfa, a morning on a Liwa date farm, a boat day toward Dalma, a dune walk with a young local guide.</p>
-  <p>The December crowd becomes visits in March, May and October, spread across the region. Businesses that want off-season visitors fund the tickets: for them it is the cheapest marketing there is.</p></div>
+  <div class="g2" style="align-items:start"><p>Sample tickets show the intended <b>1 February to 31 October</b> return window, <b>beyond the festival grounds</b>: gahwa in Mirfa, a Liwa farm morning, a boat trip toward Dalma, or a dune walk.</p>
+  <p>The goal is return visits across Al Dhafra. In a future pilot, local businesses could sponsor ticket offers. These examples are not confirmed partner offers or bookings.</p></div>
 </div><div class="ft"><span>AWDA</span><span>4 / 8</span></div></div></section>
 
 <section class="slide"><div class="s"><div class="sd"></div><div class="in g2">
-  <div><h2>Rafeeq: young people of Al Dhafra build the network, and get paid.</h2>
-  <p style="margin-top:2cqw">A Rafeeq signs up stalls with their own code, writes down each producer's story, and hosts experiences. Every reorder and booking they bring is attributed to them automatically.</p></div>
-  <div style="display:grid;gap:1.4cqw">
-    <div class="box"><b>AED 25</b><p>for every producer they sign up who gets a reorder</p></div>
-    <div class="box"><b>5%</b><p>of that producer's AWDA reorders for 12 months</p></div>
+  <div><h2>Rafeeq: a proposed role for local young people.</h2>
+  <p style="margin-top:2cqw">The prototype carries a Rafeeq referral code on a stall page and in a draft order. It does not verify payments, automatically attribute completed sales, or issue payouts.</p></div>
+  <div class="proposed-terms" style="display:grid;gap:1.2cqw">
+    <p class="sm"><b>Proposed pilot terms</b></p>
+    <div class="box"><b>AED 25</b><p>for a referred producer’s first confirmed paid reorder</p></div>
+    <div class="box"><b>5%</b><p>of that producer’s eligible AWDA reorders for 12 months</p></div>
     <div class="box"><b>100%</b><p>of the price of experiences they host</p></div>
   </div>
 </div><div class="ft"><span>AWDA</span><span>5 / 8</span></div></div></section>
 
 <section class="slide"><div class="s dark"><div class="sd"></div><div class="in">
   <h2>Proof: tested with real people, counted only when real.</h2>
-  <p>Online tests, with consent and no names: 2 visitors rated it 4/5 for ease, both would keep a producer on WhatsApp to reorder, and one said an Awda ticket would bring them back to Al Dhafra (one maybe).</p>
+  <p>Two consented online visitors both rated ease 4/5. One unlocked a sample ticket. Both said they would keep a producer to reorder. These tests measured usability, not field outcomes.</p>
   <div class="g4" id="proof"></div>
-  <p id="proofNote">Every number comes from the public ledger in the repository. Each entry has an anonymised screenshot as evidence.</p>
+  <p id="proofNote">Field counters come from the public ledger; the usability feedback above is separate.</p>
 </div><div class="ft"><span>Live from site/data/ledger.csv</span><span>6 / 8</span></div></div></section>
 
 <section class="slide"><div class="s"><div class="sd"></div><div class="in">
@@ -112,21 +115,21 @@ body{background:#0b0806}
     <tr><td>Official Liwa festival app</td><td>Programme and info during the festival</td><td>The relationship after the festival</td></tr>
     <tr><td>Instagram, WhatsApp Business</td><td>Producers sell online</td><td>Captures the visitor at the stall, gives a reason to return</td></tr>
     <tr><td>Tourist passes, Visit Abu Dhabi</td><td>Discounts at big attractions</td><td>Small producers, rewards timed for the off-season</td></tr>
-    <tr><td>Delivery marketplaces</td><td>Nationwide delivery, 20–30% fees</td><td>Producer keeps the customer, 8% only on AWDA reorders</td></tr>
-    <tr><td>Expo-style stamp passports</td><td>Souvenir stamps</td><td>Stamps that turn into commerce and return visits</td></tr>
+    <tr><td>Delivery marketplaces</td><td>Online ordering and delivery</td><td>Direct producer contact; proposed 8% fee on eligible AWDA reorders</td></tr>
+    <tr><td>Expo-style stamp passports</td><td>Souvenir stamps</td><td>Sample stamps connect reorder and off-season return ideas</td></tr>
   </tbody></table>
 </div><div class="ft"><span>AWDA</span><span>7 / 8</span></div></div></section>
 
 <section class="slide"><div class="s red"><div class="sd"></div><div class="in g2">
-  <div><h2>It keeps running after the hackathon.</h2>
+  <div><h2>A low-cost foundation for a future pilot.</h2>
   <ul style="margin-top:2cqw;padding-inline-start:2.4cqw;display:grid;gap:1cqw">
-    <li>Running cost close to zero: a static site, no servers, no database.</li>
-    <li>Revenue: 8% on reorders that come through AWDA, 5 points of it paid to the Rafeeq.</li>
-    <li>Tickets funded by the businesses that want off-season visitors.</li>
-    <li>Open source: the festival, the municipality or a youth centre can adopt it as is.</li>
+    <li>The static prototype needs no app server or database.</li>
+    <li>Proposed: 8% on eligible AWDA reorders, including 5 percentage points for Rafeeq.</li>
+    <li>Proposed: ticket sponsorship by businesses seeking off-season visitors.</li>
+    <li>Open source for festival, municipal, or youth teams to adapt.</li>
   </ul></div>
   <div><p class="sm">Who in Al Dhafra gains</p><p class="k" style="font-size:3.6cqw">Producers. Young people. Towns beyond the grounds.</p>
-  <p style="margin-top:2cqw">Ask: introductions to festival stall coordinators and two ticket partners in Mirfa and Liwa.</p></div>
+  <p style="margin-top:2cqw">Ask: introductions to festival stall coordinators and potential ticket partners in Mirfa and Liwa.</p></div>
 </div><div class="ft"><span>github.com/maazkhan-spec/awda-festival-passport</span><span>8 / 8</span></div></div></section>
 
 </div>
@@ -147,13 +150,24 @@ body{background:#0b0806}
     for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
     $("#qr").innerHTML = `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" shape-rendering="crispEdges"><path d="${d}" fill="#1d1512"/></svg>`;
   }
-  A.ledger().then(rows => {
+  fetch("data/ledger.csv", { cache: "no-cache" }).then(res => {
+    if (!res.ok) throw new Error("Ledger unavailable");
+    return res.text();
+  }).then(csv => {
+    if (csv.split(/\r\n|[\r\n]/, 1)[0].trim() !== "date,type,producer,town,rafeeq,aed,evidence,note") throw new Error("Invalid ledger header");
+    const rows = A.parseCSV(csv, { strict: true });
+    const types = new Set(["producer_joined", "keep", "reorder", "ticket_redeemed", "experience_booked", "rafeeq_joined"]);
+    if (rows.some(row => !types.has(row.type) || !/^\d{4}-\d{2}-\d{2}$/.test(row.date) ||
+      (!(row.producer || (row.type === "rafeeq_joined" && row.rafeeq))) ||
+      (row.aed && (!/^\d+(?:\.\d{1,2})?$/.test(row.aed) || !Number.isFinite(Number(row.aed)))) ||
+      (row.type === "reorder" && !(Number(row.aed) > 0 && row.evidence)) ||
+      (row.type === "ticket_redeemed" && !row.evidence))) throw new Error("Invalid ledger entry");
     const c = t => rows.filter(r => r.type === t).length;
     const v = rows.filter(r => ["reorder", "ticket_redeemed", "experience_booked"].includes(r.type)).reduce((s, r) => s + (Number(r.aed) || 0), 0);
     const K = [[c("producer_joined"), "producers live"], [c("keep"), "visitors kept a producer"], [c("reorder"), "reorders after leaving"], ["AED " + v.toLocaleString("en"), "value that stayed"]];
     $("#proof").innerHTML = K.map(([k, t]) => `<div class="box"><b class="k" style="font-size:5cqw;color:#f2a83b">${k}</b><p>${t}</p></div>`).join("");
-    if (!rows.length) $("#proofNote").textContent = "These counters fill from the public ledger only as real events happen: producers, kept customers, reorders and money that stayed. Nothing is estimated.";
-  });
+    if (!rows.length) $("#proofNote").textContent = "No field entries recorded in the public ledger yet. The online usability findings above are separate.";
+  }).catch(() => { $("#proofNote").textContent = "Field counters unavailable. The public ledger could not be read."; });
   const slides = [...document.querySelectorAll(".slide")];
   const go = d => { const y = $("#deck").scrollTop, h = $("#deck").clientHeight; const i = Math.round(y / h) + d; slides[Math.max(0, Math.min(slides.length - 1, i))].scrollIntoView(); };
   $("#up").onclick = () => go(-1); $("#dn").onclick = () => go(1);
