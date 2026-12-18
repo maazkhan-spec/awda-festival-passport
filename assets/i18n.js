@@ -23,6 +23,10 @@ window.AWDA_I18N = {
     "home.w2t": "Young people of Al Dhafra", "home.w2": "In the proposed Rafeeq program, young hosts help producers tell their stories and connect with visitors.",
     "home.w3t": "Towns beyond the festival", "home.w3": "Awda tickets send visitors to Mirfa, Dalma, Ruwais, Ghayathi, Sila and the Liwa villages in the quiet months.",
 
+    "stall.walkTitle": "Sample stall {n} of 3", "stall.walkHint": "Visit all three samples in this browser to see a sample ticket. The demo does not send any messages.",
+    "stall.walkHoney": "Sidr honey", "stall.walkDates": "Liwa dates", "stall.walkSadu": "Sadu weaving",
+    "stall.walkNext": "Next sample: {stall}", "stall.walkFinish": "See the sample ticket in your passport",
+    "stall.demoKept": "Sample kept in this browser. Nothing was sent.",
     "stall.demo": "Demo stall for testing", "stall.verified": "Signed up by a Rafeeq", "stall.collected": "Stamp collected",
     "stall.already": "Already in your passport", "stall.keep": "Keep this producer on WhatsApp", "stall.keepP": "Sends a hello with your passport code. The producer can then serve you after the festival.",
     "stall.menu": "What they sell", "stall.order": "Order on WhatsApp", "stall.qty": "Qty", "stall.total": "Total",
@@ -157,6 +161,10 @@ window.AWDA_I18N = {
     "home.w2t": "شباب الظفرة", "home.w2": "في برنامج رفيق المقترح، يساعد الشباب المنتجين على رواية قصصهم والتواصل مع الزوار.",
     "home.w3t": "مدن خارج المهرجان", "home.w3": "تذاكر عودة ترسل الزوار إلى المرفأ ودلما والرويس وغياثي والسلع وقرى ليوا في الأشهر الهادئة.",
 
+    "stall.walkTitle": "كشك تجريبي {n} من ٣", "stall.walkHint": "زُر الأكشاك التجريبية الثلاثة في هذا المتصفح لرؤية تذكرة تجريبية. لا يرسل العرض التجريبي أي رسائل.",
+    "stall.walkHoney": "عسل السدر", "stall.walkDates": "تمور ليوا", "stall.walkSadu": "نسيج السدو",
+    "stall.walkNext": "التجربة التالية: {stall}", "stall.walkFinish": "شاهد التذكرة التجريبية في جوازك",
+    "stall.demoKept": "تم الاحتفاظ بالكشك التجريبي في هذا المتصفح. لم يُرسل شيء.",
     "stall.demo": "كشك تجريبي للاختبار", "stall.verified": "سجّله رفيق", "stall.collected": "تم جمع الختم",
     "stall.already": "موجود في جوازك", "stall.keep": "احتفظ بهذا المنتج في واتساب", "stall.keepP": "يرسل تحية مع رمز جوازك، ليتمكن المنتج من خدمتك بعد المهرجان.",
     "stall.menu": "ماذا يبيعون", "stall.order": "اطلب عبر واتساب", "stall.qty": "الكمية", "stall.total": "المجموع",
