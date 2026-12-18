@@ -2,7 +2,7 @@
 window.AWDA_I18N = {
   en: {
     "nav.home": "Home", "nav.passport": "My passport", "nav.explore": "Al Dhafra", "nav.join": "For producers",
-    "nav.rafeeq": "Rafeeq", "nav.impact": "Impact", "nav.verify": "Check a ticket",
+    "nav.rafeeq": "Rafeeq", "nav.impact": "Impact", "nav.verify": "Check a sample code",
     "foot.made": "AWDA · built in and for Al Dhafra · Tatweer Hackathon Edition 2", "foot.code": "Open source code",
 
     "home.title": "Keep what you found in Al Dhafra.",
@@ -95,8 +95,9 @@ window.AWDA_I18N = {
     "im.method": "How we count", "im.methodP": "The public record is for consented real events. A paid reorder needs producer confirmation; a draft, chat, or stated intent is not proof of payment. The visitor passport stays in the visitor’s browser.",
     "type.producer_joined": "Producer joined", "type.keep": "Visitor kept producer", "type.reorder": "Reorder after festival", "type.ticket_redeemed": "Awda ticket used", "type.experience_booked": "Experience booked", "type.rafeeq_joined": "Rafeeq joined",
 
-    "vf.title": "Check an Awda ticket", "vf.lead": "For ticket partners. Type the code from the visitor's passport.", "vf.code": "Ticket code", "vf.check": "Check",
-    "vf.ok": "Real ticket: {tier}", "vf.bad": "This is not a valid AWDA ticket code.", "vf.when": "Valid from 1 February to 31 October.", "vf.log": "Log this visit on WhatsApp",
+    "vf.title": "Check a sample ticket code", "vf.lead": "Enter a sample code from the AWDA passport. This only checks its format and checksum to catch typos.", "vf.code": "Sample ticket code", "vf.check": "Check code",
+    "vf.scope": "A match does not confirm ticket issuance, a partner offer, a booking, redemption, or payment.",
+    "vf.ok": "Sample code format matches: {tier}", "vf.bad": "This code does not pass the sample code check.", "vf.when": "Intended sample return season: 1 February to 31 October.", "vf.log": "Log this visit on WhatsApp",
     "vf.logMsg": "AWDA ticket used: {code} ({tier}) at {place}",
     "tp.h1": "Try AWDA and tell us what you think",
     "tp.lead": "This takes about 5 minutes on your phone. At the end you get a short message to send back to the team. It never includes your name.",
@@ -140,7 +141,7 @@ window.AWDA_I18N = {
   },
   ar: {
     "nav.home": "الرئيسية", "nav.passport": "جوازي", "nav.explore": "الظفرة", "nav.join": "للمنتجين",
-    "nav.rafeeq": "رفيق", "nav.impact": "الأثر", "nav.verify": "تحقق من تذكرة",
+    "nav.rafeeq": "رفيق", "nav.impact": "الأثر", "nav.verify": "افحص رمزًا تجريبيًا",
     "foot.made": "عودة · صُنع في الظفرة ولأجلها · هاكاثون تطوير النسخة الثانية", "foot.code": "الشيفرة المفتوحة",
 
     "home.title": "احتفظ بما وجدته في الظفرة.",
@@ -233,8 +234,9 @@ window.AWDA_I18N = {
     "im.method": "كيف نعدّ", "im.methodP": "السجل العام للأحداث الفعلية التي سُجّلت بعد الموافقة. يتطلّب تسجيل إعادة الطلب المدفوعة تأكيد المنتج؛ فالمسودّة أو المحادثة أو النية ليست دليلًا على الدفع. يبقى جواز الزائر في متصفّحه.",
     "type.producer_joined": "انضم منتج", "type.keep": "زائر احتفظ بمنتج", "type.reorder": "طلب بعد المهرجان", "type.ticket_redeemed": "استُخدمت تذكرة عودة", "type.experience_booked": "حُجزت تجربة", "type.rafeeq_joined": "انضم رفيق",
 
-    "vf.title": "تحقق من تذكرة عودة", "vf.lead": "لشركاء التذاكر. اكتب الرمز من جواز الزائر.", "vf.code": "رمز التذكرة", "vf.check": "تحقق",
-    "vf.ok": "تذكرة صحيحة: {tier}", "vf.bad": "هذا ليس رمز تذكرة عودة صحيحاً.", "vf.when": "صالحة من ١ فبراير إلى ٣١ أكتوبر.", "vf.log": "سجّل الزيارة عبر واتساب",
+    "vf.title": "افحص رمز تذكرة تجريبية", "vf.lead": "أدخل رمزًا تجريبيًا من جواز عودة. يفحص هذا النموذج صيغة الرمز ورمز التحقق لاكتشاف أخطاء الكتابة فقط.", "vf.code": "رمز التذكرة التجريبية", "vf.check": "افحص الرمز",
+    "vf.scope": "مطابقة الصيغة لا تؤكد إصدار تذكرة، أو عرضًا من شريك، أو حجزًا، أو استخدام تذكرة، أو دفعًا.",
+    "vf.ok": "صيغة الرمز التجريبي مطابقة: {tier}", "vf.bad": "هذا الرمز لا يجتاز فحص الرمز التجريبي.", "vf.when": "موسم العودة المقترح للتجربة: من ١ فبراير إلى ٣١ أكتوبر.", "vf.log": "سجّل الزيارة عبر واتساب",
     "vf.logMsg": "استُخدمت تذكرة عودة: {code} ({tier}) في {place}",
     "tp.h1": "جرّب «عودة» وأخبرنا برأيك",
     "tp.lead": "يستغرق ذلك نحو 5 دقائق على هاتفك. في النهاية تحصل على رسالة قصيرة ترسلها إلى الفريق، ولا تتضمن اسمك أبداً.",
