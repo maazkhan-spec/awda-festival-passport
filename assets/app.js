@@ -202,19 +202,26 @@
   }
 
   // ---------- ledger: the public record of what really happened ----------
-  function parseCSV(text) {
-    const rows = []; let row = [], f = "", q = false;
+  function parseCSV(text, { strict = false } = {}) {
+    const rows = []; let row = [], f = "", q = false, endedQuote = false;
     for (let i = 0; i < text.length; i++) {
       const ch = text[i];
-      if (q) { if (ch === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += ch; }
-      else if (ch === '"') q = true;
-      else if (ch === ",") { row.push(f); f = ""; }
-      else if (ch === "\n" || ch === "\r") { if (ch === "\r" && text[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+      if (q) { if (ch === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else { q = false; endedQuote = true; } } else f += ch; }
+      else if (ch === ",") { row.push(f); f = ""; endedQuote = false; }
+      else if (ch === "\n" || ch === "\r") { if (ch === "\r" && text[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; endedQuote = false; }
+      else if (strict && endedQuote) throw new Error("Unexpected text after quoted CSV field");
+      else if (ch === '"') {
+        if (strict && f) throw new Error("Unexpected quote in CSV field");
+        q = true;
+      }
       else f += ch;
     }
-    if (f || row.length) { row.push(f); rows.push(row); }
+    if (strict && q) throw new Error("Unclosed quoted CSV field");
+    if (f || row.length || (strict && endedQuote)) { row.push(f); rows.push(row); }
     const head = rows.shift() || [];
-    return rows.filter(r => r.some(x => x.trim())).map(r => Object.fromEntries(head.map((h, i) => [h.trim(), (r[i] || "").trim()])));
+    const entries = rows.filter(r => r.some(x => x.trim()) || (strict && r.length > 1));
+    if (strict && entries.some(r => r.length !== head.length)) throw new Error("Unexpected CSV row width");
+    return entries.map(r => Object.fromEntries(head.map((h, i) => [h.trim(), (r[i] || "").trim()])));
   }
   async function ledger() {
     try {
