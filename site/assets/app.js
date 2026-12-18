@@ -176,13 +176,15 @@
     const y = d.getFullYear() + (d.getMonth() >= 10 ? 1 : 0);
     return { opens: new Date(y, 1, 1), closes: new Date(y, 9, 31, 23, 59) };
   }
-  function checksum(body) {
+  function checksumRemainder(body) {
     let s = 0;
     for (let i = 0; i < body.length; i++) s = (s * 7 + ALPH.indexOf(body[i]) * (i + 3)) % 1021;
-    // Tier 1 is not in ALPH. Normalize JavaScript's signed remainder only at output,
-    // so previously well-formed checksums keep their exact characters.
-    const checksumIndex = (s + 1021) % 1021;
-    return ALPH[checksumIndex % 32] + ALPH[Math.floor(checksumIndex / 32) % 32];
+    return s;
+  }
+  function checksum(body) {
+    // Normalize JavaScript's signed remainder only at output. Prior valid suffixes stay the same.
+    const index = (checksumRemainder(body) + 1021) % 1021;
+    return ALPH[index % 32] + ALPH[Math.floor(index / 32) % 32];
   }
   function newTicket(tierIdx) {
     const body = (tierIdx + 1) + rand(5);
@@ -195,6 +197,49 @@
     if (checksum(m[1]) !== m[2]) return null;
     return { tier: Number(m[1][0]) - 1 };
   }
+  // Repair is only for a known local demo artifact. It is not part of ticket code checking.
+  const repairStalls = new Set(["demo-honey", "demo-dates", "demo-sadu"]);
+  function planSampleCodeRepair(s) {
+    if (!s || !Array.isArray(s.stamps) || !Array.isArray(s.tickets)) return null;
+    const found = new Set();
+    for (const stamp of s.stamps) {
+      if (!repairStalls.has(stamp?.id)) continue;
+      if (found.has(stamp.id) || stamp.p?.id !== stamp.id || ![1, true].includes(stamp.p.demo)) return null;
+      found.add(stamp.id);
+    }
+    if (found.size !== repairStalls.size) return null;
+    const indexes = [];
+    s.tickets.forEach((ticket, index) => { if (ticket?.tier === 0) indexes.push(index); });
+    if (indexes.length !== 1) return null;
+    const index = indexes[0], ticket = s.tickets[index];
+    if (![ticket.t, ticket.opens, ticket.closes].every(Number.isFinite) || ticket.opens > ticket.closes) return null;
+    const match = typeof ticket.code === "string" && /^AW-(1[2-9A-HJ-NP-Z]{5})(NaN|2undefined|undefined2)$/.exec(ticket.code);
+    if (!match || match[0] !== ticket.code) return null;
+    const body = match[1], signed = checksumRemainder(body);
+    if (signed >= 0) return null;
+    const legacySuffix = String(ALPH[signed % 32] + ALPH[Math.floor(signed / 32) % 32]);
+    if (legacySuffix !== match[2]) return null;
+    return { index, before: ticket.code, after: "AW-" + body + checksum(body) };
+  }
+
+  function repairStoredSampleCode(expected) {
+    try {
+      // Read the current JSON, not the rendered or normalized Passport snapshot.
+      const raw = localStorage.getItem(KEY);
+      const state = raw === null ? null : JSON.parse(raw);
+      const plan = planSampleCodeRepair(state);
+      if (!plan || plan.before !== expected) return { status: "changed" };
+      state.tickets[plan.index].code = plan.after;
+      const next = JSON.stringify(state);
+      if (localStorage.getItem(KEY) !== raw) return { status: "changed" };
+      localStorage.setItem(KEY, next);
+      if (localStorage.getItem(KEY) !== next) return { status: "failed" };
+      return { status: "repaired", code: plan.after };
+    } catch (e) {
+      return { status: "failed" };
+    }
+  }
+
   function syncTickets(s) {
     const n = new Set(s.stamps.map(x => x.id)).size;
     const added = [];
@@ -269,6 +314,6 @@
   window.AWDA = {
     t, get lang() { return L; }, setLang, applyLang, load, save, esc, wa, uaePhone, digits, fmtDate, aed, rand,
     encodeStall, decodeStall, stallId, stallURL, base, producers, json, cat, CATS, town, TOWNS, stampSVG,
-    TIERS, window: window_, newTicket, checkTicket, syncTickets, ledger, parseCSV, shell, toast, TEAM_WA
+    TIERS, window: window_, newTicket, checkTicket, planSampleCodeRepair, repairStoredSampleCode, syncTickets, ledger, parseCSV, shell, toast, TEAM_WA
   };
 })();

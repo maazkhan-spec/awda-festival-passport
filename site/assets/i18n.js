@@ -41,6 +41,11 @@ window.AWDA_I18N = {
 
     "pp.title": "My Al Dhafra passport", "pp.code": "Passport code", "pp.stamps": "Stamps", "pp.empty": "No stamps yet. Scan an AWDA poster at any stall.",
     "pp.next": "next stamp", "pp.kept": "Producers I keep", "pp.keptEmpty": "Producers you keep will appear here, ready to reorder.",
+    "pp.repairHint": "An older version made this sample code unreadable. Repair it on this device without changing the stored dates or other passport details.",
+    "pp.repairAction": "Repair sample code",
+    "pp.repairSaved": "Sample code repaired on this device. This does not confirm a booking or redemption.",
+    "pp.repairFailed": "Could not confirm the repair was saved on this device.",
+    "pp.repairChanged": "The passport changed before repair. Check the current sample code.",
     "pp.reorder": "Reorder", "pp.tickets": "Awda tickets", "pp.ticketsP": "Sample tickets show the intended 1 February to 31 October window. An unlocked code is not a booking or a confirmed partner offer.",
     "pp.locked": "Collect {n} stamps", "pp.opens": "Opens {d}", "pp.open": "Open now until {d}", "pp.closed": "Closed",
     "pp.privacy": "Your passport is stored only on this phone. AWDA has no server and keeps no list of visitors.",
@@ -180,6 +185,11 @@ window.AWDA_I18N = {
 
     "pp.title": "جوازي في الظفرة", "pp.code": "رمز الجواز", "pp.stamps": "الأختام", "pp.empty": "لا أختام بعد. امسح ملصق عودة عند أي كشك.",
     "pp.next": "الختم القادم", "pp.kept": "منتجون أحتفظ بهم", "pp.keptEmpty": "سيظهر هنا المنتجون الذين تحتفظ بهم، جاهزين لطلب جديد.",
+    "pp.repairHint": "جعل إصدار سابق هذا الرمز التجريبي غير قابل للقراءة. يمكنك إصلاحه على هذا الجهاز دون تغيير التواريخ أو بقية بيانات الجواز.",
+    "pp.repairAction": "أصلح الرمز التجريبي",
+    "pp.repairSaved": "تم إصلاح الرمز التجريبي على هذا الجهاز. لا يؤكد ذلك حجزًا أو استخدام تذكرة.",
+    "pp.repairFailed": "تعذّر التأكد من حفظ الإصلاح على هذا الجهاز.",
+    "pp.repairChanged": "تغيّر الجواز قبل الإصلاح. تحقّق من الرمز التجريبي الحالي.",
     "pp.reorder": "اطلب مجدداً", "pp.tickets": "تذاكر عودة", "pp.ticketsP": "توضح التذاكر التجريبية الفترة المقترحة من ١ فبراير إلى ٣١ أكتوبر. الرمز المفتوح ليس حجزًا ولا عرضًا مؤكدًا من شريك.",
     "pp.locked": "اجمع {n} أختام", "pp.opens": "تُفتح {d}", "pp.open": "مفتوحة حتى {d}", "pp.closed": "مغلقة",
     "pp.privacy": "جوازك محفوظ على هذا الهاتف فقط. لا يوجد خادم لعودة ولا قائمة بالزوار.",

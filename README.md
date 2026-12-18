@@ -71,7 +71,7 @@ AWDA runs with **no server and no database**, on purpose:
 
 Bilingual Arabic/English with right-to-left layout. Vanilla HTML/CSS/JS, no build step.
 
-**Sample ticket codes:** the checker verifies format and checksum only. This update does not change previously stored malformed sample codes. To test a new code without touching your existing passport, open a fresh private browser window and visit the three sample stalls.
+**Sample ticket codes:** the checker verifies format and checksum only. An existing malformed tier‑1 demo code can show a **Repair sample code** button after the three original sample stamps. It only fixes the code on this device after you press the button, without changing dates or claiming a booking. Unrecognized codes are not changed.
 
 **Run it locally**
 
