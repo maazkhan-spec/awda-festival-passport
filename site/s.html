@@ -25,6 +25,10 @@
 .tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;padding:12px 0}
 .prog{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
 .prog i{display:block;height:100%;background:var(--green);border-radius:6px}
+.demo-walk{margin-top:18px}
+.demo-walk h2{font-size:22px;margin:0}
+.demo-walk ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:8px 20px;padding-inline-start:24px;margin:12px 0}
+.demo-walk [aria-current="step"]{font-weight:700}
 .modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;padding:16px;z-index:30}
 .modal.on{display:grid}
 .modal .card{max-width:440px;width:100%}
@@ -46,6 +50,9 @@ section{margin-top:22px}
   A.shell();
   const query = new URLSearchParams(location.search);
   const testToken = query.get("awdaTest");
+  const sampleSteps = [
+    ["demo-honey", "stall.walkHoney"], ["demo-dates", "stall.walkDates"], ["demo-sadu", "stall.walkSadu"]
+  ];
   let P = null, S = A.load(), fresh = false, qty = {};
 
   const inDemoTest = () => testToken && window.parent !== window && P?.demo && P.id === query.get("p");
@@ -86,6 +93,26 @@ section{margin-top:22px}
     return { n, tr };
   }
 
+  function demoWalk() {
+    // Encoded stalls and embedded research sessions keep their own flow.
+    if (window.parent !== window || testToken || !P?.demo || query.get("p") !== P.id ||
+        new URLSearchParams(location.hash.slice(1)).has("d")) return "";
+    const index = sampleSteps.findIndex(([id]) => id === P.id);
+    if (index < 0) return "";
+    const number = A.lang === "ar" ? "١٢٣"[index] : index + 1;
+    const next = sampleSteps[index + 1];
+    const href = next ? `s.html?p=${next[0]}` : "passport.html";
+    const label = next ? A.t("stall.walkNext", { stall: A.t(next[1]) }) : A.t("stall.walkFinish");
+    return `<nav class="card demo-walk" id="demo-walk" aria-labelledby="demo-walk-title">
+      <h2 id="demo-walk-title">${A.t("stall.walkTitle", { n: number })}</h2>
+      <p class="small muted">${A.t("stall.walkHint")}</p>
+      <ol>${sampleSteps.map(([id, label], step) => step === index
+        ? `<li aria-current="step">${A.t(label)}</li>`
+        : `<li><a href="s.html?p=${id}">${A.t(label)}</a></li>`).join("")}</ol>
+      <a class="btn red" id="demo-walk-next" href="${href}">${label}</a>
+    </nav>`;
+  }
+
   function render(deliveryCity = S.city || "") {
     const app = $("#app");
     if (!P) { app.innerHTML = `<h1 data-i18n="stall.notfound"></h1><a class="btn" href="index.html" data-i18n="nav.home"></a>`; A.applyLang(); return; }
@@ -106,6 +133,7 @@ section{margin-top:22px}
         </div>
         <div class="stamp${fresh ? " new" : ""}">${A.stampSVG(P, st ? st.t : Date.now())}</div>
       </div>
+      ${demoWalk()}
       ${P.s ? `<p class="story">${A.esc(A.lang === "ar" && P.sA || P.s)}</p>` : ""}
       <section>
         <button class="btn wa block" id="keep" type="button">${A.t("stall.keep")}</button>
@@ -154,7 +182,7 @@ section{margin-top:22px}
     if (!S.kept.some(x => x.id === P.id)) { S.kept.push({ id: P.id, t: Date.now(), p: slim(P) }); A.save(S); }
     let msg = A.t("stall.keepMsg", { where: A.t("stall.festival"), code: S.visitor });
     if (P.r) msg += " [" + P.r + "]";
-    A.toast(A.t("stall.kept"));
+    A.toast(A.t(P.demo ? "stall.demoKept" : "stall.kept"));
     send(msg);
     testEvent("keep");
   }

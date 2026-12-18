@@ -7,7 +7,7 @@
 
 *Awda (عودة) means "return".*
 
-**Live app:** https://maazkhan-spec.github.io/awda-festival-passport/ · **Try it:** open the [demo stall](https://maazkhan-spec.github.io/awda-festival-passport/s.html?p=demo-honey), then the other two demo stalls, and watch your first Awda ticket unlock in [your passport](https://maazkhan-spec.github.io/awda-festival-passport/passport.html). · **Pitch deck (8 slides):** https://maazkhan-spec.github.io/awda-festival-passport/pitch.html ([draft proposal PDF](site/deck.pdf); suggested terms, not operating payouts) · **Demo video (2:20, animated scenes plus the real app):** [video/demo.mp4](video/demo.mp4) (captions: [video/demo.srt](video/demo.srt))
+**Live app:** https://maazkhan-spec.github.io/awda-festival-passport/ · **Try it:** follow [Sidr honey](https://maazkhan-spec.github.io/awda-festival-passport/s.html?p=demo-honey) → [Liwa dates](https://maazkhan-spec.github.io/awda-festival-passport/s.html?p=demo-dates) → [Sadu weaving](https://maazkhan-spec.github.io/awda-festival-passport/s.html?p=demo-sadu) in the same browser tab, then see the sample ticket in [your passport](https://maazkhan-spec.github.io/awda-festival-passport/passport.html). No feedback form or WhatsApp message is needed. · **Pitch deck (8 slides):** https://maazkhan-spec.github.io/awda-festival-passport/pitch.html ([draft proposal PDF](site/deck.pdf); suggested terms, not operating payouts) · **Demo video (2:20, animated scenes plus the real app):** [video/demo.mp4](video/demo.mp4) (captions: [video/demo.srt](video/demo.srt))
 
 [![AWDA home: a festival passport with stamps from Liwa producers](docs/img/hero.jpg)](https://maazkhan-spec.github.io/awda-festival-passport/)
 
