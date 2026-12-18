@@ -111,6 +111,7 @@ def test_other_flows(browser, origin):
     }""")
     # An encoded sample is not one of the canonical top-level guide entry points.
     code = page.evaluate("""AWDA.encodeStall({n:'Encoded fixture',c:'honey',tw:'liwa',w:'fixture',demo:1,i:[]})""")
+    page.goto(origin + "/index.html")
     page.goto(origin + "/s.html?p=demo-honey#d=" + code)
     expect(page.locator("#app h1")).to_contain_text("Encoded fixture")
     expect(page.locator("#demo-walk")).to_have_count(0)
