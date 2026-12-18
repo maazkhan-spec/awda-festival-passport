@@ -25,7 +25,7 @@
 .poster .cta{padding:0 18px 12px;font-size:18px;font-weight:700;line-height:1.3}
 .poster .cta small{display:block;font-weight:400;font-size:14px;color:#6e5b4b}
 .poster .ft{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#1d1512;color:#f4ebdd;font-size:13px}
-.out[hidden]{display:none}
+.out[hidden],.out [hidden]{display:none!important}
 .warn{color:var(--red);font-size:14px}
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media print{
@@ -47,8 +47,8 @@
       <form id="f" novalidate>
         <label for="n" data-i18n="join.name"></label><input id="n" maxlength="40" required>
         <label for="nA" data-i18n="join.nameA"></label><input id="nA" maxlength="40" dir="rtl">
-        <label for="w" data-i18n="join.wa"></label><input id="w" inputmode="tel" autocomplete="tel" placeholder="05X XXX XXXX" required>
-        <div class="hint" data-i18n="join.waH"></div>
+        <label for="w" data-i18n="join.wa"></label><input id="w" inputmode="tel" autocomplete="tel" dir="ltr" aria-describedby="phoneHint" placeholder="05X XXX XXXX" required>
+        <div class="hint" id="phoneHint" data-i18n="join.waH"></div>
         <div class="it" style="margin-top:6px">
           <div><label for="c" data-i18n="join.cat"></label><select id="c"></select></div>
           <div><label for="tw" data-i18n="join.town"></label><select id="tw"></select></div>
@@ -56,15 +56,17 @@
         <label for="s" data-i18n="join.story"></label><textarea id="s" maxlength="180" data-i18n-ph="join.storyPh"></textarea>
         <label data-i18n="join.items"></label>
         <div class="items" id="items"></div>
+        <div class="hint" id="priceHint" data-i18n="join.priceH"></div>
         <label for="r" data-i18n="join.rafeeq"></label><input id="r" maxlength="12" placeholder="R-XXXX" autocapitalize="characters">
-        <p class="warn" id="err" hidden></p>
+        <p class="warn" id="err" role="alert" hidden></p>
         <button class="btn red block" style="margin-top:16px" type="submit" data-i18n="join.make"></button>
         <p class="hint fees" data-i18n="join.fees"></p>
       </form>
     </div>
     <div class="out" id="out" hidden>
-      <h2 data-i18n="join.poster"></h2>
-      <div class="poster" id="poster"></div>
+      <h2 id="resultTitle" data-i18n="join.poster"></h2>
+      <div class="poster" id="poster" hidden></div>
+      <p class="warn" id="qrUnavailable" role="status" hidden data-i18n="join.qrUnavailable"></p>
       <div class="row actions" style="margin-top:14px">
         <button class="btn red" type="button" id="print" data-i18n="join.print"></button>
         <button class="btn" type="button" id="copy" data-i18n="join.copy"></button>
@@ -75,7 +77,7 @@
     </div>
   </div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script id="qrLibrary" async src="assets/vendor/qrcode-generator-1.4.4.js"></script>
 <script src="assets/i18n.js"></script>
 <script src="assets/app.js"></script>
 <script>
@@ -84,7 +86,7 @@
   A.shell();
   const DRAFT = "awda.join";
   const DEMO = new URLSearchParams(location.search).has("demo");
-  let url = "", stall = null;
+  let url = "", stall = null, error = null;
 
   function fillSelects() {
     const cv = $("#c").value, tv = $("#tw").value;
@@ -93,25 +95,66 @@
     if (cv) $("#c").value = cv; if (tv) $("#tw").value = tv;
   }
   function itemRows(v) {
-    $("#items").innerHTML = [0, 1, 2, 3].map(k => `<div class="it"><input id="i${k}" maxlength="34" placeholder="${A.esc(A.t("join.item"))} ${k + 1}" aria-label="${A.esc(A.t("join.item"))} ${k + 1}" value="${A.esc(v && v[k] ? v[k][0] : "")}"><input id="p${k}" inputmode="decimal" placeholder="${A.esc(A.t("join.price"))}" aria-label="${A.esc(A.t("join.price"))} ${k + 1}" value="${A.esc(v && v[k] ? v[k][1] : "")}"></div>`).join("");
+    $("#items").innerHTML = [0, 1, 2, 3].map(k => `<div class="it"><input id="i${k}" maxlength="34" placeholder="${A.esc(A.t("join.item"))} ${k + 1}" aria-label="${A.esc(A.t("join.item"))} ${k + 1}" value="${A.esc(v && v[k] ? v[k][0] : "")}"><input id="p${k}" inputmode="decimal" dir="ltr" aria-describedby="priceHint" placeholder="${A.esc(A.t("join.price"))}" aria-label="${A.esc(A.t("join.price"))} ${k + 1}" value="${A.esc(v && v[k] ? v[k][1] : "")}"></div>`).join("");
   }
-  function read() {
-    const i = [0, 1, 2, 3].map(k => [$("#i" + k).value.trim(), Number(String($("#p" + k).value).replace(/[^\d.]/g, "")) || 0]).filter(x => x[0]);
-    const o = { n: $("#n").value.trim(), w: A.uaePhone($("#w").value), c: $("#c").value, tw: $("#tw").value, i, v: 1 };
-    if ($("#nA").value.trim()) o.nA = $("#nA").value.trim();
-    if ($("#s").value.trim()) o.s = $("#s").value.trim();
-    if ($("#r").value.trim()) o.r = $("#r").value.trim().toUpperCase();
-    if (DEMO) o.demo = 1;  // example stalls never open a real WhatsApp chat
-    return o;
+  const rows = () => [0, 1, 2, 3].map(k => [$("#i" + k).value, $("#p" + k).value]);
+  function snapshot() {
+    return { n: $("#n").value, nA: $("#nA").value, w: $("#w").value, c: $("#c").value,
+      tw: $("#tw").value, s: $("#s").value, r: $("#r").value, i: rows() };
   }
-  function saveDraft() { try { localStorage.setItem(DRAFT, JSON.stringify(read())); } catch (e) {} }
+  const asciiDigits = value => value.replace(/[\u0660-\u0669\u06f0-\u06f9]/g, ch => String(ch.charCodeAt(0) % 16));
+  function phone(value) {
+    const s = asciiDigits(value).replace(/[\u061c\u200e\u200f]/g, "").trim();
+    if (!/^\+?[(\d][\d().\s-]*[\d)]$/.test(s) || /[()]/.test(s.replace(/\(\d+\)/g, ""))) return "";
+    const compact = s.replace(/[().\s-]/g, "");
+    const national = /^(?:5\d{8}|[234679]\d{7})$/;
+    const international = /^(?:\+|00)?971(5\d{8}|[234679]\d{7})$/;
+    const match = compact.match(international);
+    if (match) return "971" + match[1];
+    if (compact.startsWith("0") && national.test(compact.slice(1))) return "971" + compact.slice(1);
+    return /^5\d{8}$/.test(compact) ? "971" + compact : "";
+  }
+  function price(value) {
+    const s = asciiDigits(value).replace(/[\u061c\u200e\u200f]/g, "").trim().replace(/٫/g, ".");
+    if (!s) return 0; // blank is still free for a named product
+    const [whole, fractional, extra] = s.split(".");
+    if (extra !== undefined || !/\d/.test(s) || (fractional !== undefined && !/^\d{0,2}$/.test(fractional))) return null;
+    // A comma or Arabic thousands separator is allowed only in exact groups of three.
+    const grouped = whole.replace(/[\u00a0\u202f]/g, " ");
+    if (!/^(?:\d*|\d{1,3}(?:,\d{3})+|\d{1,3}(?:٬\d{3})+|\d{1,3}(?: \d{3})+)$/.test(grouped)) return null;
+    const cents = Number(grouped.replace(/[,٬ ]/g, "")) * 100 + Number((fractional || "").padEnd(2, "0"));
+    // Keep each price below AED 1 billion, so even a 4 × 99 basket can round-trip exact fils.
+    return Number.isSafeInteger(cents) && cents < 100_000_000_000 ? cents / 100 : null;
+  }
+  function showError() {
+    const msg = $("#err");
+    $("#f").querySelectorAll("[aria-invalid]").forEach(el => {
+      el.removeAttribute("aria-invalid");
+      el.setAttribute("aria-describedby", (el.getAttribute("aria-describedby") || "").split(/\s+/).filter(id => id && id !== "err").join(" "));
+    });
+    msg.hidden = !error;
+    msg.textContent = error ? A.t(error.key) : "";
+    if (error) {
+      const el = $(error.selector);
+      el.setAttribute("aria-invalid", "true");
+      el.setAttribute("aria-describedby", ((el.getAttribute("aria-describedby") || "") + " err").trim());
+    }
+  }
+  function reject(key, selector) {
+    error = { key, selector };
+    showError();
+    $(selector).focus();
+  }
+  function saveDraft() { try { localStorage.setItem(DRAFT, JSON.stringify(snapshot())); } catch (e) {} }
   function loadDraft() {
-    let d = null; try { d = JSON.parse(localStorage.getItem(DRAFT)); } catch (e) {}
+    // A sample poster can be shared. Never seed it from a producer's private draft.
+    let d = null;
+    if (!DEMO) { try { d = JSON.parse(localStorage.getItem(DRAFT)); } catch (e) {} }
     const q = new URLSearchParams(location.search);
     fillSelects(); itemRows(d && d.i);
     if (d) { $("#n").value = d.n || ""; $("#nA").value = d.nA || ""; $("#w").value = d.w || ""; $("#c").value = d.c || "honey"; $("#tw").value = d.tw || "liwa"; $("#s").value = d.s || ""; $("#r").value = d.r || ""; }
-    if (q.get("r")) $("#r").value = q.get("r").toUpperCase();
-    if (q.get("demo")) {  // example producer so anyone can see a finished poster
+    if (!DEMO && q.get("r")) $("#r").value = q.get("r").toUpperCase();
+    if (DEMO) {  // example producer so anyone can see a finished poster
       $("#n").value = "Example: Liwa Sidr Honey"; $("#nA").value = "مثال: عسل سدر ليوا"; $("#w").value = "0500000000"; $("#c").value = "honey"; $("#tw").value = "liwa";
       $("#s").value = "Example stall. Three generations of beekeeping in the Liwa oasis.";
       [["Sidr honey 500 g", 180], ["Samar honey 500 g", 120], ["Honeycomb box", 90]].forEach((x, k) => { $("#i" + k).value = x[0]; $("#p" + k).value = x[1]; });
@@ -126,36 +169,75 @@
     return `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" shape-rendering="crispEdges" role="img" aria-label="QR"><rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#fff"/><path d="${d}" fill="#1d1512"/></svg>`;
   }
   function poster() {
+    let svg = "";
+    try { if (typeof qrcode === "function") svg = qrSVG(url); } catch (e) { /* keep the validated stall link usable */ }
+    const printable = Boolean(svg);
+    const target = $("#poster"), title = $("#resultTitle"), print = $("#print");
+    target.replaceChildren();
+    target.hidden = print.hidden = print.disabled = !printable;
+    $("#qrUnavailable").hidden = printable;
+    $("#long").hidden = !printable || url.length < 700;
+    $("#long").textContent = A.lang === "ar" ? "الرابط طويل، والرمز قد يصعب مسحه. اختصر القصة أو أسماء المنتجات." : "The link is long, so the QR may be hard to scan. Shorten the story or product names.";
+    title.dataset.i18n = printable ? "join.poster" : "join.stallLink";
+    title.textContent = A.t(title.dataset.i18n);
+    if (!printable) return;
     const c = A.cat(stall.c);
-    $("#poster").innerHTML = `<div class="sd"></div>
+    target.innerHTML = `<div class="sd"></div>
       <div class="hd"><b>${A.esc(stall.n)}</b>${stall.nA ? `<b dir="rtl" style="font-size:22px">${A.esc(stall.nA)}</b>` : ""}<span>${A.esc(c.name)} · ${A.esc(A.town(stall.tw))}</span></div>
-      <div class="qr">${qrSVG(url)}</div>
+      <div class="qr">${svg}</div>
       <div class="cta">${A.esc(I("en", "join.scan"))}<small>${A.esc(I("en", "join.scan2"))}</small><span dir="rtl">${A.esc(I("ar", "join.scan"))}</span><small dir="rtl">${A.esc(I("ar", "join.scan2"))}</small></div>
       <div class="ft"><span>AWDA · عودة</span><span>${stall.r ? A.esc(stall.r) : "Al Dhafra · الظفرة"}</span></div>`;
   }
   function I(l, k) { return (window.AWDA_I18N[l] || {})[k] || k; }
 
-  $("#f").addEventListener("input", () => { if (!DEMO) saveDraft(); });
+  function hidePoster() {
+    stall = null; url = "";
+    $("#out").hidden = true;
+    $("#poster").replaceChildren();
+    $("#open").removeAttribute("href"); $("#send").removeAttribute("href");
+  }
+  $("#f").addEventListener("input", () => {
+    if (!DEMO) saveDraft();
+    if (stall) hidePoster();
+    if (error) { error = null; showError(); }
+  });
   $("#f").addEventListener("submit", e => {
     e.preventDefault();
-    const o = read();
-    if (!o.n || o.w.length < 11 || !o.i.length) { $("#err").textContent = A.t("join.need"); $("#err").hidden = false; return; }
-    $("#err").hidden = true;
+    hidePoster();
+    const d = snapshot(), n = d.n.trim(), w = phone(d.w), i = [];
+    if (!n) { reject("join.need", "#n"); return; }
+    if (!w) { reject("join.phoneError", "#w"); return; }
+    for (const [k, [name, rawPrice]] of d.i.entries()) {
+      const item = name.trim();
+      if (!item) {
+        if (rawPrice.trim()) { reject("join.itemError", "#i" + k); return; }
+        continue;
+      }
+      const amount = price(rawPrice);
+      if (amount === null) { reject("join.priceError", "#p" + k); return; }
+      i.push([item, amount]);
+    }
+    if (!i.length) { reject("join.need", "#i0"); return; }
+    error = null; showError();
+    const o = { n, w, c: d.c, tw: d.tw, i, v: 1 };
+    if (d.nA.trim()) o.nA = d.nA.trim();
+    if (d.s.trim()) o.s = d.s.trim();
+    if (d.r.trim()) o.r = d.r.trim().toUpperCase();
+    if (DEMO) o.demo = 1; // example stalls never open a real WhatsApp chat
     stall = o; url = A.stallURL(o);
-    $("#out").hidden = false; poster();
     $("#open").href = url;
-    $("#long").hidden = url.length < 700;
-    $("#long").textContent = A.lang === "ar" ? "الرابط طويل، والرمز قد يصعب مسحه. اختصر القصة أو أسماء المنتجات." : "The link is long, so the QR may be hard to scan. Shorten the story or product names.";
-    if (A.TEAM_WA) { const s = $("#send"); s.hidden = false; s.href = A.wa(A.TEAM_WA, "AWDA new stall: " + o.n + " (" + A.town(o.tw) + ")\n" + url); }
+    $("#out").hidden = false; poster();
+    if (!DEMO && A.TEAM_WA) { const s = $("#send"); s.hidden = false; s.href = A.wa(A.TEAM_WA, "AWDA new stall: " + o.n + " (" + A.town(o.tw) + ")\n" + url); }
     $("#out").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
-  $("#print").addEventListener("click", () => { try { window.print(); } catch (e) {} });
+  $("#print").addEventListener("click", () => { if (!$("#poster").hidden) { try { window.print(); } catch (e) {} } });
   $("#copy").addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(url); A.toast(A.t("join.copied")); }
     catch (e) { A.toast(url); }
   });
+  $("#qrLibrary").addEventListener("load", () => { if (stall) poster(); });
   loadDraft();
-  document.addEventListener("awda:lang", () => { const v = read(); fillSelects(); itemRows(v.i); if (stall) poster(); });
+  document.addEventListener("awda:lang", () => { const v = rows(); fillSelects(); itemRows(v); showError(); if (stall) poster(); });
 }
 </script>
 </body>

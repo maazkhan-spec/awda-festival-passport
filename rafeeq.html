@@ -18,6 +18,7 @@ section{margin-top:30px}
 .earn b{font-size:22px;color:var(--green);white-space:nowrap}
 .mine{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:16px;align-items:center}
 .mine .qr svg{width:100%;height:auto}
+.mine[hidden],.mine [hidden]{display:none!important}
 .code{font-size:34px;font-weight:700;letter-spacing:.08em}
 code{overflow-wrap:anywhere;font-size:14px}
 @media(max-width:600px){.mine{grid-template-columns:minmax(0,1fr)}.mine .qr{max-width:200px}}
@@ -55,12 +56,15 @@ code{overflow-wrap:anywhere;font-size:14px}
     <div class="mine" id="mine" hidden style="margin-top:18px">
       <div>
         <div class="small muted" data-i18n="rf.yours"></div>
-        <div class="code" id="code"></div>
+        <div class="code" id="code" dir="ltr"></div>
         <div class="small muted" style="margin-top:10px" data-i18n="rf.link"></div>
-        <code id="lnk"></code>
-        <div class="row" style="margin-top:10px"><button class="btn" type="button" id="cp" data-i18n="join.copy"></button></div>
+        <code id="lnk" dir="ltr"></code>
+        <div class="row" style="margin-top:10px"><button class="btn" type="button" id="cp" data-i18n="rf.copy"></button></div>
       </div>
-      <div class="qr" id="qr"></div>
+      <div>
+        <div class="qr" id="qr" hidden></div>
+        <p class="small muted" id="qrUnavailable" role="status" hidden data-i18n="rf.qrUnavailable"></p>
+      </div>
     </div>
   </section>
 
@@ -70,7 +74,7 @@ code{overflow-wrap:anywhere;font-size:14px}
     <div class="scroll" id="board"></div>
   </section>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script id="qrLibrary" async src="assets/vendor/qrcode-generator-1.4.4.js"></script>
 <script src="assets/i18n.js"></script>
 <script src="assets/app.js"></script>
 <script>
@@ -79,19 +83,31 @@ code{overflow-wrap:anywhere;font-size:14px}
   A.shell();
   const K = "awda.rafeeq";
   function qr(text) {
-    if (!window.qrcode) return "";
+    if (typeof window.qrcode !== "function") return "";
     const q = qrcode(0, "M"); q.addData(text); q.make();
     const n = q.getModuleCount(); let d = "";
     for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
-    return `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#fff"/><path d="${d}" fill="#1d1512"/></svg>`;
+    return `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" shape-rendering="crispEdges" role="img" aria-label="${A.esc(A.t("rf.qr"))}"><rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#fff"/><path d="${d}" fill="#1d1512"/></svg>`;
+  }
+  function refreshQR() {
+    const link = $("#lnk").textContent;
+    let image = "";
+    if (link) {
+      try { image = qr(link); } catch (e) { /* keep the usable code and link visible */ }
+    }
+    $("#qr").innerHTML = image;
+    $("#qr").hidden = !image;
+    $("#qrUnavailable").hidden = !link || Boolean(image);
   }
   function show(me) {
     if (!me) return;
     const link = A.base() + "join.html?r=" + me.code;
-    $("#mine").hidden = false; $("#code").textContent = me.code; $("#lnk").textContent = link; $("#qr").innerHTML = qr(link);
+    $("#mine").hidden = false; $("#code").textContent = me.code; $("#lnk").textContent = link;
+    refreshQR();
     $("#nm").value = me.name;
     $("#cp").onclick = async () => { try { await navigator.clipboard.writeText(link); A.toast(A.t("join.copied")); } catch (e) { A.toast(link); } };
   }
+  $("#qrLibrary").addEventListener("load", refreshQR);
   let me = null; try { me = JSON.parse(localStorage.getItem(K)); } catch (e) {}
   show(me);
   $("#f").addEventListener("submit", e => {
@@ -117,7 +133,7 @@ code{overflow-wrap:anywhere;font-size:14px}
     $("#board").innerHTML = list.length ? `<table><thead><tr><th>Rafeeq</th><th>${A.t("im.producers")}</th><th class="n">${A.t("im.rafeeq")}</th></tr></thead><tbody>${list.map(r => `<tr><td>${A.esc(r.k)}</td><td>${r.p}</td><td class="n">${A.aed(r.earn)}</td></tr>`).join("")}</tbody></table>` : `<p class="muted">${A.t("rf.none")}</p>`;
   }
   board();
-  document.addEventListener("awda:lang", board);
+  document.addEventListener("awda:lang", () => { board(); refreshQR(); });
 }
 </script>
 </body>
