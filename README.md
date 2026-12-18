@@ -83,6 +83,8 @@ Then open http://localhost:8411.
 
 **Review real results:** use the [team field log](site/log.html). For paid reorders after a real visit, record only producer-confirmed payments that were not refunded or already counted. Reorder drafts stay on the device unless copied for private team review. Do not add raw chats, receipts, names, or visitor IDs to the repository. Keep only anonymous evidence references for reviewed results and report consented totals.
 
+**Run a one-stall pilot:** [30-day protocol, blank worksheets and offline tally](docs/one-stall-pilot/README.md). Measure real, consented paid reorders after visitors leave; do not upload completed worksheets. This kit is not field evidence.
+
 ## 8. Repository map
 
 ```
