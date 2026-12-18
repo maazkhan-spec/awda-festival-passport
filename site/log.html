@@ -14,29 +14,48 @@
 <style>
 .wrap{max-width:760px;margin:0 auto}
 .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 14px}
+#paidGate{grid-column:1/-1;margin:8px 0 0;min-width:0}
+#paidGate label{display:flex;gap:8px;align-items:flex-start;font-weight:500}
+#paidGate input{width:auto;min-height:0;margin:.3em 0 0;flex:none}
+[hidden]{display:none!important}
 pre{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;min-height:3em}
 </style>
 </head>
 <body>
 <main class="wrap">
   <h1>Field log for the team</h1>
-  <p class="lead">Log each real event the moment it happens. Every row needs evidence: a screenshot of the WhatsApp message or a photo, with names and numbers blurred, saved as the file name below in <code>proof/evidence/</code>.</p>
+  <p class="lead">Draft evidence for real events on this device. A demo, WhatsApp draft, or order attempt is not a paid reorder.</p>
   <form id="f" class="f">
     <div><label for="date">Date</label><input id="date" type="date" required></div>
     <div><label for="type">What happened</label><select id="type">
-      <option value="producer_joined">Producer joined</option><option value="keep">Visitor kept a producer</option><option value="reorder">Reorder after the festival</option>
+      <option value="producer_joined">Producer joined</option><option value="keep">Visitor kept a producer</option><option value="reorder">Paid reorder after the visit</option>
       <option value="ticket_redeemed">Awda ticket used</option><option value="experience_booked">Experience booked</option><option value="rafeeq_joined">Rafeeq joined</option></select></div>
     <div><label for="producer">Producer code (no personal names)</label><input id="producer" placeholder="P01-honey" required></div>
     <div><label for="town">Town</label><select id="town"></select></div>
     <div><label for="rafeeq">Rafeeq code</label><input id="rafeeq" placeholder="R-XXXX"></div>
-    <div><label for="aed">AED (reorders, tickets, experiences)</label><input id="aed" inputmode="decimal" placeholder="0"></div>
-    <div style="grid-column:1/-1"><label for="note">Short note</label><input id="note" maxlength="120" placeholder="e.g. 2 jars Sidr honey delivered to Abu Dhabi"></div>
-    <div class="row" style="grid-column:1/-1;margin-top:14px"><button class="btn red" type="submit">Make ledger row</button></div>
+    <div><label for="aed">AED (reorders, tickets, experiences)</label><input id="aed" inputmode="decimal" placeholder="0">
+      <p class="hint" id="paidAmountHint" hidden>Use the settled amount for a non-refunded order. Enter a positive amount like 12.50.</p></div>
+    <div id="noteWrap" style="grid-column:1/-1"><label for="note">Short note</label><input id="note" maxlength="120" placeholder="e.g. 2 jars Sidr honey delivered to Abu Dhabi"></div>
+    <fieldset id="paidGate" class="card" hidden disabled>
+      <legend>Before saving a paid reorder</legend>
+      <p class="hint">This checklist records your confirmation. AWDA does not verify payment. Use the producer’s town, a team-assigned code like P01 or P01-honey, and an optional Rafeeq code. Do not enter names, phone numbers, visitor or order IDs, chats, or receipts.</p>
+      <label><input type="checkbox" id="sourceOk" required> <span>The order came through AWDA after a real visit. This was not a demo, click, or draft.</span></label>
+      <label><input type="checkbox" id="paidOk" required> <span>The producer confirmed payment was received. The order was not cancelled or refunded, and I checked it wasn’t already counted.</span></label>
+      <label><input type="checkbox" id="privateOk" required> <span>I have permission to record this anonymously and choose to save this draft on this device.</span></label>
+      <details>
+        <summary>How to measure the 30-day pilot</summary>
+        <p>Set enrollment dates first and count all unique, eligible on-site buyers who opt in, whether or not they use Keep. Keep anonymous matching codes in a restricted team worksheet, not in this form. Once a buyer has had the full 30 days, count them once in the denominator. Count them once in the numerator only if they made a matched, producer-confirmed paid and non-refunded order after the visit within those 30 days. If no buyer has finished the window, report “not measured.” Share only approved totals and an anonymous evidence reference.</p>
+      </details>
+    </fieldset>
+    <p id="formError" class="hint" role="alert" hidden style="grid-column:1/-1"></p>
+    <div class="row" style="grid-column:1/-1;margin-top:14px"><button class="btn red" id="make" type="submit">Make ledger row</button></div>
   </form>
-  <h2 style="margin-top:24px">Rows made on this device</h2>
+  <h2 id="outputTitle" style="margin-top:24px">Rows made on this device</h2>
   <pre id="out"></pre>
   <div class="row"><button class="btn" id="copy" type="button">Copy rows</button><a class="btn" id="edit" target="_blank" rel="noopener">Open the ledger on GitHub to paste</a><button class="btn" id="clear" type="button">Clear rows</button></div>
-  <p class="hint">Rows stay on this device until you clear them. On GitHub, paste them at the end of <code>site/data/ledger.csv</code> and commit from your own account. The impact page and the pitch deck update automatically.</p>
+  <p class="hint" id="ordinaryHint">For other event types, review the anonymized evidence before you add rows to the public ledger. Never upload raw chats or contact details.</p>
+  <p class="hint" id="legacyHint" hidden>Unverified reorder drafts from an earlier version are not shown or copied. Clear ordinary rows to delete that old local list.</p>
+  <p class="hint" id="paidHint" hidden>These drafts stay on this device unless you choose to copy them for private team review. Keep source proof restricted. Use the anonymous evidence reference for a team summary, never a raw chat, receipt, phone number, or visitor ID. Share only reviewed aggregate results.</p>
 </main>
 <script src="assets/i18n.js"></script>
 <script src="assets/app.js"></script>
@@ -44,26 +63,106 @@ pre{background:var(--paper);border:1px solid var(--line);border-radius:10px;padd
 {
   const A = window.AWDA, $ = s => document.querySelector(s);
   A.shell();
-  const K = "awda.log";
+  const K = "awda.log", PAID = "awda.log.paid";
   const repo = document.querySelector('meta[name="awda-repo"]').content;
   $("#edit").href = repo + "/edit/main/site/data/ledger.csv";
   $("#town").innerHTML = Object.keys(A.TOWNS).map(k => `<option value="${k}">${A.TOWNS[k].en}</option>`).join("");
-  const d = new Date(); $("#date").value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const rows = () => { try { return JSON.parse(localStorage.getItem(K)) || []; } catch (e) { return []; } };
-  const show = () => { $("#out").textContent = rows().join("\n") || "No rows yet."; };
+  const d = new Date();
+  const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  $("#date").value = today;
+  const checks = [...$("#paidGate").querySelectorAll('input[type="checkbox"]')];
+  const paidMode = () => $("#type").value === "reorder";
+  const key = () => paidMode() ? PAID : K;
+  const rows = () => {
+    try {
+      const stored = JSON.parse(localStorage.getItem(key()));
+      return Array.isArray(stored) ? stored.filter(row => typeof row === "string") : [];
+    } catch (e) { return []; }
+  };
+  // Older same-device drafts can include unchecked reorder rows. Leave them intact but do not export them.
+  const legacy = row => row.split(",", 2)[1] === "reorder";
+  const visibleRows = () => paidMode() ? rows() : rows().filter(row => !legacy(row));
+  const show = () => {
+    const visible = visibleRows();
+    $("#out").textContent = visible.join("\n") || "No rows yet.";
+    $("#copy").disabled = !visible.length;
+    $("#legacyHint").hidden = paidMode() || !rows().some(legacy);
+  };
   const q = v => /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  const resetChecks = () => checks.forEach(c => { c.checked = false; });
+  const err = (message = "", input) => {
+    $("#formError").textContent = message;
+    $("#formError").hidden = !message;
+    if (input) input.focus();
+  };
+  let wasPaid = paidMode();
+  function mode() {
+    const paid = paidMode();
+    if (paid !== wasPaid) $("#aed").value = "";
+    wasPaid = paid;
+    resetChecks(); err();
+    $("#paidGate").hidden = $("#paidGate").disabled = !paid;
+    $("#paidAmountHint").hidden = !paid;
+    $("#noteWrap").hidden = $("#note").disabled = paid;
+    $("#edit").hidden = $("#ordinaryHint").hidden = paid;
+    $("#paidHint").hidden = !paid;
+    $("#outputTitle").textContent = paid ? "Private paid reorder drafts on this device" : "Rows made on this device";
+    $("#make").textContent = paid ? "Save private reorder draft" : "Make ledger row";
+    $("#copy").textContent = paid ? "Copy private drafts" : "Copy rows";
+    if (paid) $("#aed").setAttribute("aria-describedby", "paidAmountHint");
+    else $("#aed").removeAttribute("aria-describedby");
+    show();
+  }
+  $("#type").addEventListener("change", mode);
+  for (const id of ["date", "producer", "town", "rafeeq", "aed"]) {
+    $("#" + id).addEventListener("input", () => { if (paidMode()) { resetChecks(); err(); } });
+  }
+  $("#paidGate").addEventListener("input", () => err());
+  function paidAmount(raw) {
+    const text = raw.trim().replace(/[\u0660-\u0669\u06f0-\u06f9]/g, c => String(c.charCodeAt(0) % 16)).replace(/٫/g, ".");
+    if (!/^\d+(?:\.\d{1,2})?$/.test(text)) return "";
+    const [whole, decimal = ""] = text.split(".");
+    const cents = Number(whole) * 100 + Number(decimal.padEnd(2, "0"));
+    return Number.isSafeInteger(cents) && cents > 0 && cents < 100_000_000_000 ? (cents / 100).toFixed(2) : "";
+  }
   $("#f").addEventListener("submit", e => {
     e.preventDefault();
-    const r = rows();
-    const ev = `${$("#date").value}_${$("#type").value}_${String(r.length + 1).padStart(2, "0")}.jpg`;
-    const line = [$("#date").value, $("#type").value, $("#producer").value.trim(), $("#town").value, $("#rafeeq").value.trim().toUpperCase(), String(Number($("#aed").value) || ""), ev, $("#note").value.trim()].map(q).join(",");
-    r.push(line); try { localStorage.setItem(K, JSON.stringify(r)); } catch (e2) {}
-    show(); A.toast("Row added. Save the evidence as " + ev);
-    $("#aed").value = ""; $("#note").value = "";
+    const paid = paidMode(), r = rows(), date = $("#date").value, type = $("#type").value;
+    const producer = $("#producer").value.trim(), rafeeq = $("#rafeeq").value.trim().toUpperCase();
+    let aed = String(Number($("#aed").value) || ""), note = $("#note").value.trim(), ev;
+    if (paid) {
+      if (checks.some(c => !c.checked)) { err("Complete the paid reorder checks before saving.", checks.find(c => !c.checked)); return; }
+      if (!date || date > today) { err("Choose the date the payment was received. It cannot be in the future.", $("#date")); return; }
+      const code = producer.match(/^P\d{2,4}(?:-([a-z][a-z-]*))?$/);
+      if (!code || (code[1] && !Object.hasOwn(A.CATS, code[1]))) {
+        err("Use a producer code such as P01 or P01-honey, not any personal details.", $("#producer")); return;
+      }
+      if (rafeeq && !/^R-[2-9A-Z]{4}$/.test(rafeeq)) { err("Use the Rafeeq code or leave it blank.", $("#rafeeq")); return; }
+      aed = paidAmount($("#aed").value);
+      if (!aed) { err("Enter a positive paid AED amount with up to two decimal digits.", $("#aed")); return; }
+      ev = `${date}_paid-reorder_${A.rand(6)}.txt`;
+      note = "Producer-confirmed paid post-visit reorder";
+    } else {
+      ev = `${date}_${type}_${String(r.length + 1).padStart(2, "0")}.jpg`;
+    }
+    const line = [date, type, producer, $("#town").value, rafeeq, aed, ev, note].map(q).join(",");
+    try { localStorage.setItem(key(), JSON.stringify([...r, line])); } catch (e2) {
+      err("This browser could not save the draft. Nothing was added."); return;
+    }
+    $("#aed").value = "";
+    if (paid) resetChecks();
+    else $("#note").value = "";
+    err(); show();
+    A.toast(paid ? "Private draft saved on this device." : "Row added. Save the evidence as " + ev);
   });
-  $("#copy").onclick = async () => { try { await navigator.clipboard.writeText(rows().join("\n")); A.toast("Copied"); } catch (e) { A.toast("Copy failed: select the text instead"); } };
-  $("#clear").onclick = () => { try { localStorage.removeItem(K); } catch (e) {} show(); };
-  show();
+  $("#copy").onclick = async () => {
+    const visible = visibleRows();
+    if (!visible.length) return;
+    try { await navigator.clipboard.writeText(visible.join("\n")); A.toast("Copied"); }
+    catch (e) { A.toast("Copy failed: select the text instead"); }
+  };
+  $("#clear").onclick = () => { try { localStorage.removeItem(key()); } catch (e) {} show(); };
+  mode();
 }
 </script>
 </body>

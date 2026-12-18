@@ -64,7 +64,7 @@ AWDA runs with **no server and no database**, on purpose:
 |---|---|---|
 | Stall page | The stall's name, products, prices, story and WhatsApp number are encoded **inside its own QR link** (`s.html#d=…`). | A producer is live in 3 minutes, with no sign-up and no admin approval. Works for any stall, forever, at zero cost. |
 | Visitor passport | Stamps, kept producers and tickets live in the visitor's own browser (`localStorage`). | Privacy by design: AWDA keeps no list of visitors. |
-| Keep and reorder | Buttons open WhatsApp to the producer with a pre-filled message carrying the visitor's passport code and, if any, the Rafeeq code. | The producer owns the relationship, in the app they already use. Every message is evidence. |
+| Keep and reorder | Buttons open WhatsApp to the producer with a pre-filled message carrying the visitor's passport code and, if any, the Rafeeq code. | Visitors can contact the producer directly. A click, chat, or order draft is not proof of a paid reorder. |
 | Awda tickets | Unlocked at 3, 5 and 8 distinct stamps. Each code has a check-sum; partners check it on `verify.html`. Valid 1 Feb – 31 Oct only. | The off-season rule is built in. |
 | Value that stayed | A public `data/ledger.csv`. Each row is a real event (reorder, ticket used, producer joined) with an evidence file in `proof/evidence/`. | Every number on the impact page can be audited. Nothing is estimated. |
 | Offline | A service worker caches the app. | The festival grounds can have weak signal. |
@@ -81,7 +81,7 @@ Then open http://localhost:8411.
 
 **Deploy:** the `site/` folder is published to GitHub Pages from the `gh-pages` branch (`scripts/deploy.ps1`).
 
-**Add a real result to the ledger:** use the team's field log page (`site/log.html`) to make the row, paste it at the end of `site/data/ledger.csv` (`date,type,producer,town,rafeeq,aed,evidence,note`), and save the anonymised screenshot under `proof/evidence/` with the file name the log page gives.
+**Review real results:** use the [team field log](site/log.html). For paid reorders after a real visit, record only producer-confirmed payments that were not refunded or already counted. Reorder drafts stay on the device unless copied for private team review. Do not add raw chats, receipts, names, or visitor IDs to the repository. Keep only anonymous evidence references for reviewed results and report consented totals.
 
 ## 8. Repository map
 
