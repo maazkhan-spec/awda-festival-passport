@@ -70,6 +70,20 @@ section{margin-top:30px}
   A.shell();
   let rows = null, failed = false;
   const VALUE = ["reorder", "ticket_redeemed", "experience_booked"];
+  const TYPES = new Set([...VALUE, "producer_joined", "keep", "rafeeq_joined"]);
+  const fieldDate = s => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+    const d = new Date(s + "T00:00:00Z");
+    return Number.isFinite(d.getTime()) && d.toISOString().slice(0, 10) === s;
+  };
+  function validEntry(r) {
+    if (!TYPES.has(r.type) || !fieldDate(r.date)) return false;
+    if (!r.producer && !(r.type === "rafeeq_joined" && r.rafeeq)) return false;
+    if (r.aed && (!/^\d+(?:\.\d{1,2})?$/.test(r.aed) || !Number.isFinite(Number(r.aed)))) return false;
+    if (r.type === "reorder") return Number(r.aed) > 0 && Boolean(r.evidence);
+    if (r.type === "ticket_redeemed") return Boolean(r.evidence);
+    return true;
+  }
   function render() {
     if (rows === null) {
       const state = A.t(failed ? "im.ledgerUnavailable" : "im.ledgerLoading");
@@ -103,7 +117,9 @@ section{margin-top:30px}
     .then(csv => {
       const header = csv.split(/\r\n|[\r\n]/, 1)[0].trim();
       if (header !== "date,type,producer,town,rafeeq,aed,evidence,note") throw new Error("Unexpected ledger format");
-      rows = A.parseCSV(csv);
+      const parsed = A.parseCSV(csv, { strict: true });
+      if (!parsed.every(validEntry)) throw new Error("Incomplete ledger entry");
+      rows = parsed;
     })
     .catch(() => { failed = true; })
     .finally(render);

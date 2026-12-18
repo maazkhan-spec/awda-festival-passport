@@ -11,9 +11,10 @@ const strings=scope.window.AWDA_I18N;
 const parseCSV=vm.runInNewContext("(" + app.slice(app.indexOf("  function parseCSV("),app.indexOf("  async function ledger(")).trim() + ")");
 const header="date,type,producer,town,rafeeq,aed,evidence,note";
 const syntheticRows=[
-  "2035-12-18,reorder,Sample test record,liwa,,20.50,,fictional for test only",
-  "2035-12-18,ticket_redeemed,Sample test record,liwa,,,,fictional for test only",
-  "2035-12-18,keep,Sample test record,liwa,,,,fictional for test only"
+  "2035-12-18,reorder,P01,liwa,,20.50,synthetic-reorder.txt,\"fictional, test only\"",
+  "2035-12-18,ticket_redeemed,P02,liwa,,0,synthetic-redemption.txt,fictional test only",
+  "2035-12-18,keep,P03,liwa,,0,,fictional test only",
+  "2035-12-18,rafeeq_joined,,liwa,R-2345,,,fictional test only"
 ];
 const exercise=async reply=>{
   let locale="en";
@@ -60,6 +61,19 @@ assert.equal(synthetic.q("#v").textContent,"AED 20.5");
 for(const reply of [
   ()=>({ok:false,text:()=>header}),
   ()=>({ok:true,text:()=>"<html>unexpected response</html>"}),
+  ...[
+    "2035-12-18,reorder",
+    "not-really-a-row",
+    ",,,,,,,",
+    "2035-12-18,not_an_event,P01,liwa,,,,",
+    "2035-02-31,reorder,P01,liwa,,20.50,synthetic-reorder.txt,",
+    "2035-12-18,reorder,,liwa,,20.50,synthetic-reorder.txt,",
+    "2035-12-18,reorder,P01,liwa,,0,synthetic-reorder.txt,",
+    "2035-12-18,reorder,P01,liwa,,20.50,,",
+    "2035-12-18,reorder,P01,liwa,,20.50,synthetic-reorder.txt,,extra",
+    '2035-12-18,reorder,P01,liwa,,20.50,synthetic-reorder.txt,"unfinished',
+    '2035-12-18,reorder,P01,liwa,,20.50,synthetic-reorder.txt,"finished"broken'
+  ].map(row=>()=>({ok:true,text:()=>header+"\n"+row})),
   ()=>{ throw new Error("offline"); }
 ]){
   const result=await exercise(reply);
