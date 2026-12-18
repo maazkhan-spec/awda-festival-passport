@@ -79,8 +79,11 @@ section{margin-top:30px}
   const A = window.AWDA, $ = s => document.querySelector(s);
   A.shell();
   let S = A.load();
-  const hasLegacySample = Boolean(A.planSampleCodeRepair(S));
-  if (A.syncTickets(S).length || !hasLegacySample) A.save(S);
+  // An eligible legacy sample opens in a read-only state until the repair button is used.
+  if (!A.planSampleCodeRepair(S)) {
+    A.syncTickets(S);
+    A.save(S);
+  }
   let repairPlan = null, repairMessage = "";
 
   function link(p) {

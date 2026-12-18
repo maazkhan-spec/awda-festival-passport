@@ -46,12 +46,18 @@ def regression(browser, origin):
       s.tickets[0].fixtureUnknown={opaque:"preserve"};
       s.orders.push({id:"fixture",ref:"prior sample reference",total:14,t:321});
       s.city="Unsent fixture city"; s.demoDraft={example:"keep me"};
+      for (const id of ["prior-fixture-a","prior-fixture-b"]) {
+        s.stamps.push({id,t:300,p:{id,n:"Earlier fixture",c:"honey",tw:"liwa",demo:0}});
+      }
       AWDA.save(s);
     }""", LEGACY)
     key = "localStorage.getItem('awda.v1')"
     old = page.evaluate(key)
+    assert len(json.loads(old)["stamps"]) == 5 and len(json.loads(old)["tickets"]) == 1
     page.reload()
     expect(code).to_have_text(LEGACY)
+    second = page.locator("#tickets .ticket .code").nth(1)
+    expect(second).to_have_text("—")
     expect(button).to_have_text("Repair sample code")
     expect(button).to_be_visible()
     assert page.evaluate(key) == old and page.evaluate("fixtureWrites") == 0
@@ -72,11 +78,16 @@ def regression(browser, origin):
     expected = json.loads(old)
     expected["tickets"][0]["code"] = REPAIRED
     assert json.loads(page.evaluate(key)) == expected
+    expect(second).to_have_text("—")
     assert page.evaluate("fixtureWrites") == 1
+    # Ordinary progression can run on a later load, not before or during repair.
     page.reload()
     expect(code).to_have_text(REPAIRED)
     expect(button).to_be_hidden()
-    assert json.loads(page.evaluate(key)) == expected
+    expect(second).to_have_text("AW-22222222")
+    progressed = json.loads(page.evaluate(key))
+    assert progressed["tickets"].pop()["tier"] == 1
+    assert progressed == expected
 
     page.goto(origin + "/verify.html?c=" + quote(LEGACY))
     expect(page.locator("#res")).to_have_text("This code does not pass the sample code check.")
