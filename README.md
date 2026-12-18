@@ -7,7 +7,7 @@
 
 *Awda (عودة) means "return".*
 
-**Live app:** https://maazkhan-spec.github.io/awda-festival-passport/ · **Try it:** follow [Sidr honey](https://maazkhan-spec.github.io/awda-festival-passport/s.html?p=demo-honey) → [Liwa dates](https://maazkhan-spec.github.io/awda-festival-passport/s.html?p=demo-dates) → [Sadu weaving](https://maazkhan-spec.github.io/awda-festival-passport/s.html?p=demo-sadu) in the same browser tab, then see the sample ticket in [your passport](https://maazkhan-spec.github.io/awda-festival-passport/passport.html). No feedback form or WhatsApp message is needed. · **Pitch deck (8 slides):** https://maazkhan-spec.github.io/awda-festival-passport/pitch.html ([draft proposal PDF](site/deck.pdf); suggested terms, not operating payouts) · **Demo video (2:20, animated scenes plus the real app):** [video/demo.mp4](video/demo.mp4) (captions: [video/demo.srt](video/demo.srt))
+**Live app:** https://maazkhan-spec.github.io/awda-festival-passport/ · **Try it:** follow [Sidr honey](https://maazkhan-spec.github.io/awda-festival-passport/s.html?p=demo-honey) → [Liwa dates](https://maazkhan-spec.github.io/awda-festival-passport/s.html?p=demo-dates) → [Sadu weaving](https://maazkhan-spec.github.io/awda-festival-passport/s.html?p=demo-sadu) in the same browser tab, then see the sample ticket in [your passport](https://maazkhan-spec.github.io/awda-festival-passport/passport.html). No feedback form or WhatsApp message is needed. · **Pitch deck (8 slides):** https://maazkhan-spec.github.io/awda-festival-passport/pitch.html ([draft proposal PDF](site/deck.pdf); suggested terms, not operating payouts) · **Judges:** [current evidence and public ledger](https://maazkhan-spec.github.io/awda-festival-passport/impact.html#evidence) · [live demo walkthrough](docs/PITCH.md)
 
 [![AWDA home: a festival passport with stamps from Liwa producers](docs/img/hero.jpg)](https://maazkhan-spec.github.io/awda-festival-passport/)
 
@@ -45,6 +45,10 @@
 **Not yet, and not invented.** Real producers at the festival, reorders after visitors leave, tickets used and Rafeeq earnings. The [public ledger](https://maazkhan-spec.github.io/awda-festival-passport/impact.html) stays at zero until real events happen. Any producer can make their own stall and QR poster today at [join.html](https://maazkhan-spec.github.io/awda-festival-passport/join.html), with no help from us.
 
 Logs and photos: [proof/](proof/).
+
+### Earlier concept footage (not submission evidence)
+
+The [archive video](video/demo.mp4) and [original captions](video/demo.srt) show an earlier concept and staged sample flows. Its statements about off-season visits, earnings, fees, or funding describe proposals, not recorded outcomes. No paid reorders, completed returns, or Rafeeq payouts are recorded in the public ledger, and ticket hosts shown in the samples are not confirmed partners. Use the current pitch and evidence page above when assessing results.
 
 ## 5. Why it is new
 

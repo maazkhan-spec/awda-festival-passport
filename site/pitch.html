@@ -168,10 +168,29 @@ body{background:#0b0806}
     $("#proof").innerHTML = K.map(([k, t]) => `<div class="box"><b class="k" style="font-size:5cqw;color:#f2a83b">${k}</b><p>${t}</p></div>`).join("");
     if (!rows.length) $("#proofNote").textContent = "No field entries recorded in the public ledger yet. The online usability findings above are separate.";
   }).catch(() => { $("#proofNote").textContent = "Field counters unavailable. The public ledger could not be read."; });
-  const slides = [...document.querySelectorAll(".slide")];
-  const go = d => { const y = $("#deck").scrollTop, h = $("#deck").clientHeight; const i = Math.round(y / h) + d; slides[Math.max(0, Math.min(slides.length - 1, i))].scrollIntoView(); };
+  const deck = $("#deck");
+  const slides = [...deck.querySelectorAll(".slide")];
+  const go = direction => {
+    if (!slides.length) return;
+    const edge = deck.getBoundingClientRect().top;
+    const offsets = slides.map(slide => slide.getBoundingClientRect().top - edge + deck.scrollTop);
+    // Mobile slides can be taller than the deck viewport. Use actual positions, not height multiples.
+    const current = offsets.reduce((i, top, index) => top <= deck.scrollTop + 2 ? index : i, 0);
+    const next = Math.max(0, Math.min(slides.length - 1, current + direction));
+    deck.scrollTo(0, offsets[next]);
+  };
   $("#up").onclick = () => go(-1); $("#dn").onclick = () => go(1);
-  document.addEventListener("keydown", e => { if (["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(1); } if (["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(-1); } });
+  document.addEventListener("keydown", event => {
+    if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const target = event.target;
+    // Let focused controls and links handle Space, Enter, and any native key behavior.
+    if (target instanceof Element && (target.isContentEditable ||
+        target.closest("a[href],button,input,select,textarea,summary,[role=button],[role=link]"))) return;
+    const keys = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, " ": 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 };
+    if (!Object.hasOwn(keys, event.key)) return;
+    event.preventDefault();
+    go(keys[event.key]);
+  });
 }
 </script>
 </body>
