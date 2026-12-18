@@ -7,7 +7,7 @@
 
 *Awda (عودة) means "return".*
 
-**Live app:** https://maazkhan-spec.github.io/awda-festival-passport/ · **Try it:** open the [demo stall](https://maazkhan-spec.github.io/awda-festival-passport/s.html?p=demo-honey), then the other two demo stalls, and watch your first Awda ticket unlock in [your passport](https://maazkhan-spec.github.io/awda-festival-passport/passport.html). · **Pitch deck (8 slides):** https://maazkhan-spec.github.io/awda-festival-passport/pitch.html ([PDF](docs/deck.pdf)) · **Demo video (2:20, animated scenes plus the real app):** [video/demo.mp4](video/demo.mp4) (captions: [video/demo.srt](video/demo.srt))
+**Live app:** https://maazkhan-spec.github.io/awda-festival-passport/ · **Try it:** open the [demo stall](https://maazkhan-spec.github.io/awda-festival-passport/s.html?p=demo-honey), then the other two demo stalls, and watch your first Awda ticket unlock in [your passport](https://maazkhan-spec.github.io/awda-festival-passport/passport.html). · **Pitch deck (8 slides):** https://maazkhan-spec.github.io/awda-festival-passport/pitch.html ([draft proposal PDF](site/deck.pdf); suggested terms, not operating payouts) · **Demo video (2:20, animated scenes plus the real app):** [video/demo.mp4](video/demo.mp4) (captions: [video/demo.srt](video/demo.srt))
 
 [![AWDA home: a festival passport with stamps from Liwa producers](docs/img/hero.jpg)](https://maazkhan-spec.github.io/awda-festival-passport/)
 
@@ -27,14 +27,14 @@
 | **Stall card in 3 minutes** | A producer, or a Rafeeq sitting with them, fills in one short form: name, WhatsApp number, products, prices and a two-line story. AWDA makes a bilingual stall page and a printable QR poster. No server and no account: the stall lives inside its own QR link. |
 | **The stamp** | A visitor scans the QR at the stall. No app: a web passport opens, the stamp lands, and the visitor chooses to *keep* this producer. |
 | **Reorder after leaving** | Every kept producer has a reorder button. Delivery anywhere in the UAE, or pickup on the next trip. The producer owns the customer relationship. |
-| **Awda tickets (the core idea)** | Stamps unlock rewards that are **only valid outside festival season and outside the festival grounds**: gahwa at a café in Mirfa, a date-farm visit in Liwa, a sunset dune walk with a young local guide. The peak is converted into off-season visits across the region. |
-| **Rafeeq (youth layer)** | Young people of Al Dhafra sign up as *Rafeeq*: they sign up producers, write down each producer's story, host experiences, and earn a share of every reorder and booking they bring. |
+| **Awda tickets (the core idea)** | The demo unlocks sample tickets for **outside festival season and outside the festival grounds**: gahwa at a café in Mirfa, a date-farm visit in Liwa, or a sunset dune walk. These offers are examples, not confirmed partners or bookings. |
+| **Rafeeq (youth layer)** | In the proposed youth program, Rafeeq help producers and host experiences. A local referral code can travel with a draft; AWDA does not verify payment, automatically attribute completed sales, or make payouts. |
 | **Value that stayed** | A public counter of AED earned by Al Dhafra producers and hosts **after** visitors left. This is the number the brief asks for. |
 
 ## 3. Who in Al Dhafra gains
 
 - **Producers and productive families:** repeat sales all year instead of one weekend.
-- **Young people:** paid roles as onboarders, storytellers and hosts.
+- **Young people:** proposed paid roles as onboarders, storytellers and hosts.
 - **Towns beyond the festival grounds:** off-season visitors sent their way by Awda tickets.
 - **The region's planners:** first real data on where visitor value goes after the season.
 
@@ -52,8 +52,8 @@ The official Liwa festival app, Visit Abu Dhabi, tourist passes, Instagram/Whats
 
 ## 6. Sustainability
 
-- A small commission on reorders (well below delivery platforms), shared with the Rafeeq who brought the producer.
-- Awda tickets funded by the businesses that want off-season visitors (a cheap acquisition channel for them).
+- Proposed: an 8% fee on eligible AWDA reorders, with 5 percentage points going to the Rafeeq. The prototype does not collect fees or pay shares.
+- Proposed: businesses sponsor off-season tickets if they opt in. Listed offers are samples, not confirmed funding.
 - Hosting costs near zero (static web app + free-tier database). Open-source so a municipality or the festival can adopt it.
 
 ## 7. How it is built
@@ -65,7 +65,7 @@ AWDA runs with **no server and no database**, on purpose:
 | Stall page | The stall's name, products, prices, story and WhatsApp number are encoded **inside its own QR link** (`s.html#d=…`). | A producer is live in 3 minutes, with no sign-up and no admin approval. Works for any stall, forever, at zero cost. |
 | Visitor passport | Stamps, kept producers and tickets live in the visitor's own browser (`localStorage`). | Privacy by design: AWDA keeps no list of visitors. |
 | Keep and reorder | Buttons open WhatsApp to the producer with a pre-filled message carrying the visitor's passport code and, if any, the Rafeeq code. | Visitors can contact the producer directly. A click, chat, or order draft is not proof of a paid reorder. |
-| Awda tickets | Unlocked at 3, 5 and 8 distinct stamps. Each code has a check-sum; partners check it on `verify.html`. Valid 1 Feb – 31 Oct only. | The off-season rule is built in. |
+| Awda tickets | Unlocked at 3, 5 and 8 distinct stamps. Each sample code has a check-sum and can be checked on `verify.html`. The intended window is 1 Feb – 31 Oct. | A code check does not confirm a host, booking, or redemption. |
 | Value that stayed | A public `data/ledger.csv`. Each row is a real event (reorder, ticket used, producer joined) with an evidence file in `proof/evidence/`. | Every number on the impact page can be audited. Nothing is estimated. |
 | Offline | A service worker caches the app. | The festival grounds can have weak signal. |
 
