@@ -82,7 +82,7 @@ def tally(enroll, orders, cutoff):
             amount += Decimal(a)
     y = sum(m for _, m in buyers.values())
     pending = len(buyers) - y
-    state = ("not started" if not buyers else "pending or incomplete"
+    state = ("no active enrollments" if not buyers else "pending or incomplete"
              if pending or unresolved else "reconciled")
     return dict(state=state, enrolled=len(buyers), mature=y, pending=pending,
                 incomplete_mature=len(unresolved), confirmed_buyers=len(converted),

@@ -27,7 +27,7 @@ def run(enroll=(), orders=(), cutoff=CUTOFF):
 
 class TestPilot(unittest.TestCase):
     def test_status(self):
-        self.assertEqual(run()["state"],"not started")
+        self.assertEqual(run()["state"],"no active enrollments")
         self.assertEqual(run([e(0)])["final_ratio"],"0/1")
         self.assertEqual(run([e(0,coverage="open",visit="2030-02-28T00:00")])["final_ratio"],"not reportable")
         self.assertEqual(run([e(0,coverage="unknown")])["incomplete_mature"],1)
