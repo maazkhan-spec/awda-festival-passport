@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>AWDA – One-stall pilot slips</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:64rem;margin:0 auto;padding:1.25rem;font:1rem/1.45 system-ui,sans-serif;color:#19231f;background:#f7f6f1}
+h1,h2,p{margin:0 0 .65rem}
+header{max-width:48rem;margin-bottom:1rem}
+.controls{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
+label{font-weight:700}
+input,button{font:inherit;border-radius:.35rem;min-height:2.75rem;padding:.3rem .6rem;border:1px solid #345849}
+input{width:5.25rem;background:white}
+button{background:#184937;color:white;font-weight:650}
+button:disabled{opacity:.52}
+:focus-visible{outline:3px solid #aa5600;outline-offset:2px}
+#error{color:#8c250f;font-weight:650}
+#slips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;list-style:none;margin:1rem 0;padding:0}
+.slip{color:#19231f;background:white;border:1px dashed #345849;padding:.75rem;min-width:0}
+.slip h2{font-size:1rem}
+.code{display:block;direction:ltr;unicode-bidi:isolate;font:bold 1.25rem/1.2 ui-monospace,monospace;letter-spacing:.015em;margin:.35rem 0 .55rem}
+[lang="ar"]{direction:rtl;text-align:right}
+.withdrawal{border-bottom:1px solid #345849;padding-bottom:.7rem}
+@media(max-width:38rem){#slips{grid-template-columns:1fr}}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+ body{padding:0;background:white;color:black;max-width:none;font-size:9pt}
+ header{display:none}
+ #slips{display:block;margin:0}
+ .slip{display:inline-block;width:47%;margin:0 1% 2mm;vertical-align:top;padding:2.5mm;break-inside:avoid;page-break-inside:avoid;color:black;border-color:#444}
+ .slip h2{font-size:10pt}
+ .code{font-size:13pt}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Print AWDA one-stall pilot slips</h1>
+<p>Download this HTML file and open it in a browser, even offline. It generates codes on this device and never saves or uploads them.</p>
+<p>Print and cut one slip per person. Add the withdrawal deadline before handing it out. Give a slip only after the purchaser opts in, whether or not they tap Keep. Enter the code on the private enrollment sheet. Don’t issue a code twice: compare the batch with any earlier stock and only use one copy of a code. Print with browser headers and footers off, on a private printer. Don’t share printed sheets or saved PDFs; destroy unused or damaged copies.</p>
+<div class="controls">
+<label for="count">Number of slips</label>
+<input id="count" type="number" min="1" max="100" step="1" value="20" inputmode="numeric">
+<button id="generate" type="button">Generate fresh batch</button>
+<button id="print" type="button" disabled>Print slips</button>
+</div>
+<p id="status" role="status"></p>
+<p id="error" role="alert"></p>
+<noscript><p>Enable JavaScript to generate codes offline.</p></noscript>
+</header>
+<ul id="slips" aria-label="Generated pilot slips"></ul>
+<template id="sample">
+<li class="slip">
+<h2>AWDA optional reorder pilot <span lang="ar" dir="rtl">· تجربة عودة الاختيارية</span></h2>
+<code class="code" dir="ltr"></code>
+<p>Keep this code. If you choose to reorder through AWDA within 30 days after leaving, quote it to the stall. Joining is optional. Your name, phone and messages aren’t recorded in the pilot sheets.</p>
+<p lang="ar" dir="rtl">احتفظ بهذا الرمز. إذا رغبت في إعادة الطلب عبر «عودة» خلال ٣٠ يومًا من مغادرتك، أعطِ الرمز للبائع. المشاركة اختيارية. لا نسجل اسمك أو رقم هاتفك أو رسائلك في سجلات التجربة.</p>
+<p>To withdraw, show this code to the stall by the date below.<br><span lang="ar" dir="rtl">للانسحاب، أظهر هذا الرمز للبائع بحلول التاريخ أدناه.</span></p>
+<p class="withdrawal">Withdrawal deadline / <span lang="ar" dir="rtl">آخر موعد للانسحاب</span>:</p>
+</li>
+</template>
+<script>
+(() => {
+  "use strict";
+  const get = id => document.getElementById(id);
+  const count = get("count"), print = get("print"), slips = get("slips");
+  const status = get("status"), error = get("error"), sample = get("sample");
+  const issued = new Set();
+
+  get("generate").addEventListener("click", () => {
+    error.textContent = "";
+    const countText = count.value;
+    if (!/^[0-9]{1,3}$/.test(countText) || Number(countText) < 1 || Number(countText) > 100) {
+      error.textContent = "Enter a whole number from 1 to 100. Any previous batch is unchanged.";
+      count.focus();
+      return;
+    }
+    const n = Number(countText), batch = new Set();
+    try {
+      for (let i = 0; i < n * 32 && batch.size < n; i++) {
+        const bytes = window.crypto.getRandomValues(new Uint8Array(6));
+        const token = "B-" + Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+        if (!issued.has(token)) batch.add(token);
+      }
+      if (batch.size !== n) throw new Error();
+    } catch (_) {
+      error.textContent = "Secure code generation is unavailable. No new slips were made.";
+      return;
+    }
+    const list = document.createDocumentFragment();
+    for (const token of batch) {
+      const card = sample.content.cloneNode(true);
+      card.querySelector(".code").textContent = token;
+      list.appendChild(card);
+      issued.add(token);
+    }
+    slips.replaceChildren(list);
+    status.textContent = "Ready to print: " + n + (n === 1 ? " slip." : " slips.");
+    print.disabled = false;
+  });
+
+  print.addEventListener("click", () => {
+    if (!print.disabled) window.print();
+  });
+})();
+</script>
+</body>
+</html>
