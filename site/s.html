@@ -98,6 +98,12 @@ section{margin-top:22px}
     if (!box) return;
     const unsaved = saveFailed || !S.stamps.some(x => x.id === P.id);
     box.hidden = !unsaved;
+    const walk = $("#walk-hint");
+    if (walk) walk.textContent = A.t(unsaved ? "stall.walkReadOnly" : "stall.walkHint");
+    if (P.demo) {
+      $("#keep").textContent = A.t(unsaved ? "stall.demoPreview" : "stall.demoKeep");
+      $("#keep-hint").textContent = A.t(unsaved ? "stall.previewP" : "stall.demoKeepP");
+    }
     if (unsaved) $("#stall-link").value = stallLink();
   }
 
@@ -132,10 +138,10 @@ section{margin-top:22px}
     const number = A.lang === "ar" ? "١٢٣"[index] : index + 1;
     const next = sampleSteps[index + 1];
     const href = next ? `s.html?p=${next[0]}` : "passport.html";
-    const label = next ? A.t("stall.walkNext", { stall: A.t(next[1]) }) : A.t("stall.walkFinish");
+    const label = next ? A.t("stall.walkNext", { stall: A.t(next[1]) }) : A.t(S.tickets.some(t => t.tier === 0) ? "stall.walkFinish" : "stall.passport");
     return `<nav class="card demo-walk" id="demo-walk" aria-labelledby="demo-walk-title">
       <h2 id="demo-walk-title">${A.t("stall.walkTitle", { n: number })}</h2>
-      <p class="small muted">${A.t("stall.walkHint")}</p>
+      <p class="small muted" id="walk-hint">${A.t("stall.walkHint")}</p>
       <ol>${sampleSteps.map(([id, label], step) => step === index
         ? `<li aria-current="step">${A.t(label)}</li>`
         : `<li><a href="s.html?p=${id}">${A.t(label)}</a></li>`).join("")}</ol>
@@ -174,7 +180,7 @@ section{margin-top:22px}
       ${P.s ? `<p class="story">${A.esc(A.lang === "ar" && P.sA || P.s)}</p>` : ""}
       <section>
         <button class="btn wa block" id="keep" type="button">${A.t(P.demo ? "stall.demoKeep" : "stall.keep")}</button>
-        <p class="hint">${A.t(P.demo ? "stall.demoKeepP" : "stall.keepP")}</p>
+        <p class="hint" id="keep-hint">${A.t(P.demo ? "stall.demoKeepP" : "stall.keepP")}</p>
       </section>
       ${items.length ? `<section class="card">
         <h2 style="font-size:22px">${A.t("stall.menu")}</h2>

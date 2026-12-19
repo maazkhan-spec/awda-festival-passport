@@ -83,6 +83,14 @@ with sync_playwright() as pw:
                 assert urlsplit(page.url).path.endswith("/passport.html")
                 current=page.evaluate("JSON.parse(localStorage.getItem('awda.v1'))")
                 assert len(current["stamps"])==3 and len(current["tickets"])==1
+            # Opening sample three directly never claims that a ticket was earned.
+            if mode != "normal":
+                page.goto(origin + "/s.html?p=demo-sadu")
+                page.locator("#demo-walk-next").wait_for()
+                assert page.locator("#demo-walk-next").inner_text() == page.evaluate("AWDA.t('stall.passport')")
+                if blocked:
+                    assert page.locator("#walk-hint").inner_text() == page.evaluate("AWDA.t('stall.walkReadOnly')")
+                    assert page.locator("#keep").inner_text() == page.evaluate("AWDA.t('stall.demoPreview')")
             assert not errors, errors
             print(width,locale,mode,"PASS")
             context.close()
