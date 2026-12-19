@@ -50,6 +50,11 @@ section{margin-top:30px}
     <h2 data-i18n="pp.tickets"></h2>
     <p class="muted" data-i18n="pp.ticketsP"></p>
     <div class="tickets" id="tickets"></div>
+    <div class="card" id="sample-repair" style="margin-top:12px" hidden>
+      <p class="small" data-i18n="pp.repairHint"></p>
+      <button class="btn" id="repair-sample-code" type="button" data-i18n="pp.repairAction"></button>
+    </div>
+    <p class="small" id="repair-status" role="status" aria-live="polite" tabindex="-1"></p>
     <p style="margin-top:12px"><a class="btn" href="explore.html" data-i18n="pp.where"></a></p>
   </section>
 
@@ -73,7 +78,13 @@ section{margin-top:30px}
 {
   const A = window.AWDA, $ = s => document.querySelector(s);
   A.shell();
-  let S = A.load(); A.syncTickets(S); A.save(S);
+  let S = A.load();
+  // An eligible legacy sample opens in a read-only state until the repair button is used.
+  if (!A.planSampleCodeRepair(S)) {
+    A.syncTickets(S);
+    A.save(S);
+  }
+  let repairPlan = null, repairMessage = "";
 
   function link(p) {
     if (p.id && !String(p.id).startsWith("x")) return "s.html?p=" + encodeURIComponent(p.id);
@@ -105,6 +116,10 @@ section{margin-top:30px}
       return `<div class="ticket ${st.cls}"><div><h3>${name}</h3><p class="small muted">${desc}</p><span class="state">${st.txt}</span></div><div class="code">${A.esc(k.code)}</div></div>`;
     }).join("");
 
+    repairPlan = A.planSampleCodeRepair(S);
+    $("#sample-repair").hidden = !repairPlan;
+    $("#repair-status").textContent = repairMessage ? A.t(repairMessage) : "";
+
     $("#kept").innerHTML = S.kept.length ? S.kept.map(k => {
       const p = k.p, nm = A.esc(A.lang === "ar" && p.nA ? p.nA : p.n);
       return `<div class="k"><div class="mini">${A.stampSVG(p, k.t)}</div><div><b>${nm}</b><div class="small muted">${A.esc(A.cat(p.c).name)} · ${A.esc(A.town(p.tw))}</div></div><a class="btn wa" href="${link(p)}">${A.t("pp.reorder")}</a></div>`;
@@ -112,9 +127,18 @@ section{margin-top:30px}
   }
   render();
   document.addEventListener("awda:lang", render);
+  $("#repair-sample-code").addEventListener("click", () => {
+    if (!repairPlan) return;
+    const outcome = A.repairStoredSampleCode(repairPlan.before);
+    if (outcome.status !== "failed") S = A.load();
+    const saved = outcome.status === "repaired" && S.tickets.some(ticket => ticket?.tier === 0 && ticket.code === outcome.code);
+    repairMessage = saved ? "pp.repairSaved" : outcome.status === "failed" ? "pp.repairFailed" : "pp.repairChanged";
+    render();
+    if (!repairPlan) $("#repair-status").focus();
+  });
   $("#clear").addEventListener("click", () => { $("#modal").classList.add("on"); $("#no").focus(); });
   $("#no").addEventListener("click", () => $("#modal").classList.remove("on"));
-  $("#yes").addEventListener("click", () => { try { localStorage.removeItem("awda.v1"); } catch (e) {} S = A.load(); render(); $("#modal").classList.remove("on"); });
+  $("#yes").addEventListener("click", () => { try { localStorage.removeItem("awda.v1"); } catch (e) {} S = A.load(); repairMessage = ""; render(); $("#modal").classList.remove("on"); });
 }
 </script>
 </body>

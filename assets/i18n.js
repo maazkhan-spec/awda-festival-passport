@@ -2,7 +2,7 @@
 window.AWDA_I18N = {
   en: {
     "nav.home": "Home", "nav.passport": "My passport", "nav.explore": "Al Dhafra", "nav.join": "For producers",
-    "nav.rafeeq": "Rafeeq", "nav.impact": "Impact", "nav.verify": "Check a ticket",
+    "nav.rafeeq": "Rafeeq", "nav.impact": "Impact", "nav.verify": "Check a sample code",
     "foot.made": "AWDA · built in and for Al Dhafra · Tatweer Hackathon Edition 2", "foot.code": "Open source code",
 
     "home.title": "Keep what you found in Al Dhafra.",
@@ -41,6 +41,11 @@ window.AWDA_I18N = {
 
     "pp.title": "My Al Dhafra passport", "pp.code": "Passport code", "pp.stamps": "Stamps", "pp.empty": "No stamps yet. Scan an AWDA poster at any stall.",
     "pp.next": "next stamp", "pp.kept": "Producers I keep", "pp.keptEmpty": "Producers you keep will appear here, ready to reorder.",
+    "pp.repairHint": "An older version made this sample code unreadable. Repair it on this device without changing the stored dates or other passport details.",
+    "pp.repairAction": "Repair sample code",
+    "pp.repairSaved": "Sample code repaired on this device. This does not confirm a booking or redemption.",
+    "pp.repairFailed": "Could not confirm the repair was saved on this device.",
+    "pp.repairChanged": "The passport changed before repair. Check the current sample code.",
     "pp.reorder": "Reorder", "pp.tickets": "Awda tickets", "pp.ticketsP": "Sample tickets show the intended 1 February to 31 October window. An unlocked code is not a booking or a confirmed partner offer.",
     "pp.locked": "Collect {n} stamps", "pp.opens": "Opens {d}", "pp.open": "Open now until {d}", "pp.closed": "Closed",
     "pp.privacy": "Your passport is stored only on this phone. AWDA has no server and keeps no list of visitors.",
@@ -95,8 +100,9 @@ window.AWDA_I18N = {
     "im.method": "How we count", "im.methodP": "The public record is for consented real events. A paid reorder needs producer confirmation; a draft, chat, or stated intent is not proof of payment. The visitor passport stays in the visitor’s browser.",
     "type.producer_joined": "Producer joined", "type.keep": "Visitor kept producer", "type.reorder": "Reorder after festival", "type.ticket_redeemed": "Awda ticket used", "type.experience_booked": "Experience booked", "type.rafeeq_joined": "Rafeeq joined",
 
-    "vf.title": "Check an Awda ticket", "vf.lead": "For ticket partners. Type the code from the visitor's passport.", "vf.code": "Ticket code", "vf.check": "Check",
-    "vf.ok": "Real ticket: {tier}", "vf.bad": "This is not a valid AWDA ticket code.", "vf.when": "Valid from 1 February to 31 October.", "vf.log": "Log this visit on WhatsApp",
+    "vf.title": "Check a sample ticket code", "vf.lead": "Enter a sample code from the AWDA passport. This only checks its format and checksum to catch typos.", "vf.code": "Sample ticket code", "vf.check": "Check code",
+    "vf.scope": "A match does not confirm ticket issuance, a partner offer, a booking, redemption, or payment.",
+    "vf.ok": "Sample code format matches: {tier}", "vf.bad": "This code does not pass the sample code check.", "vf.when": "Intended sample return season: 1 February to 31 October.", "vf.log": "Log this visit on WhatsApp",
     "vf.logMsg": "AWDA ticket used: {code} ({tier}) at {place}",
     "tp.h1": "Try AWDA and tell us what you think",
     "tp.lead": "This takes about 5 minutes on your phone. At the end you get a short message to send back to the team. It never includes your name.",
@@ -140,7 +146,7 @@ window.AWDA_I18N = {
   },
   ar: {
     "nav.home": "الرئيسية", "nav.passport": "جوازي", "nav.explore": "الظفرة", "nav.join": "للمنتجين",
-    "nav.rafeeq": "رفيق", "nav.impact": "الأثر", "nav.verify": "تحقق من تذكرة",
+    "nav.rafeeq": "رفيق", "nav.impact": "الأثر", "nav.verify": "افحص رمزًا تجريبيًا",
     "foot.made": "عودة · صُنع في الظفرة ولأجلها · هاكاثون تطوير النسخة الثانية", "foot.code": "الشيفرة المفتوحة",
 
     "home.title": "احتفظ بما وجدته في الظفرة.",
@@ -179,6 +185,11 @@ window.AWDA_I18N = {
 
     "pp.title": "جوازي في الظفرة", "pp.code": "رمز الجواز", "pp.stamps": "الأختام", "pp.empty": "لا أختام بعد. امسح ملصق عودة عند أي كشك.",
     "pp.next": "الختم القادم", "pp.kept": "منتجون أحتفظ بهم", "pp.keptEmpty": "سيظهر هنا المنتجون الذين تحتفظ بهم، جاهزين لطلب جديد.",
+    "pp.repairHint": "جعل إصدار سابق هذا الرمز التجريبي غير قابل للقراءة. يمكنك إصلاحه على هذا الجهاز دون تغيير التواريخ أو بقية بيانات الجواز.",
+    "pp.repairAction": "أصلح الرمز التجريبي",
+    "pp.repairSaved": "تم إصلاح الرمز التجريبي على هذا الجهاز. لا يؤكد ذلك حجزًا أو استخدام تذكرة.",
+    "pp.repairFailed": "تعذّر التأكد من حفظ الإصلاح على هذا الجهاز.",
+    "pp.repairChanged": "تغيّر الجواز قبل الإصلاح. تحقّق من الرمز التجريبي الحالي.",
     "pp.reorder": "اطلب مجدداً", "pp.tickets": "تذاكر عودة", "pp.ticketsP": "توضح التذاكر التجريبية الفترة المقترحة من ١ فبراير إلى ٣١ أكتوبر. الرمز المفتوح ليس حجزًا ولا عرضًا مؤكدًا من شريك.",
     "pp.locked": "اجمع {n} أختام", "pp.opens": "تُفتح {d}", "pp.open": "مفتوحة حتى {d}", "pp.closed": "مغلقة",
     "pp.privacy": "جوازك محفوظ على هذا الهاتف فقط. لا يوجد خادم لعودة ولا قائمة بالزوار.",
@@ -233,8 +244,9 @@ window.AWDA_I18N = {
     "im.method": "كيف نعدّ", "im.methodP": "السجل العام للأحداث الفعلية التي سُجّلت بعد الموافقة. يتطلّب تسجيل إعادة الطلب المدفوعة تأكيد المنتج؛ فالمسودّة أو المحادثة أو النية ليست دليلًا على الدفع. يبقى جواز الزائر في متصفّحه.",
     "type.producer_joined": "انضم منتج", "type.keep": "زائر احتفظ بمنتج", "type.reorder": "طلب بعد المهرجان", "type.ticket_redeemed": "استُخدمت تذكرة عودة", "type.experience_booked": "حُجزت تجربة", "type.rafeeq_joined": "انضم رفيق",
 
-    "vf.title": "تحقق من تذكرة عودة", "vf.lead": "لشركاء التذاكر. اكتب الرمز من جواز الزائر.", "vf.code": "رمز التذكرة", "vf.check": "تحقق",
-    "vf.ok": "تذكرة صحيحة: {tier}", "vf.bad": "هذا ليس رمز تذكرة عودة صحيحاً.", "vf.when": "صالحة من ١ فبراير إلى ٣١ أكتوبر.", "vf.log": "سجّل الزيارة عبر واتساب",
+    "vf.title": "افحص رمز تذكرة تجريبية", "vf.lead": "أدخل رمزًا تجريبيًا من جواز عودة. يفحص هذا النموذج صيغة الرمز ورمز التحقق لاكتشاف أخطاء الكتابة فقط.", "vf.code": "رمز التذكرة التجريبية", "vf.check": "افحص الرمز",
+    "vf.scope": "مطابقة الصيغة لا تؤكد إصدار تذكرة، أو عرضًا من شريك، أو حجزًا، أو استخدام تذكرة، أو دفعًا.",
+    "vf.ok": "صيغة الرمز التجريبي مطابقة: {tier}", "vf.bad": "هذا الرمز لا يجتاز فحص الرمز التجريبي.", "vf.when": "موسم العودة المقترح للتجربة: من ١ فبراير إلى ٣١ أكتوبر.", "vf.log": "سجّل الزيارة عبر واتساب",
     "vf.logMsg": "استُخدمت تذكرة عودة: {code} ({tier}) في {place}",
     "tp.h1": "جرّب «عودة» وأخبرنا برأيك",
     "tp.lead": "يستغرق ذلك نحو 5 دقائق على هاتفك. في النهاية تحصل على رسالة قصيرة ترسلها إلى الفريق، ولا تتضمن اسمك أبداً.",
