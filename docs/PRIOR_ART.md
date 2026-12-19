@@ -1,24 +1,23 @@
 # What already exists, and how AWDA is different
 
-Novelty is 25 points, and the committee deducts when something already solves the problem. So we name everything we found.
+These examples provide context for AWDA’s design. They are not a complete market survey or a claim that other services lack the same features.
 
-| Existing | What it does | What it does not do |
+| Existing example | What it is used for | AWDA’s focus |
 |---|---|---|
-| Official Liwa International Festival app | Festival programme, events, information during the festival | Built for the festival weeks; does not keep producer–visitor relationships after |
-| Instagram / WhatsApp Business | Producers already sell through them | The visitor at the stall rarely follows; no reason to return; no regional view |
-| Visit Abu Dhabi, tourist passes | Promote attractions, discounts at major sites | Big attractions, not productive families; rewards not timed to the off-season |
-| Airbnb Experiences, Platinumlist | Bookable experiences and tickets | Not built for Al Dhafra's youth; no link to festival footfall |
-| Expo 2020 passport, stamp trails | Souvenir stamps | Collectible only; no commerce, no return mechanic |
-| Delivery marketplaces (noon, Talabat, Amazon) | Nationwide delivery | 20–30% fees; producer does not own the customer; no story or place |
+| [Official Liwa International Festival app](https://liwainternationalfestival.ae/en/plan-your-visit) | Festival programme, updates, camping reservations and vendor applications | Start at a producer’s stall and make it easy to reconnect after the festival. |
+| Instagram and WhatsApp Business | Producer profiles and direct conversations | Pair a bilingual stall card with a local passport that remembers the producer. |
+| [The Abu Dhabi Pass](https://visitabudhabi.ae/en/plan-your-trip/the-abu-dhabi-pass) | Prepaid access to a selection of attractions | Design sample rewards around off-season visits in Al Dhafra. |
+| Airbnb Experiences and Platinumlist | Finding and booking experiences or events | Explore how local hosts could offer return visits in a future pilot. |
+| Expo 2020 passport and stamp trails | Collecting stamps along a visit | Use sample stamps to show how a return reward could unlock. |
+| Delivery marketplaces such as noon, Talabat and Amazon | Shopping, ordering or delivery | Let visitors reconnect directly with a producer instead of taking orders through an AWDA marketplace. |
 
-## AWDA's difference in one line
+## AWDA’s difference
 
-The first regional passport that **captures the relationship at the stall for the producer**, **defers rewards to the empty months and the wider region on purpose**, and **pays local youth** to build the network.
+AWDA combines **a direct producer connection that starts at the stall** with **rewards designed to encourage off-season visits across Al Dhafra**. The proposed **Rafeeq** role would give local youth a way to help producers join and host experiences. That is a pilot proposal, not an operating payout programme.
 
-## Sources
+The prototype demonstrates these flows with sample stalls and tickets. The [current evidence page](https://maazkhan-spec.github.io/awda-festival-passport/impact.html#evidence) separates remote usability testing from field outcomes. No paid reorders, completed return visits, or Rafeeq payouts are recorded in the public ledger.
 
-- Liwa International Festival 2027 edition dates (11 Dec 2026 – 2 Jan 2027) and official app: https://www.khaleejtimes.com/travel/uae-attractions/abu-dhabi-liwa-international-festival-2026-start-official-app
-- Previous edition: 700,000+ visitors over 23 days (Abu Dhabi Media Office): https://www.mediaoffice.abudhabi/en/topic/liwa-international-festival/
-- 3rd Liwa Date Festival and Auction: 71,000+ visitors, AED 2M+ sales: https://www.mediaoffice.abudhabi/en/arts-culture/3rd-liwa-date-festival-and-auction-concludes-in-al-dhafra-region
+## Festival background
 
-Re-check every figure against the source before it goes on a slide.
+- The [Abu Dhabi Media Office announcement for Liwa 2027](https://www.mediaoffice.abudhabi/en/arts-culture/under-the-patronage-of-hamdan-bin-zayed-liwa-international-festival-2027-liwa-2027-to-take-place-in-al-dhafra-region/) gives the edition dates (11 December 2026 to 2 January 2027) and reports more than 700,000 visitors over 23 days at the preceding edition.
+- The [Abu Dhabi Media Office report on the 3rd Liwa Date Festival and Auction](https://www.mediaoffice.abudhabi/en/arts-culture/3rd-liwa-date-festival-and-auction-concludes-in-al-dhafra-region/) reports more than 71,000 visitors and more than AED 2 million in sales at that separate 2024 event. These figures describe the festivals, not AWDA outcomes.
