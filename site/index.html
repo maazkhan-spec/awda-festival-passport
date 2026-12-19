@@ -74,7 +74,7 @@ section{margin-top:clamp(36px,6vw,64px)}
       <p class="muted" data-i18n="home.valueP"></p>
       <a class="btn" href="impact.html" data-i18n="home.see"></a>
     </div>
-    <div class="big" id="value">AED 0</div>
+    <div id="value" role="status">Loading the public ledger…</div>
   </section>
 
   <section>
@@ -123,13 +123,21 @@ section{margin-top:clamp(36px,6vw,64px)}
     const kind = i => i === 11 || i === 0 ? "f" : (i >= 1 && i <= 9 ? "t" : "q");
     document.getElementById("cal").innerHTML = months.map((m, i) => `<div class="${kind(i)}">${A.lang === "ar" ? monthsA[i] : m}</div>`).join("");
   }
-  async function value() {
-    const rows = await A.ledger();
-    const v = rows.filter(r => ["reorder", "ticket_redeemed", "experience_booked"].includes(r.type)).reduce((s, r) => s + (Number(r.aed) || 0), 0);
-    document.getElementById("value").textContent = A.aed(v);
+  let ledgerRows = null, ledgerFailed = false;
+  function value() {
+    const target = document.getElementById("value");
+    const amounts = ledgerRows ? A.recordedValueRows(ledgerRows) : [];
+    target.classList.toggle("big", Boolean(amounts.length));
+    target.textContent = amounts.length
+      ? A.aed(amounts.reduce((sum, row) => sum + Number(row.aed), 0), true)
+      : A.t(ledgerFailed ? "im.ledgerUnavailable" : !ledgerRows ? "im.ledgerLoading" : ledgerRows.length ? "im.noValue" : "im.empty");
   }
   function all() { drawBook(); drawCal(); value(); }
   all();
+  A.fieldLedger()
+    .then(rows => { ledgerRows = rows; })
+    .catch(() => { ledgerFailed = true; })
+    .finally(value);
   document.addEventListener("awda:lang", all);
 }
 </script>

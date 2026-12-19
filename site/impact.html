@@ -37,7 +37,7 @@ section{margin-top:30px}
       <article class="card">
         <h3 data-i18n="im.usability">Online usability</h3>
         <p data-i18n="im.usabilityP">Two visitors tried the online demo. Both rated ease 4/5; one unlocked a sample ticket. This was not an in-person pilot or a measure of demand.</p>
-        <a href="https://github.com/maazkhan-spec/awda-festival-passport/blob/d14561dececebb51388611790992abd23eb4cf97/README.md#L41-L45" data-i18n="im.usabilitySource">Read the public test summary</a>
+        <a href="https://github.com/maazkhan-spec/awda-festival-passport/blob/4e3d8429afec2d029724d5189b0a3eb62defc0bb/README.md#L45" data-i18n="im.usabilitySource">Read the public test summary</a>
       </article>
       <article class="card">
         <h3 data-i18n="im.field">Recorded field outcomes</h3>
@@ -47,13 +47,15 @@ section{margin-top:30px}
       </article>
     </div>
   </section>
-  <div class="hero">
-    <div class="muted" data-i18n="im.value"></div>
-    <div class="big" id="v">—</div>
-    <div class="bars" id="towns"></div>
+  <div id="ledger-metrics" hidden>
+    <div class="hero">
+      <div class="muted" data-i18n="im.value"></div>
+      <div id="v"></div>
+      <div class="bars" id="towns"></div>
+    </div>
+    <div class="kpis" id="k"></div>
+    <p class="small muted" data-i18n="im.modelP"></p>
   </div>
-  <div class="kpis" id="k"></div>
-  <p class="small muted" data-i18n="im.modelP"></p>
   <section id="ledger">
     <h2 data-i18n="im.ledger"></h2>
     <div class="scroll" id="tbl"></div>
@@ -70,58 +72,38 @@ section{margin-top:30px}
   const A = window.AWDA, $ = s => document.querySelector(s);
   A.shell();
   let rows = null, failed = false;
-  const VALUE = ["reorder", "ticket_redeemed", "experience_booked"];
-  const TYPES = new Set([...VALUE, "producer_joined", "keep", "rafeeq_joined"]);
-  const fieldDate = s => {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
-    const d = new Date(s + "T00:00:00Z");
-    return Number.isFinite(d.getTime()) && d.toISOString().slice(0, 10) === s;
-  };
-  function validEntry(r) {
-    if (!TYPES.has(r.type) || !fieldDate(r.date)) return false;
-    if (!r.producer && !(r.type === "rafeeq_joined" && r.rafeeq)) return false;
-    if (r.aed && (!/^\d+(?:\.\d{1,2})?$/.test(r.aed) || !Number.isFinite(Number(r.aed)))) return false;
-    if (r.type === "reorder") return Number(r.aed) > 0 && Boolean(r.evidence);
-    if (r.type === "ticket_redeemed") return Boolean(r.evidence);
-    return true;
-  }
   function render() {
-    if (rows === null) {
-      const state = A.t(failed ? "im.ledgerUnavailable" : "im.ledgerLoading");
+    const populated = Boolean(rows?.length);
+    $("#ledger-metrics").hidden = !populated;
+    if (!populated) {
+      const state = A.t(failed ? "im.ledgerUnavailable" : rows ? "im.empty" : "im.ledgerLoading");
       $("#field-state").textContent = state;
       $("#tbl").textContent = state;
       return;
     }
-    const val = rows.filter(r => VALUE.includes(r.type));
-    const total = val.reduce((s, r) => s + (Number(r.aed) || 0), 0);
-    $("#v").textContent = A.aed(total);
-    const byTown = {};
+    const val = A.recordedValueRows(rows);
+    const total = val.reduce((s, r) => s + Number(r.aed), 0);
+    $("#v").classList.toggle("big", Boolean(val.length));
+    $("#v").textContent = val.length ? A.aed(total, true) : A.t("im.noValue");
+    const byTown = Object.create(null);
     val.forEach(r => byTown[r.town || "other"] = (byTown[r.town || "other"] || 0) + (Number(r.aed) || 0));
     const max = Math.max(1, ...Object.values(byTown));
-    $("#towns").innerHTML = Object.entries(byTown).sort((a, b) => b[1] - a[1]).map(([t, v]) => `<div class="bar"><span>${A.esc(A.town(t))}</span><i style="width:${v / max * 100}%"></i><span>${A.aed(v)}</span></div>`).join("");
+    $("#towns").innerHTML = Object.entries(byTown).sort((a, b) => b[1] - a[1]).map(([t, v]) => `<div class="bar"><span>${A.esc(A.town(t))}</span><i style="width:${v / max * 100}%"></i><span>${A.aed(v, true)}</span></div>`).join("");
     const count = t => rows.filter(r => r.type === t).length;
     $("#field-state").textContent = A.t("im.fieldCounts", { r: count("reorder"), t: count("ticket_redeemed") });
     const rafeeqPaid = (() => {
-      const paid = new Set(), by = {};
+      const paid = new Set();
       let s = 0;
       rows.forEach(r => { if (r.rafeeq && r.type === "reorder") { s += 0.05 * (Number(r.aed) || 0); paid.add(r.rafeeq + "|" + r.producer); } if (r.rafeeq && r.type === "experience_booked") s += Number(r.aed) || 0; });
       return s + 25 * paid.size;
     })();
-    const K = [["im.producers", count("producer_joined")], ["im.keeps", count("keep")], ["im.reorders", count("reorder")], ["im.tickets", count("ticket_redeemed")], ["im.rafeeq", A.aed(rafeeqPaid)]];
+    const K = [["im.producers", count("producer_joined")], ["im.keeps", count("keep")], ["im.reorders", count("reorder")], ["im.tickets", count("ticket_redeemed")], ["im.rafeeq", A.aed(rafeeqPaid, true)]];
     $("#k").innerHTML = K.map(([k, v]) => `<div class="stat"><b>${v}</b><span>${A.t(k)}</span></div>`).join("");
-    $("#tbl").innerHTML = rows.length ? `<table class="stack"><thead><tr><th>${A.t("im.date")}</th><th>${A.t("im.type")}</th><th>${A.t("im.who")}</th><th>${A.t("im.town")}</th><th class="n">${A.t("im.aed")}</th><th>${A.t("im.ev")}</th></tr></thead><tbody>${rows.slice().reverse().map(r => `<tr><td data-l="${A.t("im.date")}" style="white-space:nowrap">${A.esc(r.date)}</td><td data-l="${A.t("im.type")}">${A.esc(A.t("type." + r.type))}</td><td data-l="${A.t("im.who")}">${A.esc(r.producer)}</td><td data-l="${A.t("im.town")}">${A.esc(A.town(r.town))}</td><td class="n" data-l="${A.t("im.aed")}">${r.aed ? A.esc(r.aed) : ""}</td><td data-l="${A.t("im.ev")}">${A.esc(r.evidence)}</td></tr>`).join("")}</tbody></table>` : `<p class="muted">${A.t("im.empty")}</p>`;
+    $("#tbl").innerHTML = `<table class="stack"><thead><tr><th>${A.t("im.date")}</th><th>${A.t("im.type")}</th><th>${A.t("im.who")}</th><th>${A.t("im.town")}</th><th class="n">${A.t("im.aed")}</th><th>${A.t("im.ev")}</th></tr></thead><tbody>${rows.slice().reverse().map(r => `<tr><td data-l="${A.t("im.date")}" style="white-space:nowrap">${A.esc(r.date)}</td><td data-l="${A.t("im.type")}">${A.esc(A.t("type." + r.type))}</td><td data-l="${A.t("im.who")}">${A.esc(r.producer)}</td><td data-l="${A.t("im.town")}">${A.esc(A.town(r.town))}</td><td class="n" data-l="${A.t("im.aed")}">${r.aed ? A.esc(r.aed) : ""}</td><td data-l="${A.t("im.ev")}">${A.esc(r.evidence)}</td></tr>`).join("")}</tbody></table>`;
   }
   render();
-  // Do not present a failed load as an empty ledger.
-  fetch("data/ledger.csv", { cache: "no-cache" })
-    .then(res => { if (!res.ok) throw new Error("Ledger unavailable"); return res.text(); })
-    .then(csv => {
-      const header = csv.split(/\r\n|[\r\n]/, 1)[0].trim();
-      if (header !== "date,type,producer,town,rafeeq,aed,evidence,note") throw new Error("Unexpected ledger format");
-      const parsed = A.parseCSV(csv, { strict: true });
-      if (!parsed.every(validEntry)) throw new Error("Incomplete ledger entry");
-      rows = parsed;
-    })
+  A.fieldLedger()
+    .then(parsed => { rows = parsed; })
     .catch(() => { failed = true; })
     .finally(render);
   document.addEventListener("awda:lang", render);

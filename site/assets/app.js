@@ -279,6 +279,36 @@
     if (strict && entries.some(r => r.length !== head.length)) throw new Error("Unexpected CSV row width");
     return entries.map(r => Object.fromEntries(head.map((h, i) => [h.trim(), (r[i] || "").trim()])));
   }
+  const FIELD_VALUE_TYPES = ["reorder", "ticket_redeemed", "experience_booked"];
+  const TYPES = new Set([...FIELD_VALUE_TYPES, "producer_joined", "keep", "rafeeq_joined"]);
+  const fieldDate = s => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+    const d = new Date(s + "T00:00:00Z");
+    return Number.isFinite(d.getTime()) && d.toISOString().slice(0, 10) === s;
+  };
+  function validEntry(r) {
+    if (!TYPES.has(r.type) || !fieldDate(r.date)) return false;
+    if (!r.producer && !(r.type === "rafeeq_joined" && r.rafeeq)) return false;
+    if (r.aed && (!/^\d+(?:\.\d{1,2})?$/.test(r.aed) || !Number.isFinite(Number(r.aed)))) return false;
+    if (r.type === "reorder") return Number(r.aed) > 0 && Boolean(r.evidence);
+    if (r.type === "ticket_redeemed") return Boolean(r.evidence);
+    return true;
+  }
+  function recordedValueRows(rows) {
+    return rows.filter(r => FIELD_VALUE_TYPES.includes(r.type) && r.aed !== "");
+  }
+
+  async function fieldLedger() {
+    const res = await fetch("data/ledger.csv", { cache: "no-cache" });
+    if (!res.ok) throw new Error("Ledger unavailable");
+    const csv = new TextDecoder("utf-8", { fatal: true }).decode(await res.arrayBuffer());
+    const header = csv.split(/\r\n|[\r\n]/, 1)[0].trim();
+    if (header !== "date,type,producer,town,rafeeq,aed,evidence,note") throw new Error("Unexpected ledger format");
+    const rows = parseCSV(csv, { strict: true });
+    if (!rows.every(validEntry)) throw new Error("Incomplete ledger entry");
+    return rows;
+  }
+
   async function ledger() {
     try {
       const r = await fetch("data/ledger.csv", { cache: "no-cache" });
@@ -322,6 +352,6 @@
   window.AWDA = {
     t, get lang() { return L; }, setLang, applyLang, load, save, esc, wa, uaePhone, digits, fmtDate, aed, rand,
     encodeStall, decodeStall, stallId, stallURL, base, producers, json, cat, CATS, town, TOWNS, stampSVG,
-    TIERS, window: window_, newTicket, checkTicket, planSampleCodeRepair, repairStoredSampleCode, syncTickets, ledger, parseCSV, shell, toast, TEAM_WA
+    TIERS, window: window_, newTicket, checkTicket, planSampleCodeRepair, repairStoredSampleCode, syncTickets, ledger, parseCSV, fieldLedger, recordedValueRows, shell, toast, TEAM_WA
   };
 })();
