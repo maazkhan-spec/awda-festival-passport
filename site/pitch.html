@@ -30,6 +30,12 @@ body{background:#0b0806}
 .box{background:#fffdf8;border:1px solid #e6d8c2;border-radius:1.2cqw;padding:2cqw}
 .dark .box,.red .box{background:#ffffff12;border-color:#ffffff22}
 .proposed-terms .box{padding-block:1.25cqw}
+#proof[hidden]{display:none}
+#proof .box{min-width:0;overflow-wrap:anywhere}
+#proof .k{font-size:4cqw}
+#proof span,#proofNote span{display:block}
+#proof-slide .ft a{color:inherit;text-underline-offset:.15em}
+@media screen and (max-width:700px){#proof{grid-template-columns:repeat(2,minmax(0,1fr))}#proof .k{font-size:24px}}
 @media screen and (max-width:700px){.proposed-terms .box{padding-block:10px}}
 .box b{display:block;font-size:2.4cqw;color:#a3201c;margin-bottom:.6cqw}
 .dark .box b,.red .box b{color:#f2a83b}
@@ -104,12 +110,15 @@ body{background:#0b0806}
   </div>
 </div><div class="ft"><span>AWDA</span><span>5 / 8</span></div></div></section>
 
-<section class="slide"><div class="s dark"><div class="sd"></div><div class="in">
-  <h2>Proof: tested with real people, counted only when real.</h2>
+<section class="slide" id="proof-slide" aria-labelledby="proof-title"><div class="s dark"><div class="sd"></div><div class="in">
+  <h2 id="proof-title">Proof: tested with real people, counted only when real.</h2>
   <p>Two consented online visitors both rated ease 4/5. One unlocked a sample ticket. Both said they would keep a producer to reorder. These tests measured usability, not field outcomes.</p>
-  <div class="g4" id="proof"></div>
-  <p id="proofNote">Field counters come from the public ledger; the usability feedback above is separate.</p>
-</div><div class="ft"><span>Live from site/data/ledger.csv</span><span>6 / 8</span></div></div></section>
+  <div class="g4" id="proof" hidden></div>
+  <p id="proofNote" role="status">
+    <span id="proofEn" lang="en">Loading the public ledger…</span>
+    <span id="proofAr" lang="ar" dir="rtl">جارٍ تحميل السجل العام…</span>
+  </p>
+</div><div class="ft"><a href="impact.html#evidence">Test evidence and public ledger · <span lang="ar" dir="rtl">أدلة الاختبار والسجل العام</span></a><span>6 / 8</span></div></div></section>
 
 <section class="slide"><div class="s"><div class="sd"></div><div class="in">
   <h2>What exists, and what only AWDA does.</h2>
@@ -138,6 +147,7 @@ body{background:#0b0806}
 <div class="nav"><a href="impact.html#evidence">Evidence</a><a href="deck.pdf" download aria-describedby="deck-status-copy">Draft PDF</a><button type="button" id="up" aria-label="Previous slide">↑</button><button type="button" id="dn" aria-label="Next slide">↓</button></div>
 <script src="assets/vendor/qrcode-generator-1.4.4.js"></script>
 <script src="assets/i18n.js"></script>
+<script src="assets/i18n.js"></script>
 <script src="assets/app.js"></script>
 <script>
 {
@@ -152,24 +162,26 @@ body{background:#0b0806}
     for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
     $("#qr").innerHTML = `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" shape-rendering="crispEdges"><path d="${d}" fill="#1d1512"/></svg>`;
   }
-  fetch("data/ledger.csv", { cache: "no-cache" }).then(res => {
-    if (!res.ok) throw new Error("Ledger unavailable");
-    return res.text();
-  }).then(csv => {
-    if (csv.split(/\r\n|[\r\n]/, 1)[0].trim() !== "date,type,producer,town,rafeeq,aed,evidence,note") throw new Error("Invalid ledger header");
-    const rows = A.parseCSV(csv, { strict: true });
-    const types = new Set(["producer_joined", "keep", "reorder", "ticket_redeemed", "experience_booked", "rafeeq_joined"]);
-    if (rows.some(row => !types.has(row.type) || !/^\d{4}-\d{2}-\d{2}$/.test(row.date) ||
-      (!(row.producer || (row.type === "rafeeq_joined" && row.rafeeq))) ||
-      (row.aed && (!/^\d+(?:\.\d{1,2})?$/.test(row.aed) || !Number.isFinite(Number(row.aed)))) ||
-      (row.type === "reorder" && !(Number(row.aed) > 0 && row.evidence)) ||
-      (row.type === "ticket_redeemed" && !row.evidence))) throw new Error("Invalid ledger entry");
-    const c = t => rows.filter(r => r.type === t).length;
-    const v = rows.filter(r => ["reorder", "ticket_redeemed", "experience_booked"].includes(r.type)).reduce((s, r) => s + (Number(r.aed) || 0), 0);
-    const K = [[c("producer_joined"), "producers live"], [c("keep"), "visitors kept a producer"], [c("reorder"), "reorders after leaving"], ["AED " + v.toLocaleString("en"), "value that stayed"]];
-    $("#proof").innerHTML = K.map(([k, t]) => `<div class="box"><b class="k" style="font-size:5cqw;color:#f2a83b">${k}</b><p>${t}</p></div>`).join("");
-    if (!rows.length) $("#proofNote").textContent = "No field entries recorded in the public ledger yet. The online usability findings above are separate.";
-  }).catch(() => { $("#proofNote").textContent = "Field counters unavailable. The public ledger could not be read."; });
+  const words = window.AWDA_I18N;
+  const proofState = key => {
+    $("#proofEn").textContent = words.en[key];
+    $("#proofAr").textContent = words.ar[key];
+  };
+  A.fieldLedger().then(rows => {
+    if (!rows.length) { proofState("im.empty"); return; }
+    const count = type => rows.filter(row => row.type === type).length;
+    const values = A.recordedValueRows(rows);
+    const cards = [
+      [count("producer_joined"), "pitch.producers"],
+      [count("keep"), "pitch.keeps"],
+      [count("reorder"), "pitch.reorders"]
+    ];
+    if (values.length) cards.push([A.aed(values.reduce((sum, row) => sum + Number(row.aed), 0), true), "pitch.value"]);
+    $("#proof").innerHTML = cards.map(([value, key]) => `<div class="box"><b class="k" dir="auto">${A.esc(value)}</b><p>
+      <span lang="en">${A.esc(words.en[key])}</span><span lang="ar" dir="rtl">${A.esc(words.ar[key])}</span></p></div>`).join("");
+    $("#proof").hidden = false;
+    proofState(values.length ? "pitch.recorded" : "im.noValue");
+  }).catch(() => proofState("im.ledgerUnavailable"));
   const deck = $("#deck");
   const slides = [...deck.querySelectorAll(".slide")];
   const go = direction => {
