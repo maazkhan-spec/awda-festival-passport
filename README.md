@@ -1,9 +1,9 @@
-# AWDA — the festival passport that brings visitors back
+# AWDA — a festival passport designed for return visits
 
 **Tatweer Hackathon Edition 2 · Track 2: Community**
 
 > Hundreds of thousands of people visit Liwa every winter. When they leave, the relationship with the producers they met leaves too.
-> AWDA keeps it — and gives every visitor a reason to come back when the festival is over.
+> AWDA helps visitors keep in touch with producers and uses sample rewards to show what an off-season visit could look like.
 
 *Awda (عودة) means "return".*
 
@@ -31,12 +31,14 @@
 | **Rafeeq (youth layer)** | In the proposed youth program, Rafeeq help producers and host experiences. A local referral code can travel with a draft; AWDA does not verify payment, automatically attribute completed sales, or make payouts. |
 | **Value that stayed** | A public counter of AED earned by Al Dhafra producers and hosts **after** visitors left. This is the number the brief asks for. |
 
-## 3. Who in Al Dhafra gains
+## 3. Who AWDA is designed to help
 
-- **Producers and productive families:** repeat sales all year instead of one weekend.
-- **Young people:** proposed paid roles as onboarders, storytellers and hosts.
-- **Towns beyond the festival grounds:** off-season visitors sent their way by Awda tickets.
-- **The region's planners:** first real data on where visitor value goes after the season.
+- **Producers and productive families:** a way for visitors to reach them again after leaving.
+- **Young people:** proposed paid roles helping producers get started, telling stall stories and hosting experiences.
+- **Towns beyond the festival grounds:** sample tickets illustrate reasons to return in quieter months.
+- **Regional planners:** a way to measure repeat purchases at one stall, not a region-wide estimate.
+
+**First field measure:** The [one-stall pilot](docs/one-stall-pilot/README.md) would report how many unique, consenting on-site buyers make at least one matched AWDA reorder within 30 days after leaving. Count only reorders the seller confirms were paid and not refunded. The pilot kit is not a result.
 
 ## 4. Proof (30 points — our biggest focus)
 
