@@ -25,6 +25,8 @@
 .tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;padding:12px 0}
 .prog{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
 .prog i{display:block;height:100%;background:var(--green);border-radius:6px}
+#save-help[hidden]{display:none}
+#save-help input{width:100%;margin:.35rem 0 .5rem}
 .demo-walk{margin-top:18px}
 .demo-walk h2{font-size:22px;margin:0}
 .demo-walk ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:8px 20px;padding-inline-start:24px;margin:12px 0}
@@ -52,7 +54,7 @@ section{margin-top:22px}
   const sampleSteps = [
     ["demo-honey", "stall.walkHoney"], ["demo-dates", "stall.walkDates"], ["demo-sadu", "stall.walkSadu"]
   ];
-  let P = null, S = A.load(), fresh = false, qty = {}, previewOpener = null;
+  let P = null, S = A.load(), fresh = false, qty = {}, previewOpener = null, saveFailed = false;
   const modal = $("#modal");
 
   const inDemoTest = () => testToken && window.parent !== window && P?.demo && P.id === query.get("p");
@@ -73,13 +75,41 @@ section{margin-top:22px}
     return null;
   }
 
+  function changePassport(change) {
+    const next = JSON.parse(JSON.stringify(S));
+    change(next);
+    saveFailed = !A.save(next);
+    if (!saveFailed) S = next;
+    return !saveFailed;
+  }
+
+  function stallLink() {
+    const u = new URL("s.html", location.href);
+    if (new URLSearchParams(location.hash.slice(1)).get("d")) {
+      const { id, ...stall } = slim(P);
+      if (P.sA) stall.sA = P.sA;
+      u.hash = "d=" + A.encodeStall(stall);
+    } else u.searchParams.set("p", P.id);
+    return u.href;
+  }
+
+  function showSaveState() {
+    const box = $("#save-help");
+    if (!box) return;
+    const unsaved = saveFailed || !S.stamps.some(x => x.id === P.id);
+    box.hidden = !unsaved;
+    if (unsaved) $("#stall-link").value = stallLink();
+  }
+
   function collect() {
     if (!S.stamps.some(x => x.id === P.id)) {
       const where = new URLSearchParams(location.search).get("at") || "festival";
-      S.stamps.push({ id: P.id, t: Date.now(), at: where, p: slim(P) });
+      let added = [];
+      if (!changePassport(next => {
+        next.stamps.push({ id: P.id, t: Date.now(), at: where, p: slim(P) });
+        added = A.syncTickets(next);
+      })) return [];
       fresh = true;
-      const added = A.syncTickets(S);
-      A.save(S);
       if (added.length) setTimeout(() => A.toast(A.t("stall.newTicket") + " " + A.t("t" + (added[0].tier + 1))), 900);
       return added;
     }
@@ -129,10 +159,17 @@ section{margin-top:22px}
             ${P.r ? `<span class="pill ok">${A.t("stall.verified")} ${A.esc(P.r)}</span>` : ""}
           </div>
           <h1>${name}</h1>
-          <p class="muted"><b style="color:var(--green)">✓ ${A.t(fresh ? "stall.collected" : "stall.already")}</b></p>
+          <p class="muted"><b style="color:var(--green)">${st ? "✓ " + A.t(fresh ? "stall.collected" : "stall.already") : A.t("stall.notSaved")}</b></p>
         </div>
-        <div class="stamp${fresh ? " new" : ""}">${A.stampSVG(P, st ? st.t : Date.now())}</div>
+        <div class="stamp${fresh ? " new" : ""}">${st ? A.stampSVG(P, st.t) : ""}</div>
       </div>
+      <section class="card" id="save-help" hidden>
+        <h2>${A.t("stall.saveHelp")}</h2>
+        <p>${A.t("stall.saveHelpP")}</p>
+        <label for="stall-link">${A.t("stall.stallLink")}</label>
+        <input id="stall-link" dir="ltr" readonly>
+        <button class="btn" id="select-link" type="button">${A.t("stall.selectLink")}</button>
+      </section>
       ${demoWalk()}
       ${P.s ? `<p class="story">${A.esc(A.lang === "ar" && P.sA || P.s)}</p>` : ""}
       <section>
@@ -157,6 +194,8 @@ section{margin-top:22px}
         ${tr ? `<b>${A.t("stall.progress", { n, m: tr.need })}</b><div class="prog"><i style="width:${Math.min(100, n / tr.need * 100)}%"></i></div><p class="small muted">${A.t("t" + (A.TIERS.indexOf(tr) + 1))}: ${A.t("t" + (A.TIERS.indexOf(tr) + 1) + "d")}</p>` : `<b>${A.t("stall.allDone")}</b>`}
         <a class="btn block" href="passport.html">${A.t("stall.passport")}</a>
       </section>`;
+    showSaveState();
+    $("#select-link").addEventListener("click", () => { const link = $("#stall-link"); link.focus(); link.select(); });
     $("#keep").addEventListener("click", keep);
     app.querySelectorAll(".qty button").forEach(b => b.addEventListener("click", () => {
       const k = +b.dataset.k; qty[k] = Math.max(0, Math.min(99, (qty[k] || 0) + Number(b.dataset.d)));
@@ -172,7 +211,7 @@ section{margin-top:22px}
   function send(text, opener) {
     if (P.demo || !A.uaePhone(P.w) || A.uaePhone(P.w).length < 9) {
       $("#mt").textContent = A.t(P.demo ? "stall.demoPreview" : "stall.draftPreview");
-      $("#mp").textContent = A.t("stall.previewP");
+      $("#mp").textContent = A.t("stall.previewP") + (saveFailed ? " " + A.t("stall.saveHelp") : "");
       $("#mm").textContent = text;
       $("#mx").textContent = A.t("stall.previewClose");
       previewOpener = opener;
@@ -182,25 +221,30 @@ section{margin-top:22px}
     location.href = A.wa(P.w, text);
   }
   function keep(event) {
-    if (!S.kept.some(x => x.id === P.id)) { S.kept.push({ id: P.id, t: Date.now(), p: slim(P) }); A.save(S); }
+    if (!S.kept.some(x => x.id === P.id)) {
+      changePassport(next => next.kept.push({ id: P.id, t: Date.now(), p: slim(P) }));
+      showSaveState();
+    }
     let msg = A.t("stall.keepMsg", { where: A.t("stall.festival"), code: S.visitor });
     if (P.r) msg += " [" + P.r + "]";
-    A.toast(A.t(P.demo ? "stall.demoKept" : "stall.kept"));
+    A.toast(A.t(saveFailed ? "stall.saveHelp" : P.demo ? "stall.demoKept" : "stall.kept"));
     send(msg, event.currentTarget);
-    testEvent("keep");
+    if (!saveFailed) testEvent("keep");
   }
   function order(event) {
     const city = $("#city").value.trim();
-    S.city = city;
     const lines = (P.i || []).map((it, k) => qty[k] ? `• ${qty[k]} × ${it[0]} (${A.aed(it[1], true)})` : "").filter(Boolean).join("\n");
     const ref = S.visitor + "-" + A.rand(3);
-    S.orders.push({ id: P.id, t: Date.now(), total: total(), ref });
-    if (!S.kept.some(x => x.id === P.id)) S.kept.push({ id: P.id, t: Date.now(), p: slim(P) });
-    A.save(S);
+    changePassport(next => {
+      next.city = city;
+      next.orders.push({ id: P.id, t: Date.now(), total: total(), ref });
+      if (!next.kept.some(x => x.id === P.id)) next.kept.push({ id: P.id, t: Date.now(), p: slim(P) });
+    });
+    showSaveState();
     let msg = A.t("stall.orderMsg", { code: S.visitor, lines, total: A.aed(total(), true), city: city || "-", ref });
     if (P.r) msg += " [" + P.r + "]";
     send(msg, event.currentTarget);
-    testEvent("order");
+    if (!saveFailed) testEvent("order");
   }
   $("#mx").addEventListener("click", () => modal.close());
   modal.addEventListener("click", event => { if (event.target === modal) modal.close(); });

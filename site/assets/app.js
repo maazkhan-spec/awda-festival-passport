@@ -45,7 +45,15 @@
     if (!s.visitor) s.visitor = "V-" + rand(4);
     return s;
   }
-  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function save(s) {
+    try {
+      // If saved state is unreadable, do not replace it with a fresh passport.
+      localStorage.getItem(KEY);
+      const raw = JSON.stringify(s);
+      localStorage.setItem(KEY, raw);
+      return localStorage.getItem(KEY) === raw;
+    } catch (_) { return false; }
+  }
 
   // ---------- helpers ----------
   const ALPH = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
