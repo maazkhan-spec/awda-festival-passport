@@ -29,19 +29,18 @@
 .demo-walk h2{font-size:22px;margin:0}
 .demo-walk ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:8px 20px;padding-inline-start:24px;margin:12px 0}
 .demo-walk [aria-current="step"]{font-weight:700}
-.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;padding:16px;z-index:30}
-.modal.on{display:grid}
-.modal .card{max-width:440px;width:100%}
-.modal pre{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:12px;font:inherit;font-size:15px}
+.modal{width:min(440px,calc(100% - 32px));max-width:none;max-height:calc(100% - 32px);background:transparent;color:inherit;border:0;padding:0}
+.modal::backdrop{background:#000a}
+.modal pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:10px;padding:12px;font:inherit;font-size:15px}
 section{margin-top:22px}
 @media(max-width:480px){.head{grid-template-columns:minmax(0,1fr) 110px}.head .stamp{width:110px}}
 </style>
 </head>
 <body>
 <main class="wrap" id="app"><p class="muted">…</p></main>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card">
-  <h3 id="mt">Demo stall</h3><p class="small muted" id="mp"></p><pre id="mm"></pre>
-  <button class="btn block" type="button" id="mx">OK</button></div></div>
+<dialog class="modal" id="modal" aria-labelledby="mt" aria-describedby="mp"><div class="card">
+  <h3 id="mt"></h3><p class="small muted" id="mp"></p><pre id="mm"></pre>
+  <button class="btn block" type="button" id="mx" autofocus></button></div></dialog>
 <script src="assets/i18n.js"></script>
 <script src="assets/app.js"></script>
 <script>
@@ -53,7 +52,8 @@ section{margin-top:22px}
   const sampleSteps = [
     ["demo-honey", "stall.walkHoney"], ["demo-dates", "stall.walkDates"], ["demo-sadu", "stall.walkSadu"]
   ];
-  let P = null, S = A.load(), fresh = false, qty = {};
+  let P = null, S = A.load(), fresh = false, qty = {}, previewOpener = null;
+  const modal = $("#modal");
 
   const inDemoTest = () => testToken && window.parent !== window && P?.demo && P.id === query.get("p");
   function testEvent(action, result = {}) {
@@ -136,8 +136,8 @@ section{margin-top:22px}
       ${demoWalk()}
       ${P.s ? `<p class="story">${A.esc(A.lang === "ar" && P.sA || P.s)}</p>` : ""}
       <section>
-        <button class="btn wa block" id="keep" type="button">${A.t("stall.keep")}</button>
-        <p class="hint">${A.t("stall.keepP")}</p>
+        <button class="btn wa block" id="keep" type="button">${A.t(P.demo ? "stall.demoKeep" : "stall.keep")}</button>
+        <p class="hint">${A.t(P.demo ? "stall.demoKeepP" : "stall.keepP")}</p>
       </section>
       ${items.length ? `<section class="card">
         <h2 style="font-size:22px">${A.t("stall.menu")}</h2>
@@ -148,9 +148,10 @@ section{margin-top:22px}
             <button type="button" data-k="${k}" data-d="1" aria-label="${A.esc(A.t("stall.qtyIncrease", { item: it[0] }))}">+</button>
           </span></div>`).join("")}
         <div class="tot"><span>${A.t("stall.total")}</span><span id="tot">${A.aed(total(), true)}</span></div>
-        <label for="city">${A.t("stall.deliver")}</label>
-        <input id="city" autocomplete="address-level2" placeholder="${A.esc(A.t("stall.deliverPh"))}" value="${A.esc(deliveryCity)}">
-        <button class="btn red block" id="order" type="button" style="margin-top:12px" ${total() ? "" : "disabled"}>${A.t("stall.order")}</button>
+        <label for="city">${A.t(P.demo ? "stall.demoDeliver" : "stall.deliver")}</label>
+        <input id="city" autocomplete="${P.demo ? "off" : "address-level2"}" placeholder="${A.esc(A.t(P.demo ? "stall.demoDeliverPh" : "stall.deliverPh"))}" value="${A.esc(deliveryCity)}">
+        <button class="btn red block" id="order" type="button" style="margin-top:12px" ${total() ? "" : "disabled"}>${A.t(P.demo ? "stall.demoOrder" : "stall.order")}</button>
+        ${P.demo ? `<p class="hint">${A.t("stall.demoOrderP")}</p>` : ""}
       </section>` : ""}
       <section class="card">
         ${tr ? `<b>${A.t("stall.progress", { n, m: tr.need })}</b><div class="prog"><i style="width:${Math.min(100, n / tr.need * 100)}%"></i></div><p class="small muted">${A.t("t" + (A.TIERS.indexOf(tr) + 1))}: ${A.t("t" + (A.TIERS.indexOf(tr) + 1) + "d")}</p>` : `<b>${A.t("stall.allDone")}</b>`}
@@ -168,25 +169,27 @@ section{margin-top:22px}
     return cents / 100;
   }
 
-  function send(text) {
+  function send(text, opener) {
     if (P.demo || !A.uaePhone(P.w) || A.uaePhone(P.w).length < 9) {
-      $("#mt").textContent = A.t("stall.demo");
-      $("#mp").textContent = A.lang === "ar" ? "في كشك حقيقي يُفتح واتساب المنتج بهذه الرسالة:" : "At a real stall, this opens the producer's WhatsApp with this message:";
+      $("#mt").textContent = A.t(P.demo ? "stall.demoPreview" : "stall.draftPreview");
+      $("#mp").textContent = A.t("stall.previewP");
       $("#mm").textContent = text;
-      $("#modal").classList.add("on"); $("#mx").focus();
+      $("#mx").textContent = A.t("stall.previewClose");
+      previewOpener = opener;
+      modal.showModal();
       return;
     }
     location.href = A.wa(P.w, text);
   }
-  function keep() {
+  function keep(event) {
     if (!S.kept.some(x => x.id === P.id)) { S.kept.push({ id: P.id, t: Date.now(), p: slim(P) }); A.save(S); }
     let msg = A.t("stall.keepMsg", { where: A.t("stall.festival"), code: S.visitor });
     if (P.r) msg += " [" + P.r + "]";
     A.toast(A.t(P.demo ? "stall.demoKept" : "stall.kept"));
-    send(msg);
+    send(msg, event.currentTarget);
     testEvent("keep");
   }
-  function order() {
+  function order(event) {
     const city = $("#city").value.trim();
     S.city = city;
     const lines = (P.i || []).map((it, k) => qty[k] ? `• ${qty[k]} × ${it[0]} (${A.aed(it[1], true)})` : "").filter(Boolean).join("\n");
@@ -196,12 +199,15 @@ section{margin-top:22px}
     A.save(S);
     let msg = A.t("stall.orderMsg", { code: S.visitor, lines, total: A.aed(total(), true), city: city || "-", ref });
     if (P.r) msg += " [" + P.r + "]";
-    send(msg);
+    send(msg, event.currentTarget);
     testEvent("order");
   }
-  $("#mx").addEventListener("click", () => $("#modal").classList.remove("on"));
-  $("#modal").addEventListener("click", e => { if (e.target.id === "modal") $("#modal").classList.remove("on"); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") $("#modal").classList.remove("on"); });
+  $("#mx").addEventListener("click", () => modal.close());
+  modal.addEventListener("click", event => { if (event.target === modal) modal.close(); });
+  modal.addEventListener("close", () => {
+    if (previewOpener?.isConnected) previewOpener.focus();
+    previewOpener = null;
+  });
 
   resolve().then(p => {
     P = p;

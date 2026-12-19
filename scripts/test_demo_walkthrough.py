@@ -44,8 +44,8 @@ def go(page, origin, i):
     expect(page.locator("#demo-walk [aria-current='step']")).to_have_count(1)
     page.wait_for_function("document.body.scrollWidth <= innerWidth")
 
-def test_public(browser, origin):
-    ctx, actions = context(browser, origin, 390)
+def test_public(browser, origin, width):
+    ctx, actions = context(browser, origin, width)
     page = ctx.new_page()
     page.goto(origin + "/index.html")
     page.locator("#demoBtn").focus()
@@ -53,14 +53,36 @@ def test_public(browser, origin):
     go(page, origin, 0)
     expect(page.locator("#demo-walk-title")).to_have_text("Sample stall 1 of 3")
     expect(page.locator("#demo-walk-next")).to_have_attribute("href", "s.html?p=demo-dates")
-    page.locator("#keep").click()
-    expect(page.locator("#modal.on")).to_be_visible()
-    expect(page.locator("#mp")).to_contain_text("At a real stall")
-    page.locator("#mx").click()
+    keep = page.get_by_role("button", name="Keep sample and preview message")
+    order = page.get_by_role("button", name="Preview sample order")
+    dialog = page.get_by_role("dialog", name="Sample message preview")
+    expect(page.get_by_label("Example delivery city (optional)")).to_have_attribute("autocomplete", "off")
+    keep.focus()
+    page.keyboard.press("Enter")
+    expect(dialog).to_be_visible()
+    expect(dialog).to_have_accessible_description("This is a preview in your browser. Nothing is sent.")
+    expect(page.locator("#mx")).to_be_focused()
+    for key in ("Tab", "Tab", "Shift+Tab", "Shift+Tab"):
+        page.keyboard.press(key)
+        # Chromium may tab to its own toolbar, but no underlying page control may receive focus.
+        assert page.evaluate("document.activeElement === document.body || document.querySelector('#modal').contains(document.activeElement)")
+    page.locator("#mx").focus()
+    page.keyboard.press("Escape")
+    expect(dialog).to_have_count(0)
+    expect(keep).to_be_focused()
+    expect(order).to_be_disabled()
     page.locator('#app button[data-d="1"]').first.click()
-    page.locator("#order").click()
-    expect(page.locator("#modal.on")).to_be_visible()
-    page.locator("#mx").click()
+    order.focus()
+    page.keyboard.press("Space")
+    expect(dialog).to_be_visible()
+    page.keyboard.press("Enter")
+    expect(dialog).to_have_count(0)
+    expect(order).to_be_focused()
+    keep.click()
+    expect(dialog).to_be_visible()
+    page.mouse.click(2, 2)
+    expect(dialog).to_have_count(0)
+    expect(keep).to_be_focused()
     assert stamps(page) == SAMPLES[:1]
     page.reload()
     go(page, origin, 0)
@@ -73,6 +95,13 @@ def test_public(browser, origin):
     expect(page.locator("html")).to_have_attribute("dir", "rtl")
     expect(page.locator("#demo-walk-title")).to_have_text("كشك تجريبي ٢ من ٣")
     expect(page.locator("#demo-walk-next")).to_have_text("التجربة التالية: نسيج السدو")
+    ar_keep = page.get_by_role("button", name="احتفظ بالكشك التجريبي وعاين الرسالة")
+    ar_keep.focus()
+    page.keyboard.press("Space")
+    ar_dialog = page.get_by_role("dialog", name="معاينة رسالة تجريبية")
+    expect(ar_dialog).to_have_accessible_description("هذه معاينة في متصفحك. لن يُرسل أي شيء.")
+    ar_dialog.get_by_role("button", name="أغلق المعاينة").click()
+    expect(ar_keep).to_be_focused()
     page.locator("#demo-walk-next").click()
     go(page, origin, 2)
     expect(page.locator("html")).to_have_attribute("lang", "ar")
@@ -115,6 +144,13 @@ def test_other_flows(browser, origin):
     page.goto(origin + "/s.html?p=demo-honey#d=" + code)
     expect(page.locator("#app h1")).to_contain_text("Encoded fixture")
     expect(page.locator("#demo-walk")).to_have_count(0)
+    # Live-style controls still have the existing WhatsApp copy; never activate them.
+    raw = page.evaluate("""AWDA.encodeStall({n:'Non-demo fixture',c:'honey',tw:'liwa',w:'971501234567',i:[['Fixture',3]]})""")
+    page.goto(origin + "/s.html#d=" + raw)
+    expect(page.get_by_role("button", name="Keep this producer on WhatsApp")).to_be_visible()
+    expect(page.get_by_role("button", name="Order on WhatsApp")).to_be_visible()
+    expect(page.get_by_label("Deliver to")).to_have_attribute("autocomplete", "address-level2")
+    expect(page.locator("#demo-walk")).to_have_count(0)
     assert len(ctx.pages) == 1 and not actions, actions
     ctx.close()
 
@@ -131,7 +167,8 @@ def test_other_flows(browser, origin):
     ctx.close()
 
 def run(browser, origin):
-    test_public(browser, origin)
+    for width in (320, 390):
+        test_public(browser, origin, width)
     test_other_flows(browser, origin)
 
 if __name__ == "__main__":
