@@ -26,7 +26,7 @@
 |---|---|
 | **Stall card** | A producer, or a Rafeeq helping them, enters the stall's name, WhatsApp number, products, prices and a short story. The form creates a bilingual stall page and a printable QR poster without an AWDA account. |
 | **The stamp** | A visitor scans the QR at the stall. No app: a web passport opens, the stamp lands, and the visitor chooses to *keep* this producer. |
-| **Reorder after leaving** | Every kept producer has a reorder button. Delivery anywhere in the UAE, or pickup on the next trip. The producer owns the customer relationship. |
+| **Reorder after leaving** | Open a kept producer’s stall page to draft a reorder. For a stall with a WhatsApp contact, the order button opens a draft message. The producer confirms if delivery or pickup is available. |
 | **Awda tickets (the core idea)** | The demo unlocks sample tickets for **outside festival season and outside the festival grounds**: gahwa at a café in Mirfa, a date-farm visit in Liwa, or a sunset dune walk. These offers are examples, not confirmed partners or bookings. |
 | **Rafeeq (youth layer)** | In the proposed youth program, Rafeeq help producers and host experiences. A local referral code can travel with a draft; AWDA does not verify payment, automatically attribute completed sales, or make payouts. |
 | **Public field ledger** | Designed to report reviewed field activity, such as confirmed paid reorders after a visit. No field results are recorded in the ledger yet. |
@@ -44,7 +44,7 @@
 
 **Tested with real people, online.** The team could not travel to Liwa during the build window, so the first tests ran online with the [test page](https://maazkhan-spec.github.io/awda-festival-passport/test.html), with consent and without names. Two visitors tried it: one collected all three demo stamps and unlocked a first Awda ticket; the other's stamps opened in a different browser, so the demo stalls now open inside the test page. Both rated it 4/5 for ease and both would keep a producer on WhatsApp to reorder. Asked whether an Awda ticket would bring them back to Al Dhafra: one yes, one maybe. Log: [proof/user-tests/](proof/user-tests/).
 
-**Not yet, and not invented.** Real producers at the festival, reorders after visitors leave, tickets used and Rafeeq earnings. The [public ledger](https://maazkhan-spec.github.io/awda-festival-passport/impact.html) stays at zero until real events happen. Any producer can make their own stall and QR poster today at [join.html](https://maazkhan-spec.github.io/awda-festival-passport/join.html), with no help from us.
+**Not yet, and not invented.** Real producers at the festival, reorders after visitors leave, tickets used and Rafeeq earnings. The [public ledger](https://maazkhan-spec.github.io/awda-festival-passport/impact.html) has no field entries yet, so there is no measured field result to report. Any producer can make their own stall and QR poster today at [join.html](https://maazkhan-spec.github.io/awda-festival-passport/join.html), with no help from us.
 
 Logs and photos: [proof/](proof/).
 
