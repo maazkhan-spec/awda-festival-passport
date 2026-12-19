@@ -30,6 +30,8 @@ body{background:#0b0806}
 .box{background:#fffdf8;border:1px solid #e6d8c2;border-radius:1.2cqw;padding:2cqw}
 .dark .box,.red .box{background:#ffffff12;border-color:#ffffff22}
 .proposed-terms .box{padding-block:1.25cqw}
+/* Let the proof slide grow with the bilingual text or a populated ledger. */
+@media screen and (min-width:701px){#proof-slide .s{aspect-ratio:auto;min-height:min(calc((100cqw - 32px)*.5625),calc(100cqh - 32px))}}
 #proof[hidden]{display:none}
 #proof .box{min-width:0;overflow-wrap:anywhere}
 #proof .k{font-size:4cqw}

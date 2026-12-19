@@ -70,6 +70,8 @@ try:
                 if scenario in ("zero","positive"):
                     expect(box.locator(".k").last).to_have_text(page.evaluate("n=>AWDA.aed(n,true)",0 if scenario=="zero" else .4))
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                assert page.locator("#proof-slide .s").evaluate("el=>el.scrollHeight<=el.clientHeight+2"), (width, scenario)
+                assert page.locator("#proof-slide .ft a").evaluate("a=>a.getBoundingClientRect().bottom<=a.closest('.s').getBoundingClientRect().bottom+1"), (width, scenario)
                 if scenario == "production":
                     page.locator("#proof-slide .ft a").click()
                     assert page.url == origin + "/impact.html#evidence"
