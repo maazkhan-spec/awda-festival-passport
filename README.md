@@ -24,12 +24,12 @@
 
 | Piece | What happens |
 |---|---|
-| **Stall card in 3 minutes** | A producer, or a Rafeeq sitting with them, fills in one short form: name, WhatsApp number, products, prices and a two-line story. AWDA makes a bilingual stall page and a printable QR poster. No server and no account: the stall lives inside its own QR link. |
+| **Stall card** | A producer, or a Rafeeq helping them, enters the stall's name, WhatsApp number, products, prices and a short story. The form creates a bilingual stall page and a printable QR poster without an AWDA account. |
 | **The stamp** | A visitor scans the QR at the stall. No app: a web passport opens, the stamp lands, and the visitor chooses to *keep* this producer. |
 | **Reorder after leaving** | Every kept producer has a reorder button. Delivery anywhere in the UAE, or pickup on the next trip. The producer owns the customer relationship. |
 | **Awda tickets (the core idea)** | The demo unlocks sample tickets for **outside festival season and outside the festival grounds**: gahwa at a café in Mirfa, a date-farm visit in Liwa, or a sunset dune walk. These offers are examples, not confirmed partners or bookings. |
 | **Rafeeq (youth layer)** | In the proposed youth program, Rafeeq help producers and host experiences. A local referral code can travel with a draft; AWDA does not verify payment, automatically attribute completed sales, or make payouts. |
-| **Value that stayed** | A public counter of AED earned by Al Dhafra producers and hosts **after** visitors left. This is the number the brief asks for. |
+| **Public field ledger** | Designed to report reviewed field activity, such as confirmed paid reorders after a visit. No field results are recorded in the ledger yet. |
 
 ## 3. Who AWDA is designed to help
 
@@ -40,7 +40,7 @@
 
 **First field measure:** The [one-stall pilot](docs/one-stall-pilot/README.md) would report how many unique, consenting on-site buyers make at least one matched AWDA reorder within 30 days after leaving. Count only reorders the seller confirms were paid and not refunded. The pilot kit is not a result.
 
-## 4. Proof (30 points — our biggest focus)
+## 4. Proof
 
 **Tested with real people, online.** The team could not travel to Liwa during the build window, so the first tests ran online with the [test page](https://maazkhan-spec.github.io/awda-festival-passport/test.html), with consent and without names. Two visitors tried it: one collected all three demo stamps and unlocked a first Awda ticket; the other's stamps opened in a different browser, so the demo stalls now open inside the test page. Both rated it 4/5 for ease and both would keep a producer on WhatsApp to reorder. Asked whether an Awda ticket would bring them back to Al Dhafra: one yes, one maybe. Log: [proof/user-tests/](proof/user-tests/).
 
@@ -60,15 +60,15 @@ The official Liwa festival app, Visit Abu Dhabi, tourist passes, Instagram/Whats
 
 - Proposed: an 8% fee on eligible AWDA reorders, with 5 percentage points going to the Rafeeq. The prototype does not collect fees or pay shares.
 - Proposed: businesses sponsor off-season tickets if they opt in. Listed offers are samples, not confirmed funding.
-- Hosting costs near zero (static web app + free-tier database). Open-source so a municipality or the festival can adopt it.
+- Hosted as static files on GitHub Pages. The app needs no application server or hosted database. The source is open for a municipality or the festival to adapt.
 
 ## 7. How it is built
 
-AWDA runs with **no server and no database**, on purpose:
+AWDA uses **no application server or hosted database**:
 
 | Part | How | Why |
 |---|---|---|
-| Stall page | The stall's name, products, prices, story and WhatsApp number are encoded **inside its own QR link** (`s.html#d=…`). | A producer is live in 3 minutes, with no sign-up and no admin approval. Works for any stall, forever, at zero cost. |
+| Stall page | The stall's name, products, prices, story and WhatsApp number are encoded **inside its own QR link** (`s.html#d=…`). | The form makes a stall link and printable poster without an AWDA account or admin approval. |
 | Visitor passport | Stamps, kept producers and tickets live in the visitor's own browser (`localStorage`). | Privacy by design: AWDA keeps no list of visitors. |
 | Keep and reorder | Buttons open WhatsApp to the producer with a pre-filled message carrying the visitor's passport code and, if any, the Rafeeq code. | Visitors can contact the producer directly. A click, chat, or order draft is not proof of a paid reorder. |
 | Awda tickets | Unlocked at 3, 5 and 8 distinct stamps. Each sample code has a check-sum and can be checked on `verify.html`. The intended window is 1 Feb – 31 Oct. | A code check does not confirm a host, booking, or redemption. |
